@@ -58,7 +58,7 @@ def sample(name, t):
         return None
     return v[int(t * 1000 + 7) % len(v)]
 vr = rms(vo[np.abs(vo) > 0.01])
-K = 10 ** ((vr + 5) / 20) / 0.9           # a gain-1.0 effect peaks ~5 dB over the voice RMS (v2: was +11, too loud)
+K = 10 ** ((vr + float(os.environ.get("SFX_DB", -1))) / 20) / 0.9           # a gain-1.0 effect peaks ~5 dB over the voice RMS (v2: was +11, too loud)
 sfx = np.zeros(n)
 for ev in (json.load(open('sfx.json')) if os.path.exists('sfx.json') else []):
     t, name, gain = ev[:3]
@@ -91,7 +91,7 @@ for t0, t1, name, db in (json.load(open('amb.json')) if os.path.exists('amb.json
     amb[i0:i1] += seg
 # duck the music under the voice; level relative to the voice (MUSIC_DB under, default 22)
 e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
-music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 22)) - rms(music)) / 20); music *= duck
+music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 16)) - rms(music)) / 20); music *= duck
 mix = vo + music + sfx + amb; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 save('audio/mix.wav', mix * 0.8)
 TARGET = -11.0   # LUFS: as loud as typical short-form videos

@@ -17,7 +17,7 @@
    "set": "school_front",
    "place": {
     "jax": [
-     2.6,
+     3.2,
      -1,
      -20
     ],
@@ -32,7 +32,7 @@
      25
     ],
     "lily": [
-     5.8,
+     6.6,
      -2.0,
      -25
     ]
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "text": "The mayor? Four thousand.",
+   "text": "The mayor? Ninety-eight.",
    "set": "school_front",
    "place": {
     "mayor": [
@@ -278,12 +278,12 @@
    },
    "signs": [
     {
-     "text": "4,000",
+     "text": "98",
      "over": "mayor",
      "color": "#ef4444",
      "show": "w2",
-     "size": 1.0,
-     "z": 8.6
+     "size": 0.95,
+     "z": 8.1
     }
    ],
    "do": [
@@ -297,7 +297,14 @@
      "who": "mayor",
      "do": "face",
      "face": "worried",
-     "at": "w3"
+     "at": "w2+0.25"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "headscrub",
+     "at": "w2+0.3",
+     "keep": true
     }
    ],
    "life": [

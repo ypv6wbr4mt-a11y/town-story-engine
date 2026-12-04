@@ -23,7 +23,7 @@ def beat(text, **kw):
 # 0 HOOK: a kid's counter hits 100 and he is slammed into the ground on frame 1; numbers float over everyone
 t = "In this town, you can see how many times someone lied to you."
 beat(t, set="school_front",
-     place={"jax": [2.6, -1, -20], "me": [-0.95, -0.5, 20], "kai": [-4.9, -1.8, 25], "lily": [5.8, -2.0, -25]},
+     place={"jax": [3.2, -1, -20], "me": [-0.95, -0.5, 20], "kai": [-4.9, -1.8, 25], "lily": [6.6, -2.0, -25]},
      signs=[{"text": "100", "over": "jax", "color": RED, "show": 0, "hide": W(t, "how")},
             {"text": "7", "over": "kai", "show": W(t, "see")},
             {"text": "23", "over": "lily", "show": W(t, "many")}],
@@ -62,14 +62,15 @@ beat(t, set="school_hall", place={"teacher": [0, 0.5, 0]},
      life=[3, 0],
      shots=[{"at": 0, "on": "teacher", "size": "medium", "height": "chest", "az": 15}])
 
-# 3 the mayor: four thousand (big red number, he sweats a grin and waves to a crowd)
-t = "The mayor? Four thousand."
+# 3 the mayor: ninety-eight (two lies from banishment: nervous grin, sweating)
+t = "The mayor? Ninety-eight."
 beat(t, set="school_front", place={"mayor": [0, -1, 0]},
-     signs=[{"text": "4,000", "over": "mayor", "color": RED, "show": W(t, "four"), "size": 1.0, "z": 8.6}],
+     signs=[{"text": "98", "over": "mayor", "color": RED, "show": W(t, "ninety-eight"), "size": 0.95, "z": 8.1}],
      do=[{"who": "mayor", "do": "wave", "at": 0, "face": "grin"},
-         {"who": "mayor", "do": "face", "face": "worried", "at": W(t, "thousand")}],
+         {"who": "mayor", "do": "face", "face": "worried", "at": W(t, "ninety-eight") + "+0.25"},
+         {"who": "mayor", "do": "pose", "pose": "headscrub", "at": W(t, "ninety-eight") + "+0.3", "keep": True}],
      life=[3, 1],
-     shots=[{"at": 0, "on": "mayor", "size": "medium", "height": "chest", "az": -15, "punch": W(t, "four")}])
+     shots=[{"at": 0, "on": "mayor", "size": "medium", "height": "chest", "az": -15, "punch": W(t, "ninety-eight")}])
 
 # 4 Nora: zero (green, sparkle, high five)
 t = "My best friend Nora? Zero."
