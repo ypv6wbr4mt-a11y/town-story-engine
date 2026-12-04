@@ -38,6 +38,7 @@ PROPS = {
     "console":      dict(size=(3.0, 1.6, 2.6)),
     "skateboard":   dict(size=(0.9, 2.8, 0.45)),
     "bike":         dict(size=(0.7, 4.6, 3.0)),
+    "bike_old":     dict(size=(0.7, 4.6, 2.9)),
     "swing_set":    dict(size=(10.0, 4.0, 7.0)),
     "bleachers":    dict(size=(12.0, 6.0, 4.5)),
     "stairs":       dict(size=(5.0, 6.0, 3.0)),

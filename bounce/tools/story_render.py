@@ -49,6 +49,11 @@ if not args.only_post:
 
     def render_seg(i):
         out = os.path.join(clip, "segs", str(i))
+        tag = "%s %s %s" % (args.res, args.samples, os.path.getmtime(os.path.join(clip, "plan.json")))
+        marker = os.path.join(out, "rendered.ok")      # finished earlier with the same plan and settings: keep it
+        if os.path.exists(marker) and open(marker).read() == tag:
+            print("segment %d %s ok (already drawn)" % (i, story.SEGMENTS[i][0]), flush=True)
+            return True
         cmd = [sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps", str(FPS),
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]
         if args.quality:
@@ -57,6 +62,8 @@ if not args.only_post:
         r = subprocess.run(cmd, env=env, capture_output=True, text=True)
         ok = "done ->" in r.stdout
         print("segment %d %s %s" % (i, story.SEGMENTS[i][0], "ok" if ok else "FAILED"), flush=True)
+        if ok:
+            open(marker, "w").write(tag)
         if not ok:
             print(r.stdout[-2000:], r.stderr[-2000:], flush=True)
         return ok

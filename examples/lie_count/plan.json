@@ -1,0 +1,1041 @@
+{
+ "cast": {
+  "me": "red",
+  "jax": "jax",
+  "kai": "kai",
+  "lily": "lily",
+  "ben": "ben",
+  "teacher": "teacher",
+  "mayor": "mayor",
+  "nora": "nora",
+  "mom": "mom",
+  "dad": "dad"
+ },
+ "beats": [
+  {
+   "text": "In this town, you can see how many times someone lied to you.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     2.6,
+     -1,
+     -20
+    ],
+    "me": [
+     -0.95,
+     -0.5,
+     20
+    ],
+    "kai": [
+     -4.9,
+     -1.8,
+     25
+    ],
+    "lily": [
+     5.8,
+     -2.0,
+     -25
+    ]
+   },
+   "signs": [
+    {
+     "text": "100",
+     "over": "jax",
+     "color": "#ef4444",
+     "show": 0,
+     "hide": "w6"
+    },
+    {
+     "text": "7",
+     "over": "kai",
+     "show": "w5"
+    },
+    {
+     "text": "23",
+     "over": "lily",
+     "show": "w7"
+    }
+   ],
+   "do": [
+    {
+     "who": "jax",
+     "do": "sink",
+     "to": 2.6,
+     "slam": true,
+     "at": 0.05
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "sink",
+     "to": 7,
+     "at": "w6",
+     "dur": 0.4
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      -4.9,
+      -1.8
+     ],
+     "at": "w8",
+     "face": "sus"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.0,
+     0.7
+    ]
+   ],
+   "life": [
+    3,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "punch": 0.08
+    },
+    {
+     "at": "w3",
+     "on": [
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": [
+      "kai",
+      "me"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Hit one hundred, and they're banished forever.",
+   "set": "school_front",
+   "place": {
+    "ben": [
+     0.5,
+     -1,
+     -10
+    ],
+    "me": [
+     -4.0,
+     -0.5,
+     30
+    ]
+   },
+   "signs": [
+    {
+     "text": "99",
+     "over": "ben",
+     "color": "#ef4444",
+     "show": 0,
+     "hide": "w1"
+    },
+    {
+     "text": "100",
+     "over": "ben",
+     "color": "#ef4444",
+     "show": "w1",
+     "hide": "w5"
+    }
+   ],
+   "do": [
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "ben",
+     "do": "sink",
+     "to": 7,
+     "slam": true,
+     "at": "w5",
+     "dur": 0.35
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "terror",
+     "at": "w6",
+     "keep": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5-0.15",
+     "on": [
+      "ben",
+      "me"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "pose_at": 0
+    }
+   ]
+  },
+  {
+   "text": "My teacher? Two.",
+   "set": "school_hall",
+   "place": {
+    "teacher": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "signs": [
+    {
+     "text": "2",
+     "over": "teacher",
+     "show": "w2"
+    }
+   ],
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "smug",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "teacher",
+     "do": "nod",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    3,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "The mayor? Four thousand.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "signs": [
+    {
+     "text": "4,000",
+     "over": "mayor",
+     "color": "#ef4444",
+     "show": "w2",
+     "size": 1.0,
+     "z": 8.6
+    }
+   ],
+   "do": [
+    {
+     "who": "mayor",
+     "do": "wave",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "My best friend Nora? Zero.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     2.3,
+     0.5,
+     -30
+    ],
+    "me": [
+     -2.3,
+     0.5,
+     30
+    ]
+   },
+   "signs": [
+    {
+     "text": "0",
+     "over": "nora",
+     "color": "#22c55e",
+     "show": "w4",
+     "sfx": "sparkle",
+     "size": 1.3
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "wave",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "high_five",
+     "to": "nora",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "nora"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "But there's one weird rule. Lies to keep a surprise don't count.",
+   "set": "baseplate",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "signs": [
+    {
+     "text": "SURPRISE LIES = 0",
+     "pos": [
+      0,
+      -2,
+      7.0
+     ],
+     "color": "#22c55e",
+     "show": "w9",
+     "size": 0.62
+    }
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "hips",
+     "face": "grin",
+     "at": "w9",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "nod",
+     "at": "w11"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "pose_at": 0.4
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Today, my mom's number hit ninety-nine. She was hiding something.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2,
+     0.5,
+     -20
+    ],
+    "me": [
+     -2.8,
+     -0.3,
+     30
+    ]
+   },
+   "signs": [
+    {
+     "text": "99",
+     "over": "mom",
+     "color": "#ef4444",
+     "show": "w5",
+     "hide": "w9"
+    }
+   ],
+   "do": [
+    {
+     "who": "mom",
+     "do": "hold",
+     "item": "mailbag",
+     "arm": "down",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "turn": -35,
+     "at": "w8",
+     "face": "sus"
+    },
+    {
+     "who": "mom",
+     "do": "walk",
+     "to": [
+      9,
+      -2
+     ],
+     "at": "w9"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5-0.1",
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "punch": "w5"
+    },
+    {
+     "at": "w6",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "I followed her to the park. She was whispering with Dad.",
+   "set": "park",
+   "place": {
+    "me": [
+     -12,
+     1,
+     -90
+    ],
+    "mom": [
+     -4,
+     0.5,
+     -90
+    ],
+    "dad": [
+     3.6,
+     -2.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "walk",
+     "to": [
+      2.0,
+      0.4
+     ],
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "scurry",
+     "to": [
+      -6,
+      2
+     ],
+     "at": 0.1
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "yaw": -60,
+     "at": "w6"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "nod": 12,
+     "turn": 10,
+     "at": "w8"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "nod": 14,
+     "at": "w8+0.2"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "grin",
+     "at": "w10"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sus",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "on": [
+      "mom",
+      "dad"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "pose_at": "w8"
+    },
+    {
+     "at": "w10",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 20
+    }
+   ]
+  },
+  {
+   "text": "Mom, are you hiding something? Nothing, sweetie. One hundred. I screamed.",
+   "set": "park",
+   "place": {
+    "me": [
+     -2.0,
+     0.6,
+     35
+    ],
+    "mom": [
+     2.0,
+     0.5,
+     -35
+    ],
+    "dad": [
+     6.5,
+     -1.5,
+     -40
+    ]
+   },
+   "signs": [
+    {
+     "text": "99",
+     "over": "mom",
+     "color": "#ef4444",
+     "show": 0,
+     "hide": "w7"
+    },
+    {
+     "text": "100",
+     "over": "mom",
+     "color": "#ef4444",
+     "show": "w7",
+     "size": 1.3,
+     "sfx": "rise"
+    }
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      2.0,
+      0.5
+     ],
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "grin",
+     "at": "w5"
+    },
+    {
+     "who": "mom",
+     "do": "nod",
+     "at": "w6"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "scream",
+     "at": "w10-0.1",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "pose_at": "w1"
+    },
+    {
+     "at": "w5",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -25
+    },
+    {
+     "at": "w7-0.05",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "punch": "w7"
+    },
+    {
+     "at": "w9",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "punch": "w10"
+    }
+   ]
+  },
+  {
+   "text": "Then the whole park jumped out. Surprise! Happy birthday!",
+   "set": "park",
+   "place": {
+    "me": [
+     0,
+     0.5,
+     0
+    ],
+    "mom": [
+     3.9,
+     0.3,
+     -30
+    ],
+    "dad": [
+     -3.9,
+     0.3,
+     30
+    ],
+    "nora": [
+     -14,
+     -1,
+     60
+    ],
+    "teacher": [
+     14,
+     -1,
+     -60
+    ]
+   },
+   "signs": [
+    {
+     "text": "HAPPY BIRTHDAY!",
+     "pos": [
+      0,
+      -1.5,
+      8.0
+     ],
+     "color": "#facc15",
+     "show": "w7",
+     "size": 0.68,
+     "sfx": "sparkle"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "me",
+     "n": 12,
+     "cols": 4,
+     "gap": 3.9,
+     "back": 5.5,
+     "row": 3.6,
+     "appear": "w4",
+     "appear_step": 0.02
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "jump",
+     "dx": 6,
+     "dy": 1.5,
+     "height": 3,
+     "at": "w4"
+    },
+    {
+     "who": "teacher",
+     "do": "jump",
+     "dx": -6,
+     "dy": 1.5,
+     "height": 3,
+     "at": "w4+0.05"
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w6",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w6",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w6+0.1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4-0.1",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": -12
+    },
+    {
+     "at": "w7",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Her number dropped back to ninety-nine.",
+   "set": "park",
+   "place": {
+    "mom": [
+     0,
+     0.5,
+     0
+    ],
+    "me": [
+     -5.5,
+     1.0,
+     30
+    ]
+   },
+   "signs": [
+    {
+     "text": "100",
+     "over": "mom",
+     "color": "#ef4444",
+     "show": 0,
+     "hide": "w2"
+    },
+    {
+     "text": "99",
+     "over": "mom",
+     "color": "#ef4444",
+     "show": "w2+0.1",
+     "sfx": "ding"
+    }
+   ],
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "Then she said she loved my singing. One hundred.",
+   "set": "park",
+   "place": {
+    "mom": [
+     1.65,
+     0.5,
+     -20
+    ],
+    "me": [
+     -1.65,
+     0.5,
+     20
+    ]
+   },
+   "signs": [
+    {
+     "text": "99",
+     "over": "mom",
+     "color": "#ef4444",
+     "show": 0,
+     "hide": "w7"
+    },
+    {
+     "text": "100",
+     "over": "mom",
+     "color": "#ef4444",
+     "show": "w7",
+     "size": 1.3,
+     "sfx": "rise"
+    }
+   ],
+   "do": [
+    {
+     "who": "mom",
+     "do": "hug",
+     "to": "me",
+     "at": "w3"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "love",
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "blank",
+     "at": "w7"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "worried",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -20
+    },
+    {
+     "at": "w3",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -60,
+     "pose_at": "w4"
+    },
+    {
+     "at": "w7-0.05",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "pose_at": "w7",
+     "punch": "w7"
+    }
+   ]
+  }
+ ]
+}

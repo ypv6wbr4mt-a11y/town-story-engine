@@ -301,6 +301,25 @@ def bike(k):
     k.cyl(0.18, 0.2, (0, -0.1, 0.92), "#9ca3af", rot=(0, 90, 0))                        # pedals hub
 
 
+def bike_old(k):
+    """The same bike, forgotten in the garage for a year: rusty brown frame, flat dusty tyres, a cobweb-grey seat."""
+    for y in (-1.6, 1.6):
+        k.torus(0.8, 0.1, (0, y, 0.84), "#3b3a36", rot=(0, 90, 0))                    # flat: sits lower
+        k.cyl(0.08, 0.2, (0, y, 0.84), "#6b6256", rot=(0, 90, 0))
+        for a in range(0, 180, 45):
+            k.box((0.03, 1.5, 0.03), (0, y, 0.84), "#8a8072", rot=(a, 0, 0), bevel=0.0)
+    col = "#8a5a3c"
+    k.box((0.14, 2.1, 0.14), (0, 0.1, 1.67), col, rot=(-8, 0, 0), rough=0.9, bevel=0.05)
+    k.box((0.14, 1.8, 0.14), (0, -0.6, 1.17), col, rot=(38, 0, 0), rough=0.9, bevel=0.05)
+    k.box((0.14, 0.14, 1.3), (0, -0.55, 1.47), col, rot=(-15, 0, 0), rough=0.9, bevel=0.05)
+    k.box((0.14, 0.14, 1.2), (0, 1.35, 1.37), col, rot=(18, 0, 0), rough=0.9, bevel=0.05)
+    k.box((0.4, 0.8, 0.14), (0, -0.75, 2.19), "#6b7280", rough=0.9, bevel=0.06)
+    k.box((1.4, 0.12, 0.12), (0, 1.15, 2.12), "#4b5563", rough=0.9, bevel=0.04)
+    k.cyl(0.18, 0.2, (0, -0.1, 0.84), "#6b6256", rot=(0, 90, 0))
+    for x, y, z in ((0.1, 0.4, 1.74), (-0.1, -0.3, 1.3), (0.08, 1.3, 1.6)):           # rust patches
+        k.box((0.18, 0.35, 0.18), (x, y, z), "#b45309", rough=1.0, bevel=0.03)
+
+
 def swing_set(k):
     wood, rope = "#8b5a2b", "#d6c4a8"
     for x in (-4.8, 4.8):
@@ -608,7 +627,7 @@ def finish_ribbon(k):
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
-    "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
+    "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike bike_old "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}

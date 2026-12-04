@@ -676,6 +676,12 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["bug"] = round(g, 4)
+                if getattr(a, "scar_keys", None):                     # visible scars 0..12 (plan_story scar/heal)
+                    n = 0
+                    for (t0, val) in sorted(a.scar_keys):
+                        if t >= t0:
+                            n = val
+                    fr["actors"][a.name]["scar"] = n
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}

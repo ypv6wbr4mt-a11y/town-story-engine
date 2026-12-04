@@ -65,6 +65,7 @@ scene.frame_start, scene.frame_end = 1, len(frames)
 if FR:
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
+scene.frame_step = max(1, int(os.environ.get("FRAME_STEP", "1")))   # >1: quick review, every Nth frame only
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"
@@ -311,6 +312,65 @@ for aname, rig in rigs.items():
     if any(fr["actors"].get(aname, {}).get("bug", 0) > 0 for fr in frames):
         _bug_kit(aname, rig)
 
+# broken-promise scars (baked "scar" = how many show): pink lines with little stitch ticks, front-facing first
+SCARS = {}
+
+
+def _scar_kit(aname, rig, nmax):
+    import random as _r
+    from mathutils import Vector as _V
+    rng = _r.Random(sum(map(ord, aname)) * 104729)
+    line_m = bsets.mat("scar_line", "#c2416b", 0.55)
+    tick_m = bsets.mat("scar_tick", "#7f1d3a", 0.6)
+    order = ["Left Arm", "Right Arm", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg", "Torso",
+             "Left Arm", "Right Arm", "Left Leg", "Right Leg"]
+    scars = []
+    for k in range(nmax):
+        part = order[k % len(order)]
+        ob = rig["parts"].get(part)
+        if ob is None:
+            continue
+        bb = [_V(c) for c in ob.bound_box]
+        lo = _V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb)))
+        hi = _V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+        w, h = hi.x - lo.x, hi.z - lo.z
+        z = lo.z + h * rng.uniform(0.2, 0.8)
+        x = lo.x + w * rng.uniform(0.3, 0.7)
+        ang = rng.uniform(-35, 35)
+        L = min(w, h) * rng.uniform(0.55, 0.8)
+        objs = []
+        bpy.ops.mesh.primitive_cube_add(size=1.0)
+        ln = bpy.context.active_object
+        ln.name = "%s_scar" % aname
+        ln.data.materials.append(line_m)
+        ln.parent = ob
+        ln.location = (x, hi.y + 0.03, z)
+        ln.rotation_euler = (0, math.radians(ang), 0)
+        ln.scale = (L, 0.06, 0.13)
+        objs.append(ln)
+        for j in (-0.3, 0.0, 0.3):                                     # stitch ticks across the line
+            bpy.ops.mesh.primitive_cube_add(size=1.0)
+            tk = bpy.context.active_object
+            tk.data.materials.append(tick_m)
+            tk.parent = ob
+            ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            tk.location = (x + j * L * ca, hi.y + 0.05, z - j * L * sa)
+            tk.rotation_euler = (0, math.radians(ang + 90), 0)
+            tk.scale = (0.32, 0.05, 0.06)
+            objs.append(tk)
+        for o in objs:
+            o.hide_render = True
+            if o.name not in rig["collection"].objects:
+                rig["collection"].objects.link(o)
+        scars.append(objs)
+    SCARS[aname] = scars
+
+
+for aname, rig in rigs.items():
+    _nm = max((fr["actors"].get(aname, {}).get("scar", 0) for fr in frames), default=0)
+    if _nm > 0:
+        _scar_kit(aname, rig, int(_nm))
+
 
 def _bug_update(name, st, vis, t_now):
     k = BUGS[name]
@@ -374,7 +434,7 @@ def _make_hole(aname):
 
 
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.25 for fr in frames):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -581,7 +641,7 @@ def _apply_frame(scn, *_):
         if name in HOLES:
             root, objs = HOLES[name]
             depth = -st["loc"][2]
-            show = vis and depth > 0.08
+            show = vis and depth > 0.25   # a running bounce dips ~0.1: no pit for that
             for o in objs:
                 o.hide_render = not show
             if show:
@@ -590,6 +650,11 @@ def _apply_frame(scn, *_):
                 root.scale = (rad, rad, 1.0)
         if name in BUGS:
             _bug_update(name, st, vis, t_now)
+        if name in SCARS:
+            _n = int(st.get("scar", 0))
+            for _k, _objs in enumerate(SCARS[name]):
+                for _o in _objs:
+                    _o.hide_render = (not vis) or _k >= _n
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03

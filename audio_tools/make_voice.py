@@ -45,7 +45,8 @@ def edge(text, voice, speed, out_dir):
     import edge_tts
     rate = "%+d%%" % round((speed - 1.0) * 100)
     path = os.path.join(out_dir, "vo_raw.mp3")
-    asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(path))
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None  # behind a proxy (cloud)
+    asyncio.run(edge_tts.Communicate(text, voice, rate=rate, proxy=proxy).save(path))
     if os.path.getsize(path) < 2000:
         raise RuntimeError("Microsoft sent back an empty voice file")
     return path
@@ -84,7 +85,8 @@ def elevenlabs(text, voice, speed, out_dir):
     req = urllib.request.Request(
         "https://api.elevenlabs.io/v1/text-to-speech/%s" % voice,
         data=json.dumps(dict(text=text, model_id="eleven_multilingual_v2",
-                             voice_settings=dict(stability=0.45, similarity_boost=0.8,
+                             voice_settings=dict(stability=_vs("stability", 0.45), similarity_boost=0.8,
+                                                 style=_vs("style", 0.0), use_speaker_boost=True,
                                                  speed=max(0.7, min(1.2, speed))))).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
     path = os.path.join(out_dir, "vo_raw.mp3")
@@ -93,7 +95,23 @@ def elevenlabs(text, voice, speed, out_dir):
     except urllib.error.HTTPError as e:
         raise RuntimeError("ElevenLabs said no (HTTP %d): %s" % (e.code, e.read()[:300].decode("utf8", "replace")))
     open(path, "wb").write(data)
+    semis = _vs("pitch", 0.0)  # raise/lower the voice by this many semitones (keeps the same speed)
+    if semis:
+        tmp = os.path.join(out_dir, "vo_raw_unpitched.mp3")
+        os.replace(path, tmp)
+        import subprocess
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "rubberband=pitch=%.4f" % (2 ** (semis / 12.0)),
+                        "-b:a", "192k", path], check=True)
     return path
+
+
+def _vs(name, default):
+    """A voice setting from settings.json ("voice": {"stability": .., "style": .., "pitch": ..})."""
+    try:
+        return float(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                 "settings.json")))["voice"].get(name, default))
+    except Exception:
+        return default
 
 
 PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs)

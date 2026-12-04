@@ -474,6 +474,9 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].bug_start = float(st)
             bug_to(actors[name], 0.0, float(st), 0.0)
+    for name, n in (b.get("scars") or {}).items():      # "scars": {"me": 9} = starts the beat with that many scars
+        if name in actors:
+            actors[name].scar_keys = [(0.0, int(n))]
     for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
         if name in actors:
             actors[name].fly_start = float(h)
@@ -684,6 +687,18 @@ def build_beat(plan, i):
             else:
                 S.effect(t, "sfx", name="boing" if st_ < 3 else "whoosh", gain=0.6)
                 S.effect(t, "sparkle", pos=(px, py, 5.2 if st_ < 3 else 3.5), n=2, area=0.8)
+            reactions.append((t, a))
+        elif verb in ("scar", "heal"):               # {"to": n} a new scar pops onto the body / heal: all gone
+            n_ = 0 if verb == "heal" else int(d.get("to", 1))
+            if not hasattr(a, "scar_keys"):
+                a.scar_keys = [(0.0, 0)]
+            a.scar_keys.append((t, n_))
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            if verb == "heal":
+                S.effect(t, "sparkle", pos=(px, py, 3.0), n=4, area=1.4)
+                S.effect(t, "sfx", name="sparkle", gain=0.6)
+            else:
+                S.effect(t, "sfx", name=d.get("sfx", "hit_soft_light"), gain=0.6)
             reactions.append((t, a))
         elif verb == "cure":                         # drawn cootie shot: spots/antennae/wings gone, lands
             bug_to(a, t, 0.0, 0.15)
