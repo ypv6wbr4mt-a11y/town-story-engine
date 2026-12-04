@@ -94,6 +94,15 @@ e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() *
 music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 22)) - rms(music)) / 20); music *= duck
 mix = vo + music + sfx + amb; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 save('audio/mix.wav', mix * 0.8)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af', 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-11:TP=-1:LRA=5', '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
+TARGET = -11.0   # LUFS: as loud as typical short-form videos
+_chain = 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80'
+_m = subprocess.run(['ffmpeg', '-i', 'audio/mix.wav', '-af', _chain + ',ebur128=framelog=quiet', '-f', 'null', '-'],
+                    capture_output=True, text=True).stderr
+import re as _re
+_i = float(_re.findall(r'I:\s+(-?[\d.]+) LUFS', _m)[-1])
+# gain straight to the target, then a brick-wall limiter keeps peaks under -1 dB
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af',
+                _chain + ',volume=%.2fdB,alimiter=limit=0.89:attack=1:release=60:level=disabled' % (TARGET - _i + 1.8),
+                '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
 print(json.dumps({'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[np.abs(sfx) > 1e-4])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'music': mfile or 'synth bed'}))
 if os.path.exists('audio/_t.wav'): os.remove('audio/_t.wav')
