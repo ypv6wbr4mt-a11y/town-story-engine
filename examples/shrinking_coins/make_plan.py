@@ -215,16 +215,16 @@ beat(t, set="park",
 t = "That night, she crept to the bank and peeked through a window."
 beat(t, set="main_street", look="night",
      place={"mina": [-22.0, -1.0, -110]},
-     do=[{"who": "mina", "do": "scurry", "to": [-10.6, -4.9], "at": 0.1},
+     do=[{"who": "mina", "do": "scurry", "to": [-9.6, -5.4], "at": 0.1},
          {"who": "mina", "do": "face", "face": "sus", "at": 0},
-         {"who": "mina", "do": "turn", "yaw": -60, "at": W(t, "peeked", off=-0.15)},
+         {"who": "mina", "do": "turn", "yaw": -115, "at": W(t, "peeked", off=-0.15)},
          {"who": "mina", "do": "pose", "pose": {"torso.roll": -14, "torso.twist": -20, "head.turn": -35},
           "at": W(t, "peeked"), "keep": True},
          {"who": "mina", "do": "face", "face": "shock", "at": W(t, "window")}],
      life=[0, 0],
      shots=[shot(0, "mina", "medium", "chest", 30, follow=True),
-            shot(W(t, "bank", off=-0.1), "mina", "close", "chest", 20, follow=True),
-            shot(W(t, "peeked", off=0.05), "mina", "medium", "chest", 0)])
+            shot(W(t, "bank", off=-0.1), "mina", "medium", "chest", 40, follow=True),
+            shot(W(t, "peeked", off=0.05), "mina", "medium", "chest", 60)])
 
 # 10 inside: the Banker chuckles over the giant ledger
 t = "The Banker was chuckling over a giant ledger. \"Every bad deed pays me in the end,\" he said."
