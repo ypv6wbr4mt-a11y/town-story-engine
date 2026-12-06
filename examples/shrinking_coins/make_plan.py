@@ -185,15 +185,15 @@ beat(t, set="main_street",
          {"who": "kai", "do": "turn", "yaw": 0, "at": W(t, "50")},
          {"who": "kai", "do": "face", "face": "joy", "at": W(t, "50")},
          {"who": "kai", "do": "shock", "at": W(t, "40")}],
-     signs=[{"text": "50", "over": "kai", "color": GOLD, "show": W(t, "50"), "hide": W(t, "now"), "size": 1.2,
+     signs=[{"text": "50", "over": "kai", "color": GOLD, "show": W(t, "50"), "hide": W(t, "now"), "size": 1.2, "z": 7.4,
              "sfx": "coins"},
-            {"text": "40", "over": "kai", "color": RED, "show": W(t, "40"), "size": 1.4, "sfx": "fall"}],
+            {"text": "40", "over": "kai", "color": RED, "show": W(t, "40"), "size": 1.2, "sfx": "fall", "z": 7.4}],
      sfx=[["whoosh", W(t, "bomb", off=0.3), 0.4], ["plate", W(t, "hall"), 0.6]],
      life=[2, 0],
      shots=[shot(0, "kai", "medium", "chest", 25),
             shot(W(t, "town", off=-0.1), "prop:stink cloud", "medium", "chest", 0),
             shot(W(t, "pay", off=-0.15), "kai", "medium", "chest", 0),
-            shot(W(t, "paid", off=-0.1), "kai", "close", "chest", 10, punch=W(t, "40"))])
+            shot(W(t, "paid", off=-0.1), "kai", "medium", "chest", 10, punch=W(t, "40"))])
 
 # 8 "Money doesn't just vanish," she tells Theo (who is munching a jelly donut)
 t = "\"Money doesn't just vanish,\" she told her best friend Theo. \"It goes somewhere.\""
