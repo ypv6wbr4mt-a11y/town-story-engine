@@ -153,16 +153,17 @@ beat(t, set="main_street",
 
 # 6 One Tuesday: she circles something in her notebook (bedroom desk)
 t = "One Tuesday, she circled something in her notebook."
-beat(t, set="bedroom",
-     place={"mina": [7.4, 2.4, -90]},
-     props=[{"prop": "homework", "name": "notebook", "on": "desk", "x": 9.6, "y": 2.4, "yaw": 90}],
-     do=[{"who": "mina", "do": "face", "face": "sus", "at": 0},
+beat(t, set="dining_room",
+     place={"mina": [-4.0, -10.0, 0]},
+     props=[{"prop": "homework", "name": "notebook", "on": "dining_table", "x": -4.0, "y": -7.4}],
+     do=[{"who": "mina", "do": "sit", "on": "chair2", "at": 0},
+         {"who": "mina", "do": "face", "face": "sus", "at": 0},
          {"who": "mina", "do": "draw", "at": W(t, "circled", off=-0.1), "until": W(t, "notebook")},
          {"who": "mina", "do": "face", "face": "shock", "at": W(t, "notebook")}],
-     signs=[{"text": "40?", "pos": [10.0, 2.4, 7.4], "color": RED, "show": W(t, "something"), "size": 0.7}],
+     signs=[{"text": "40?", "pos": [-4.0, -7.0, 7.6], "color": RED, "show": W(t, "something"), "size": 0.7}],
      life=[0, 0],
-     shots=[shot(0, "mina", "medium", "high", 35),
-            shot(W(t, "something", off=-0.05), ["mina", "prop:notebook"], "medium", "high", 60)])
+     shots=[shot(0, "mina", "medium", "high", 0),
+            shot(W(t, "something", off=-0.05), ["mina", "prop:notebook"], "medium", "high", 20)])
 
 # 7 the stink bomb in the town hall used to pay 50; now 40
 t = "The stink bomb in the town hall used to pay 50 coins. Now it paid 40."
@@ -190,7 +191,7 @@ beat(t, set="main_street",
      sfx=[["whoosh", W(t, "bomb", off=0.3), 0.4], ["plate", W(t, "hall"), 0.6]],
      life=[2, 0],
      shots=[shot(0, "kai", "medium", "chest", 25),
-            shot(W(t, "town", off=-0.1), "prop:stink cloud", "wide", "chest", 0),
+            shot(W(t, "town", off=-0.1), "prop:stink cloud", "medium", "chest", 0),
             shot(W(t, "pay", off=-0.15), "kai", "medium", "chest", 0),
             shot(W(t, "paid", off=-0.1), "kai", "close", "chest", 10, punch=W(t, "40"))])
 
