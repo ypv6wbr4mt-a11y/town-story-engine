@@ -130,7 +130,7 @@ beat(t, set="main_street",
      sfx=[["sparkle", W(t, "pennyworth!\""), 0.5]],
      life=[2, 1],
      shots=[shot(0, "banker", "medium", "ground", 0, punch=0.08),
-            shot(W(t, "pennyworth!\"", off=-0.05), ["banker", "kai", "lily"], "wide", "chest", 5)])
+            shot(W(t, "pennyworth!\"", off=-0.05), ["banker", "kai", "lily"], "medium", "chest", 5)])
 
 # 5 everyone loved him, except Mina (11, loves numbers)
 t = "Everyone loved him, except Mina, age eleven, who loved numbers more."
