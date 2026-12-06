@@ -54,7 +54,7 @@ beat(t, set="main_street",
      sfx=[["whoosh", 0.0, 0.6], ["metal_heavy", 0.62, 0.8], ["coins", W(t, "paid"), 0.9]],
      life=[3, 1],
      shots=[shot(0, "jax", "medium", "chest", 35, follow=True, amount=0.5),
-            shot(0.6, "prop:trash can", "medium", "ground", 0, punch=0.08),
+            shot(0.6, "prop:trash can", "wide", "ground", 20, punch=0.08),
             shot(W(t, "paid", off=-0.2), "jax", "medium", "chest", 10, punch=W(t, "paid"))])
 
 # 1 cutting the bakery line: +5
