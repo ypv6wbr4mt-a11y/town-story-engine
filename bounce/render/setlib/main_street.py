@@ -146,7 +146,10 @@ def build(rng, lk):
         F.box((x0 + 13.0, 28.9, 2.8), (2.4, 0.2, 5.6), dark)
         for j in range(8):
             F.box((x0 + 2.5 + j * 1.0, 27.8, 6.9), (1.0, 2.4, 0.3), aw[i % 4][j % 2])
-    F.build()
+    for x in range(-90, 100, 22):                       # far-sidewalk trees go with the far shops
+        K._round_tree(F, x + rng.uniform(-3, 3), 25.5, 1.1, mat("ms_leaf", "#3fa548", 0.8),
+                      mat("ms_trunk", "#7a4a2c", 0.9), rng)
+    S.cutaway(F.build(), (0, 22.0, 0), (0, -1, 0))      # a long wide shot from across the road never sits inside
 
     # street furniture: lamps (lit at night), planters, benches, trees on the far sidewalk
     L = Batch("ms_lamps")
@@ -166,8 +169,6 @@ def build(rng, lk):
             P.box((x + j, -5.3, 2.0), (0.35, 0.35, 0.35), flower)
     T = Batch("ms_trees")
     trunk = mat("ms_trunk", "#7a4a2c", 0.9)
-    for x in range(-90, 100, 22):
-        K._round_tree(T, x + rng.uniform(-3, 3), 25.5, 1.1, leaf, trunk, rng)
     for i in range(80):
         a = rng.uniform(0, 2 * math.pi)
         r = rng.uniform(120, 300)
