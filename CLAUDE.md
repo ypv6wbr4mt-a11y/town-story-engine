@@ -28,6 +28,10 @@ Most people using this folder are beginners: often young, often new to coding an
 
 If `settings.json` does not exist yet, the user has not been set up: start with the `setup` skill before anything else.
 
+**Saved voice:** if `my_settings.json` exists, it holds the user's chosen settings (voice: ElevenLabs "Adam",
+lively, 10% slower; make voices with `--target 0` so the pace follows the voice). When `settings.json` is missing,
+copy `my_settings.json` to `settings.json` first. The ElevenLabs key is never in it: keys go in `keys.env`.
+
 ## The commands (you run these)
 
 ```
