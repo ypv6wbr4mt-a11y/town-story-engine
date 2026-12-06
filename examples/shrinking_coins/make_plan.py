@@ -73,7 +73,7 @@ beat(t, set="main_street",
      signs=[{"text": "+5", "over": "dex", "color": GOLD, "show": W(t, "five"), "sfx": "coins", "size": 1.2}],
      life=[2, 0],
      shots=[shot(0, "dex", "medium", "chest", -45, follow=True),
-            shot(W(t, "bakery", off=-0.15), "dex", "medium", "high", -30),
+            shot(W(t, "bakery", off=-0.15), "dex", "medium", "chest", -45, follow=True),
             shot(W(t, "five", off=-0.1), ["dex", "grandma"], "medium", "chest", 0, punch=W(t, "five"))])
 
 # 2 the mustache on the park statue: +25
