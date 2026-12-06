@@ -1,7 +1,7 @@
 """bank_inside: inside the Pennyworth bank, after hours (saved set; metadata in bank_inside.json). Warm lamp light.
 
 Marble checker floor with a purple carpet runner, dark wood panels, cream walls with gold trim. The Banker's big
-desk sits left of centre (top x -7..1, y -6.6..-3.4, z 3.3: plan props "on": "bank_desk"), a green banker's lamp on
+desk sits left of centre (top x -7..1, y -6.6..-3.4, z 2.6: plan props "on": "bank_desk"), a green banker's lamp on
 it. On the back wall (y -12): a framed portrait of the Banker and a gold "$" crest; the vault opening at x 4..11.2,
 z 0..7.4, with the vault room behind it (gold piles, lit). The vault door itself is the plan prop "vault_door" at
 [4.0, -11.6, 0] (yaw 0 shut, -100 open) and the lever is "vault_lever" at [12.6, -11.5, 2.6]. A side door on the left
@@ -87,18 +87,18 @@ def build(rng, lk):
     # the Banker's desk + green banker's lamp, money bags, a coin-counting scale
     D = Batch("bi_desk")
     wood, wood2 = mat("bi_wood", "#7a3e1d", 0.55), mat("bi_wood2", "#5b2d14", 0.6)
-    D.box((-3.0, -5.0, 3.1), (8.4, 3.6, 0.4), wood)
-    D.box((-3.0, -5.0, 1.45), (8.0, 3.2, 2.9), wood2)
-    D.box((-3.0, -3.38, 1.6), (6.8, 0.06, 2.0), mat("bi_desk_panel", "#6b3418", 0.6))
-    D.box((-3.0, -3.33, 1.6), (1.0, 0.05, 0.4), gold)
-    D.cone((-6.2, -6.0, 3.3), 0.35, 0.3, 1.4, gold, sides=10)                             # lamp
-    D.box((-6.2, -5.7, 4.9), (2.0, 0.9, 0.5), emit_mat("bi_lampshade", "#16a34a", 1.2))
+    D.box((-3.0, -5.0, 2.4), (8.4, 3.6, 0.4), wood)                                      # top at z 2.6
+    D.box((-3.0, -5.0, 1.1), (8.0, 3.2, 2.2), wood2)
+    D.box((-3.0, -3.38, 1.2), (6.8, 0.06, 1.6), mat("bi_desk_panel", "#6b3418", 0.6))
+    D.box((-3.0, -3.33, 1.2), (1.0, 0.05, 0.4), gold)
+    D.cone((-6.2, -6.0, 2.6), 0.35, 0.3, 1.4, gold, sides=10)                             # lamp
+    D.box((-6.2, -5.7, 4.2), (2.0, 0.9, 0.5), emit_mat("bi_lampshade", "#16a34a", 1.2))
     for (x, y) in ((-12.0, -9.0), (-10.4, -9.6), (13.0, -6.0), (13.6, -3.5)):
         D.cone((x, y, 0.0), 0.9, 0.5, 1.6, mat("bi_bag", "#c8a26a", 0.9), sides=9)       # money bags
         D.cone((x, y, 1.6), 0.5, 0.15, 0.5, mat("bi_bag", "#c8a26a", 0.9), sides=9)
         D.box((x, y + 0.85, 0.9), (0.6, 0.05, 0.6), mat("bi_bagmark", "#166534", 0.7))
     D.build()
-    S.point((-6.2, -5.0, 4.6), "#ffe2a8", 180.0, 0.6)                                    # lamp glow on his face
+    S.point((-6.2, -5.0, 3.9), "#ffe2a8", 180.0, 0.6)                                    # lamp glow on his face
 
     C = Batch("bi_ceiling")
     C.box((0, 0, H + 0.2), (X1 - X0 + 80, Y1 - Y0 + 80, 0.4), mat("bi_ceiling", "#efe4cc", 0.8))

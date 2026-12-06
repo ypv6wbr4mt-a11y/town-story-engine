@@ -114,7 +114,8 @@ beat(t, set="main_street",
      shots=[shot(0, "banker", "medium", "chest", 30, follow=True),
             shot(W(t, "shiny", off=-0.2), "banker", "close", "chest", 15, follow=True),
             shot(W(t, "rolled", off=-0.1), "banker", "medium", "chest", 60, follow=True),
-            shot(W(t, "handing", off=-0.1), ["kai", "banker"], "medium", "chest", -50)])
+            shot(W(t, "handing", off=-0.1), "banker", "medium", "chest", -10)],
+     contacts=[["banker", "kai", W(t, "handing", off=-0.8), W(t, "coins", off=0.5)]])
 
 # 4 "Excellent mischief, Pennyworth!" outside the town hall
 t = "\"Excellent mischief, Pennyworth!\" he'd sing."
@@ -214,7 +215,7 @@ beat(t, set="park",
 # 9 that night she creeps to the bank and peeks through the glowing window
 t = "That night, she crept to the bank and peeked through a window."
 beat(t, set="main_street", look="night",
-     place={"mina": [-17.0, 2.6, -90]},
+     place={"mina": [-22.0, -1.0, -110]},
      do=[{"who": "mina", "do": "scurry", "to": [-10.6, -4.9], "at": 0.1},
          {"who": "mina", "do": "face", "face": "sus", "at": 0},
          {"who": "mina", "do": "turn", "yaw": -60, "at": W(t, "peeked", off=-0.15)},
@@ -233,14 +234,13 @@ beat(t, set="bank_inside",
      props=[{"prop": "ledger_open", "name": "giant ledger", "on": "bank_desk", "x": -3.2, "y": -5.0},
             {"prop": "coin_pile", "name": "coins", "on": "bank_desk", "x": 0.2, "y": -5.2}],
      do=[{"who": "banker", "do": "face", "face": "evil", "at": 0},
-         {"who": "banker", "do": "look", "nod": 22, "at": 0.05},
          {"who": "banker", "do": "nod", "at": W(t, "chuckling")},
          {"who": "banker", "do": "nod", "at": W(t, "giant")},
          {"who": "banker", "do": "pose", "pose": "scrub", "face": "evil", "at": W(t, "\"every"), "keep": True},
          {"who": "banker", "do": "pose", "pose": "hips", "face": "smug", "at": W(t, "he"), "keep": True}],
      sfx=[["coins", W(t, "pays"), 0.4]],
      life=[0, 0],
-     shots=[shot(0, ["banker", "prop:giant ledger"], "medium", "high", 15),
+     shots=[shot(0, ["banker", "prop:giant ledger"], "medium", "chest", 15),
             shot(W(t, "\"every", off=-0.05), "banker", "close", "high", -10),
             shot(W(t, "end", off=-0.1), "banker", "medium", "high", 25, punch=W(t, "he"))])
 
@@ -262,7 +262,7 @@ beat(t, set="bank_inside",
 # 12 the Banker spins round: Theo is standing right beside him
 t = "The Banker spun around, and Theo was standing right beside him."
 beat(t, set="bank_inside",
-     place={"banker": [-3.0, -7.6, -70], "theo": [1.4, -7.4, -20], "mina": [-11.0, 2.0, -50]},
+     place={"banker": [-2.6, -1.4, -70], "theo": [1.4, -1.8, -20], "mina": [-11.0, 2.0, -50]},
      props=[{"prop": "ledger_open", "name": "giant ledger", "on": "bank_desk", "x": -3.2, "y": -5.0}],
      do=[{"who": "banker", "do": "turn", "yaw": 40, "at": W(t, "spun", off=-0.05)},
          {"who": "banker", "do": "face", "face": "angry", "at": W(t, "around")},
@@ -272,7 +272,7 @@ beat(t, set="bank_inside",
          {"who": "mina", "do": "face", "face": "terror", "at": W(t, "theo", off=0.05)}],
      sfx=[["whoosh", W(t, "spun"), 0.5]],
      life=[0, 0],
-     shots=[shot(0, "banker", "medium", "high", 50),
+     shots=[shot(0, "banker", "medium", "chest", 50),
             shot(W(t, "theo", off=-0.1), ["theo", "banker"], "medium", "chest", 0, punch=W(t, "theo")),
             shot(W(t, "beside", off=-0.05), "mina", "close", "chest", 0)])
 
