@@ -99,12 +99,12 @@ beat(t, set="park",
 t = ("Every morning, the Banker, a smiling man in a shiny purple vest, rolled his cart down Main Street handing out "
      "coins.")
 beat(t, set="main_street",
-     place={"banker": [-13.0, 2.2, -90], "kai": [-1.5, -1.8, 25], "lily": [5.5, -2.0, -15], "ben": [12.5, -1.6, -35]},
+     place={"banker": [-13.0, 2.2, -90], "kai": [15.6, -0.6, 60], "lily": [19.8, -1.6, 45], "ben": [23.6, -0.8, 35]},
      props=[{"prop": "coin_cart", "name": "cart", "trail": "banker", "ahead": -4.2, "yaw": 180}],
-     do=[{"who": "banker", "do": "walk", "to": [21.0, 2.2], "at": 0},
+     do=[{"who": "banker", "do": "walk", "to": [13.0, 2.2], "at": 0},
+         {"who": "banker", "do": "give", "to": "kai", "item": "coin", "at": W(t, "handing")},
          {"who": "banker", "do": "face", "face": "grin", "at": W(t, "smiling")},
          {"who": "kai", "do": "wave", "at": W(t, "banker")},
-         {"who": "kai", "do": "hold", "item": "coin", "at": W(t, "handing")},
          {"who": "kai", "do": "face", "face": "joy", "at": W(t, "handing")},
          {"who": "lily", "do": "hold", "item": "coin", "at": W(t, "out")},
          {"who": "lily", "do": "hop", "at": W(t, "out", off=0.05)},
@@ -113,8 +113,8 @@ beat(t, set="main_street",
      life=[0, 2],
      shots=[shot(0, "banker", "medium", "chest", 30, follow=True),
             shot(W(t, "shiny", off=-0.2), "banker", "close", "chest", 15, follow=True),
-            shot(W(t, "rolled", off=-0.1), "banker", "wide", "chest", 25, follow=True),
-            shot(W(t, "handing", off=-0.1), "banker", "medium", "chest", 35, follow=True)])
+            shot(W(t, "rolled", off=-0.1), "banker", "medium", "chest", 60, follow=True),
+            shot(W(t, "handing", off=-0.1), ["kai", "banker"], "medium", "chest", -50)])
 
 # 4 "Excellent mischief, Pennyworth!" outside the town hall
 t = "\"Excellent mischief, Pennyworth!\" he'd sing."
@@ -147,7 +147,7 @@ beat(t, set="main_street",
      signs=[{"text": "11", "over": "mina", "color": WHITE, "show": W(t, "eleven"), "hide": W(t, "who"), "size": 1.0},
             {"text": "1+1=2", "over": "mina", "color": GOLD, "show": W(t, "numbers"), "size": 0.8, "sfx": "pop"}],
      life=[2, 1],
-     shots=[shot(0, ["kai", "lily"], "medium", "chest", 15),
+     shots=[shot(0, ["kai", "lily", "banker"], "wide", "chest", 15),
             shot(W(t, "except", off=-0.1), "mina", "medium", "chest", -10, punch=W(t, "mina")),
             shot(W(t, "who", off=-0.05), "mina", "close", "chest", 10)])
 

@@ -152,12 +152,13 @@ def build(rng, lk):
     S.cutaway(F.build(), (0, 22.0, 0), (0, -1, 0))      # a long wide shot from across the road never sits inside
 
     # street furniture: lamps (lit at night), planters, benches, trees on the far sidewalk
-    L = Batch("ms_lamps")
     pole, lampg = mat("ms_pole", "#1f2937", 0.4), emit_mat("ms_lampglass", "#fff1c1", 6.0 if night else 0.6)
-    for x in (-40.0, -13.0, 9.5, 38.0):
+    for x in (-40.0, -13.0, 9.5, 38.0):                 # each lamp hides when it would block the shot's subject
+        L = Batch("ms_lamp")
         L.box((x, 5.6, 4.0), (0.35, 0.35, 8.0), pole)
         L.box((x, 5.6, 8.4), (1.0, 1.0, 1.0), lampg)
         L.box((x, 5.6, 9.0), (1.3, 1.3, 0.25), pole)
+        S.occluder(L.build())
         if night:
             S.point((x, 5.0, 8.0), "#ffd9a0", 700.0, 0.8)
     P = Batch("ms_planters")
@@ -173,7 +174,6 @@ def build(rng, lk):
         a = rng.uniform(0, 2 * math.pi)
         r = rng.uniform(120, 300)
         K._round_tree(T, math.cos(a) * r, math.sin(a) * r, rng.uniform(1.8, 3.0), leaf, trunk, rng)
-    L.build()
     P.build()
     T.build()
     for x in (-44.0, 46.0):
