@@ -95,6 +95,8 @@ def elevenlabs(text, voice, speed, out_dir):
     except urllib.error.HTTPError as e:
         raise RuntimeError("ElevenLabs said no (HTTP %d): %s" % (e.code, e.read()[:300].decode("utf8", "replace")))
     open(path, "wb").write(data)
+    if _vs("remove_breaths", 1.0):
+        remove_breaths(path)
     semis = _vs("pitch", 0.0)  # raise/lower the voice by this many semitones (keeps the same speed)
     if semis:
         tmp = os.path.join(out_dir, "vo_raw_unpitched.mp3")
@@ -103,6 +105,38 @@ def elevenlabs(text, voice, speed, out_dir):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "rubberband=pitch=%.4f" % (2 ** (semis / 12.0)),
                         "-b:a", "192k", path], check=True)
     return path
+
+
+def remove_breaths(path):
+    """Silence breaths: stretches between words that stay far below the speaking level for 0.12 s or more."""
+    import subprocess, numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    hop = 441                                                    # 10 ms frames
+    n = len(x) // hop
+    db = 20 * np.log10(np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-9)
+    speech = np.median(db[db > db.max() - 30])                   # typical speaking level
+    quiet = db < speech - 22                                     # breaths sit ~25-30 dB under the voice
+    gain = np.ones(n, np.float32)
+    i = 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            if j - i >= 12:
+                gain[i:j] = 0.0
+            i = j
+        else:
+            i += 1
+    g = np.repeat(np.convolve(gain, np.ones(3) / 3, "same"), hop)   # 30 ms soft edges
+    g = np.concatenate([g, np.ones(len(x) - len(g), np.float32)])
+    y = (x * g * 32767).astype(np.int16).tobytes()
+    tmp = path + ".nobreath.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ac", "1", "-ar", "44100", "-i", "-", "-b:a", "192k",
+                    tmp], input=y, check=True)
+    os.replace(tmp, path)
 
 
 def _vs(name, default):
