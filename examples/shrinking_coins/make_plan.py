@@ -436,7 +436,7 @@ beat(t, set="main_street",
      shots=[shot(0, ["mina", "theo"], "medium", "chest", 25, follow=True),
             shot(W(t, "rolled", off=-0.1), ["mina", "prop:cart"], "wide", "chest", 35, follow=True),
             shot(W(t, "singing:", off=-0.1), ["mina", "theo"], "medium", "chest", 10, follow=True),
-            shot(W(t, "kindness,", off=-0.05), ["mina", "theo", "kai"], "wide", "high", 15)])
+            shot(W(t, "kindness,", off=-0.05), ["mina", "theo"], "wide", "chest", 15)])
 
 plan = {"cast": {"banker": "mayor", "banker2": "banker_plain", "mina": "tess", "theo": "theo", "jax": "jax",
                  "kai": "kai", "dex": "dex", "milo": "milo", "lily": "lily", "ben": "ben", "zoe": "zoe",
