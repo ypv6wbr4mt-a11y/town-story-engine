@@ -82,13 +82,16 @@ def elevenlabs(text, voice, speed, out_dir):
     key = settings.key("ELEVENLABS_API_KEY")
     if not key:
         raise RuntimeError("no ELEVENLABS_API_KEY in keys.env")
+    # Cloud sessions: ELEVENLABS_API_KEY=proxy-injected means the key is stored as a network secret and the
+    # agent proxy adds the xi-api-key header itself, so we send none.
+    auth = {} if key == "proxy-injected" else {"xi-api-key": key}
     req = urllib.request.Request(
         "https://api.elevenlabs.io/v1/text-to-speech/%s" % voice,
         data=json.dumps(dict(text=text, model_id="eleven_multilingual_v2",
                              voice_settings=dict(stability=_vs("stability", 0.45), similarity_boost=0.8,
                                                  style=_vs("style", 0.0), use_speaker_boost=True,
                                                  speed=max(0.7, min(1.2, speed))))).encode(),
-        headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+        headers={**auth, "Content-Type": "application/json", "Accept": "audio/mpeg"})
     path = os.path.join(out_dir, "vo_raw.mp3")
     try:
         data = urllib.request.urlopen(req, timeout=300).read()
