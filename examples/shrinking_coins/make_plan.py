@@ -159,11 +159,10 @@ beat(t, set="dining_room",
      props=[{"prop": "homework", "name": "notebook", "on": "dining_table", "x": -4.0, "y": -7.4}],
      do=[{"who": "mina", "do": "sit", "on": "chair2", "at": 0},
          {"who": "mina", "do": "face", "face": "sus", "at": 0},
-         {"who": "mina", "do": "draw", "at": W(t, "circled", off=-0.1), "until": W(t, "notebook")},
-         {"who": "mina", "do": "face", "face": "shock", "at": W(t, "notebook")}],
-     signs=[{"text": "40?", "pos": [-4.0, -7.0, 7.6], "color": RED, "show": W(t, "something"), "size": 0.7}],
+         {"who": "mina", "do": "draw", "at": W(t, "circled", off=-0.1), "until": W(t, "notebook", off=1.0)}],
+     signs=[{"text": "40?", "pos": [-4.0, -11.0, 8.2], "color": RED, "show": W(t, "something"), "size": 0.7}],
      life=[0, 0],
-     shots=[shot(0, "mina", "medium", "high", 0),
+     shots=[shot(0, "mina", "medium", "chest", 0),
             shot(W(t, "something", off=-0.05), ["mina", "prop:notebook"], "medium", "high", 20)])
 
 # 7 the stink bomb in the town hall used to pay 50; now 40
