@@ -1848,20 +1848,10 @@
     },
     {
      "at": "w5-0.05",
-     "on": [
-      "banker",
-      "prop:vault"
-     ],
-     "size": "wide",
+     "on": "banker",
+     "size": "medium",
      "height": "chest",
      "az": -30
-    },
-    {
-     "at": "w9-0.05",
-     "on": "mina",
-     "size": "close",
-     "height": "chest",
-     "az": 10
     }
    ]
   },

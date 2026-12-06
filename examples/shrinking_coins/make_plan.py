@@ -306,8 +306,7 @@ beat(t, set="bank_inside",
          {"who": "mina", "do": "pose", "pose": "hips", "face": "angry", "at": W(t, "\"we"), "keep": True}],
      life=[0, 0],
      shots=[shot(0, "mina", "medium", "chest", -15, punch=0.08),
-            shot(W(t, "\"we", off=-0.05), ["banker", "prop:vault"], "wide", "chest", -30),
-            shot(W(t, "other", off=-0.05), "mina", "close", "chest", 10)])
+            shot(W(t, "\"we", off=-0.05), "banker", "medium", "chest", -30)])
 
 # 15 Theo's face falls; he yanks the vault lever and the door slams on the Banker
 t = ("Theo's face fell. Then he grabbed the vault lever and slammed the door shut with the Banker inside.")
