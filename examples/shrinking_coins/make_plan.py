@@ -279,7 +279,7 @@ beat(t, set="bank_inside",
 # 13 "He promised me free jelly donuts," Theo whispers
 t = "\"He promised me free jelly donuts,\" Theo whispered. \"I didn't think it would hurt anyone.\""
 beat(t, set="bank_inside",
-     place={"theo": [1.0, -2.0, -30], "banker": [-3.0, -7.6, 20], "mina": [-5.6, 1.0, -55]},
+     place={"theo": [1.0, -2.0, -30], "banker": [-3.0, -7.6, 20], "mina": [-2.8, 0.8, -55]},
      props=[{"prop": "ledger_open", "name": "giant ledger", "on": "bank_desk", "x": -3.2, "y": -5.0}],
      do=[{"who": "theo", "do": "hold", "item": "donut_box", "at": 0},
          {"who": "theo", "do": "face", "face": "teary", "at": 0},
@@ -289,7 +289,7 @@ beat(t, set="bank_inside",
          {"who": "theo", "do": "face", "face": "sob", "at": W(t, "hurt")}],
      life=[0, 0],
      shots=[shot(0, "theo", "medium", "chest", -10),
-            shot(W(t, "donuts,\"", off=-0.1), "theo", "close", "chest", 10),
+            shot(W(t, "donuts,\"", off=-0.1), "theo", "medium", "chest", 15),
             shot(W(t, "\"i", off=-0.05), ["theo", "mina"], "medium", "chest", -20)])
 
 # 14 "It's hurting everyone!" - the Banker backs away into his open vault
