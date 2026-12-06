@@ -383,9 +383,9 @@ beat(t, set="main_street",
 # 18 fixing fences, sharing lunch, returning lost mittens (all in the park)
 t = "like fixing fences, sharing lunch, or returning lost mittens."
 beat(t, set="park",
-     place={"remy": [-13.7, -6.8, 0], "ivy": [-0.4, -0.6, -60], "zoe": [2.6, -3.4, 47],
-            "skye": [9.6, -0.6, -60], "ben": [12.6, -3.4, 47]},
-     props=[{"prop": "fence", "name": "fence", "pos": [-14.0, -5.4, 0]}],
+     place={"remy": [-11.7, -10.0, 0], "ivy": [-0.6, -2.0, -70], "zoe": [2.6, -3.0, 72],
+            "skye": [9.4, -2.0, -70], "ben": [12.6, -3.0, 72]},
+     props=[{"prop": "fence", "name": "fence", "pos": [-12.0, -8.6, 0]}],
      do=[{"who": "remy", "do": "hold", "item": "hammer", "at": 0},
          {"who": "remy", "do": "loop", "kind": "swat", "at": 0.05, "until": W(t, "lunch")},
          {"who": "remy", "do": "face", "face": "happy", "at": 0},
@@ -399,8 +399,8 @@ beat(t, set="park",
      sfx=[["wood_knock", 0.1, 0.5], ["wood_knock", W(t, "fences"), 0.5]],
      life=[0, 1],
      shots=[shot(0, "remy", "medium", "chest", 0),
-            shot(W(t, "sharing", off=-0.08), "zoe", "medium", "chest", -47),
-            shot(W(t, "returning", off=-0.08), "ben", "medium", "chest", -47)])
+            shot(W(t, "sharing", off=-0.08), "zoe", "medium", "chest", -52),
+            shot(W(t, "returning", off=-0.08), "ben", "medium", "chest", -52)])
 
 # 19 the Banker gets a broom and a plain gray vest
 t = "The Banker got a broom and a plain gray vest."
