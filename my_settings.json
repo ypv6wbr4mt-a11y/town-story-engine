@@ -7,8 +7,8 @@
     "elevenlabs_voice": "pNInz6obpgDQGcFmaJgB",
     "stability": 0.25,
     "style": 0.5,
-    "pitch": 0.0,
-    "tempo": 1.06
+    "pitch": 0.845,
+    "tempo": 1.378
   },
   "blender": "",
   "render_jobs": 3
