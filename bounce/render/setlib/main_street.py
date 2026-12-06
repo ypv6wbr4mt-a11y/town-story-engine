@@ -45,6 +45,7 @@ def build(rng, lk):
     dark = mat("ms_dark", "#3b2a20", 0.7)
     YF = -6.5                                                                 # shop fronts
     B = Batch("ms_shops")
+    signs = []                                                                # text on the shop fronts
 
     def shop(x0, x1, h, wall, awning=None, sign=None, sign_c="#1f2937", door=None, win=None, depth=16.0):
         B.box(((x0 + x1) / 2, YF - depth / 2, h / 2), (x1 - x0, depth, h), wall)
@@ -65,7 +66,7 @@ def build(rng, lk):
         if sign:
             B.box(((x0 + x1) / 2, YF + 0.25, h - 1.6), (min(x1 - x0 - 1.0, len(sign) * 1.35 + 1.5), 0.3, 2.0),
                   mat("ms_sign_%d" % int(x0), "#fff7ed", 0.6))
-            K.text(sign, ((x0 + x1) / 2, YF + 0.45, h - 1.6), 1.35, sign_c)
+            signs.append(K.text(sign, ((x0 + x1) / 2, YF + 0.45, h - 1.6), 1.35, sign_c))
 
     # BAKERY (x -31 .. -15)
     pink, pink2 = mat("ms_pink", "#f9c6d3", 0.8), mat("ms_pink2", "#ec4899", 0.6)
@@ -96,8 +97,8 @@ def build(rng, lk):
     B.box((3.0, YF + 0.2, 3.5), (4.0, 0.1, 6.8), mat("ms_bankdoor", "#6b3f1f", 0.6))
     B.box((3.0, YF + 0.26, 3.5), (0.12, 0.1, 6.8), gold)
     B.box((-2.0, YF + 2.45, 10.5), (12.0, 0.3, 2.2), mat("ms_banksign", "#1e1b4b", 0.5))
-    K.text("BANK", (-2.0, YF + 2.65, 10.5), 1.9, "#facc15", emit=1.2 if night else 0.0)
-    K.text("$", (-2.0, YF + 1.2, 14.0), 1.6, "#facc15")
+    signs.append(K.text("BANK", (-2.0, YF + 2.65, 10.5), 1.9, "#facc15", emit=1.2 if night else 0.0))
+    signs.append(K.text("$", (-2.0, YF + 1.2, 14.0), 1.6, "#facc15"))
 
     # TOWN HALL (x 11 .. 37): brick, columns, steps, clock tower
     brick = S._brick_mat("ms_brick", "#b4533f", "#a24735", "#efe2da", scale=1.4)
@@ -114,12 +115,12 @@ def build(rng, lk):
     B.box((24.0, YF + 0.1, 3.4), (3.4, 0.2, 6.6), white)
     B.box((24.0, YF + 0.2, 3.3), (2.8, 0.1, 6.2), dark)
     B.box((24.0, YF + 2.85, 14.2), (16.0, 0.3, 2.0), mat("ms_hallsign", "#14532d", 0.5))
-    K.text("PENNYWORTH TOWN HALL", (24.0, YF + 3.05, 14.2), 1.05, "#fde68a")
+    signs.append(K.text("PENNYWORTH TOWN HALL", (24.0, YF + 3.05, 14.2), 1.05, "#fde68a"))
     B.box((24.0, YF - 6.0, 21.0), (7.0, 7.0, 10.0), brick)                                     # clock tower
     B.box((24.0, YF - 6.0, 26.4), (8.0, 8.0, 0.8), white)
     B.cone((24.0, YF - 6.0, 26.8), 5.2, 0.0, 6.0, mat("ms_roof", "#1e3a5f", 0.6), sides=4, rot=math.pi / 4)
     B.cone((24.0, YF - 2.4, 20.6), 2.4, 2.4, 0.3, white, sides=24)                            # clock face
-    S.cutaway(B.build(), (0, YF - 0.6, 0), (0, 1, 0))      # a camera behind the shop fronts never sees a wall
+    S.cutaway(B.build() + signs, (0, YF - 0.6, 0), (0, 1, 0))      # a camera behind the shop fronts never sees a wall
     clock = Batch("ms_clock")
     clock.cone((24.0, YF - 2.0, 20.6), 2.1, 2.1, 0.12, mat("ms_clockface", "#fffbeb", 0.5), sides=24)
     clock.build()
@@ -161,20 +162,20 @@ def build(rng, lk):
         S.occluder(L.build())
         if night:
             S.point((x, 5.0, 8.0), "#ffd9a0", 700.0, 0.8)
-    P = Batch("ms_planters")
     box_c, leaf, flower = mat("ms_planter", "#78350f", 0.8), mat("ms_leaf", "#3fa548", 0.8), mat("ms_flower", "#f472b6", 0.6)
     for x in (-33.0, -14.0, 9.8, 37.5, -52.0, 56.0):
+        P = Batch("ms_planter")
         P.box((x, -5.4, 0.7), (2.2, 1.2, 1.4), box_c)
         P.box((x, -5.4, 1.6), (2.0, 1.0, 0.6), leaf)
         for j in (-0.6, 0.0, 0.6):
             P.box((x + j, -5.3, 2.0), (0.35, 0.35, 0.35), flower)
+        S.occluder(P.build())
     T = Batch("ms_trees")
     trunk = mat("ms_trunk", "#7a4a2c", 0.9)
     for i in range(80):
         a = rng.uniform(0, 2 * math.pi)
         r = rng.uniform(120, 300)
         K._round_tree(T, math.cos(a) * r, math.sin(a) * r, rng.uniform(1.8, 3.0), leaf, trunk, rng)
-    P.build()
     T.build()
     for x in (-44.0, 46.0):
         K.place("park_bench", (x, 5.0, 0.16), yaw=180, occ=True)

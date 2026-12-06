@@ -336,9 +336,9 @@
     {
      "at": "w5-0.15",
      "on": "dex",
-     "size": "wide",
-     "height": "chest",
-     "az": -60
+     "size": "medium",
+     "height": "high",
+     "az": -30
     },
     {
      "at": "w6-0.1",
@@ -483,19 +483,19 @@
      -90
     ],
     "kai": [
-     -1.5,
-     -1.8,
-     25
+     15.6,
+     -0.6,
+     60
     ],
     "lily": [
-     5.5,
-     -2.0,
-     -15
+     19.8,
+     -1.6,
+     45
     ],
     "ben": [
-     12.5,
-     -1.6,
-     -35
+     23.6,
+     -0.8,
+     35
     ]
    },
    "props": [
@@ -512,10 +512,17 @@
      "who": "banker",
      "do": "walk",
      "to": [
-      21.0,
+      13.0,
       2.2
      ],
      "at": 0
+    },
+    {
+     "who": "banker",
+     "do": "give",
+     "to": "kai",
+     "item": "coin",
+     "at": "w18"
     },
     {
      "who": "banker",
@@ -527,12 +534,6 @@
      "who": "kai",
      "do": "wave",
      "at": "w3"
-    },
-    {
-     "who": "kai",
-     "do": "hold",
-     "item": "coin",
-     "at": "w18"
     },
     {
      "who": "kai",
@@ -593,18 +594,20 @@
     {
      "at": "w12-0.1",
      "on": "banker",
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
-     "az": 25,
+     "az": 60,
      "follow": true
     },
     {
      "at": "w18-0.1",
-     "on": "banker",
+     "on": [
+      "kai",
+      "banker"
+     ],
      "size": "medium",
      "height": "chest",
-     "az": 35,
-     "follow": true
+     "az": -50
     }
    ]
   },
@@ -827,9 +830,10 @@
      "at": 0,
      "on": [
       "kai",
-      "lily"
+      "lily",
+      "banker"
      ],
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
      "az": 15
     },
@@ -852,25 +856,30 @@
   },
   {
    "text": "One Tuesday, she circled something in her notebook.",
-   "set": "bedroom",
+   "set": "dining_room",
    "place": {
     "mina": [
-     7.4,
-     2.4,
-     -90
+     -4.0,
+     -10.0,
+     0
     ]
    },
    "props": [
     {
      "prop": "homework",
      "name": "notebook",
-     "on": "desk",
-     "x": 9.6,
-     "y": 2.4,
-     "yaw": 90
+     "on": "dining_table",
+     "x": -4.0,
+     "y": -7.4
     }
    ],
    "do": [
+    {
+     "who": "mina",
+     "do": "sit",
+     "on": "chair2",
+     "at": 0
+    },
     {
      "who": "mina",
      "do": "face",
@@ -894,9 +903,9 @@
     {
      "text": "40?",
      "pos": [
-      10.0,
-      2.4,
-      7.4
+      -4.0,
+      -7.0,
+      7.6
      ],
      "color": "#ef4444",
      "show": "w4",
@@ -913,7 +922,7 @@
      "on": "mina",
      "size": "medium",
      "height": "high",
-     "az": 35
+     "az": 0
     },
     {
      "at": "w4-0.05",
@@ -923,7 +932,7 @@
      ],
      "size": "medium",
      "height": "high",
-     "az": 60
+     "az": 20
     }
    ]
   },
@@ -1133,7 +1142,7 @@
     {
      "at": "w5-0.1",
      "on": "prop:stink cloud",
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0
     },
@@ -1270,8 +1279,8 @@
      "who": "mina",
      "do": "scurry",
      "to": [
-      -7.0,
-      -4.6
+      -10.6,
+      -4.9
      ],
      "at": 0.1
     },
@@ -1284,15 +1293,19 @@
     {
      "who": "mina",
      "do": "turn",
-     "yaw": 160,
-     "at": "w8-0.1"
+     "yaw": -60,
+     "at": "w8-0.15"
     },
     {
      "who": "mina",
-     "do": "look",
-     "nod": 10,
-     "turn": 10,
-     "at": "w9"
+     "do": "pose",
+     "pose": {
+      "torso.roll": -14,
+      "torso.twist": -20,
+      "head.turn": -35
+     },
+     "at": "w8",
+     "keep": true
     },
     {
      "who": "mina",
@@ -1317,9 +1330,9 @@
     {
      "at": "w6-0.1",
      "on": "mina",
-     "size": "wide",
+     "size": "close",
      "height": "chest",
-     "az": 40,
+     "az": 20,
      "follow": true
     },
     {
@@ -1327,7 +1340,7 @@
      "on": "mina",
      "size": "medium",
      "height": "chest",
-     "az": 15
+     "az": 0
     }
    ]
   },
