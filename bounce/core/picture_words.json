@@ -203,7 +203,8 @@
     "set:bedroom",
     "set:maze_deadend",
     "set:maze_exit",
-    "prop:door_leaf"
+    "prop:door_leaf",
+    "prop:vault_door"
    ]
   },
   {
@@ -380,7 +381,8 @@
     "set:school_hall",
     "set:school_hall_night",
     "set:maze_hall",
-    "set:maze_deadend"
+    "set:maze_deadend",
+    "set:main_street"
    ]
   },
   {
@@ -411,7 +413,8 @@
    ],
    "need": [
     "set:school_front",
-    "set:driveway"
+    "set:driveway",
+    "set:main_street"
    ]
   },
   {
@@ -835,11 +838,15 @@
   {
    "words": [
     "mitts",
-    "mitt"
+    "mitt",
+    "mitten",
+    "mittens"
    ],
    "need": [
     "held:oven_mitt",
-    "prop:oven_mitt"
+    "prop:oven_mitt",
+    "held:mitten",
+    "prop:mitten"
    ]
   },
   {
@@ -954,7 +961,9 @@
     "statue"
    ],
    "need": [
-    "prop:statue_broken"
+    "prop:statue_broken",
+    "prop:statue",
+    "prop:statue_mustache"
    ]
   },
   {
@@ -994,6 +1003,119 @@
     "verb:rock_race",
     "verb:run",
     "prop:finish_ribbon"
+   ]
+  },
+  {
+   "words": [
+    "coin",
+    "coins",
+    "money",
+    "paid",
+    "pay",
+    "pays"
+   ],
+   "need": [
+    "held:coin",
+    "prop:coin_pile",
+    "prop:coin_cart",
+    "prop:coin_burst",
+    "sign",
+    "set:bank_inside"
+   ]
+  },
+  {
+   "words": [
+    "cart"
+   ],
+   "need": [
+    "prop:coin_cart"
+   ]
+  },
+  {
+   "words": [
+    "ledger"
+   ],
+   "need": [
+    "prop:ledger_open",
+    "held:ledger"
+   ]
+  },
+  {
+   "words": [
+    "vault"
+   ],
+   "need": [
+    "prop:vault_door"
+   ]
+  },
+  {
+   "words": [
+    "lever"
+   ],
+   "need": [
+    "prop:vault_lever"
+   ]
+  },
+  {
+   "words": [
+    "bank"
+   ],
+   "need": [
+    "set:bank_inside",
+    "set:main_street"
+   ]
+  },
+  {
+   "words": [
+    "bakery"
+   ],
+   "need": [
+    "set:main_street"
+   ]
+  },
+  {
+   "words": [
+    "broom"
+   ],
+   "need": [
+    "held:broom"
+   ]
+  },
+  {
+   "words": [
+    "donut",
+    "donuts"
+   ],
+   "need": [
+    "held:donut",
+    "held:donut_box"
+   ]
+  },
+  {
+   "words": [
+    "stink"
+   ],
+   "need": [
+    "held:stink_bomb",
+    "prop:stink_bomb",
+    "prop:stink_cloud"
+   ]
+  },
+  {
+   "words": [
+    "fence",
+    "fences"
+   ],
+   "need": [
+    "prop:fence"
+   ]
+  },
+  {
+   "words": [
+    "mustache"
+   ],
+   "need": [
+    "prop:statue_mustache"
    ]
   }
  ]

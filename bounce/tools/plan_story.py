@@ -822,7 +822,7 @@ def build_beat(plan, i):
             if pr.get("on"):
                 px, py, pz = propinfo.place_on(b.get("set", "baseplate"), pr["on"], pr.get("x"), pr.get("y"))
             else:
-                px, py, pz = (list(pr["pos"]) + [0.0])[:3]
+                px, py, pz = (list(pr.get("pos", [0.0, 0.0])) + [0.0])[:3]
             nm = pr.get("name", pr["prop"])
             said = any(w and re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
@@ -834,6 +834,17 @@ def build_beat(plan, i):
                 for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                     if len(lp["path"][k_]) == 4:
                         lp["path"][k_] = lp["path"][k_] + (pz,)
+            if pr.get("trail") in actors:   # pushed / carried along: {"trail": "banker", "ahead": 3.6} keeps the prop
+                src = actors[pr["trail"]]   # that far in front of the person, facing their way (a cart, a pram)
+                ah, sd, keys, n_ = pr.get("ahead", 3.0), pr.get("side", 0.0), [], int(dur * 12) + 1
+                for k_ in range(n_):        # "side": shift to the person's left (+) / right (-), e.g. two pushers
+                    t_ = k_ / 12.0
+                    yw = src.value("root.yaw", t_)
+                    c_, s_ = math.cos(math.radians(yw)), math.sin(math.radians(yw))
+                    keys.append((t_, src.value("root.x", t_) - s_ * ah - c_ * sd,
+                                 src.value("root.y", t_) + c_ * ah - s_ * sd, yw + pr.get("yaw", 0), pz))
+                lp["path"] = keys
+                lp["pos"] = keys[0][1:3] + (pz,)
             if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                 sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                 lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])

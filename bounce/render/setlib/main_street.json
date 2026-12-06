@@ -1,0 +1,9 @@
+{
+  "use": "main street, downtown, shops, bakery, bank (outside), town hall, town square, town meeting, parade",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-20, -5, 20, 5],
+  "lanes": [[-90, -3.2, 90, -3.2], [-90, 4.6, 90, 4.6]],
+  "spots": [[-26, -3.5, 20], [-36, -2.0, -30], [32, -3.0, -20], [44, -2.5, 25], [-46, 3.0, 160]]
+}

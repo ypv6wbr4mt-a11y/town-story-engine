@@ -1,0 +1,9 @@
+{
+  "use": "inside the bank, banker's office, vault, money, counting coins, ledger, at night",
+  "look": "room",
+  "surface": "tile",
+  "ambience": null,
+  "stage": [-9, -9, 9, 6],
+  "lanes": [],
+  "spots": []
+}

@@ -625,12 +625,241 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ shrinking coins (2026-12-06)
+
+GOLD, GOLD2, GOLDD = "#facc15", "#fbbf24", "#b7791f"
+
+
+def _coin(k, x, y, z, r=0.32, tilt=(0, 0, 0)):
+    k.cyl(r, 0.1, (x, y, z), GOLD, rot=tilt, sides=20, rough=0.25, bevel=0.03)
+    k.cyl(r * 0.62, 0.11, (x, y, z), GOLD2, rot=tilt, sides=16, rough=0.3, bevel=0.0)
+
+
+def coin(k):
+    """One big cartoon gold coin, held up on edge (faces +y)."""
+    k.cyl(0.42, 0.12, (0, 0, 0.42), GOLD, rot=(90, 0, 0), sides=24, rough=0.22, bevel=0.04)
+    k.cyl(0.27, 0.13, (0, 0, 0.42), GOLD2, rot=(90, 0, 0), sides=20, rough=0.3, bevel=0.0)
+    k.box((0.08, 0.14, 0.32), (0, 0, 0.42), GOLDD, rough=0.4, bevel=0.0)
+
+
+def coin_pile(k):
+    """A heap of gold coins (about 2.6 wide, 1.3 tall)."""
+    r = random.Random(7)
+    for i in range(46):
+        a, d = r.uniform(0, 2 * math.pi), r.uniform(0, 1.0) ** 0.7
+        x, y = math.cos(a) * d * 1.2, math.sin(a) * d * 1.2
+        z = 0.08 + (1 - d) * 1.1 * r.uniform(0.7, 1.0)
+        _coin(k, x, y, z, tilt=(r.uniform(-25, 25), r.uniform(-25, 25), 0))
+
+
+def coin_burst(k):
+    """A spray of loose coins (falls from the sky as one cluster with a path)."""
+    r = random.Random(11)
+    for i in range(30):
+        _coin(k, r.uniform(-1.8, 1.8), r.uniform(-1.2, 1.2), r.uniform(0.2, 3.2), r=0.34,
+              tilt=(r.uniform(-80, 80), r.uniform(-80, 80), 0))
+
+
+def coin_cart(k):
+    """The Banker's push cart: wooden tray on two big wheels, piled with gold coins, a purple-and-gold canopy and a
+    push handle at the back (-y). About 4.4 wide, 3.4 deep, 6.2 tall."""
+    wood, wood2, purple = "#9a5b2a", "#7c4520", "#7e22ce"
+    k.box((4.0, 2.6, 1.0), (0, 0, 2.0), wood, rough=0.75, bevel=0.1)
+    k.box((4.2, 2.8, 0.25), (0, 0, 2.55), wood2, rough=0.75, bevel=0.06)
+    k.box((3.4, 0.08, 0.5), (0, 1.33, 2.0), GOLD, rough=0.3, bevel=0.02)              # gold stripe on the front
+    for x in (-2.15, 2.15):
+        k.cyl(1.05, 0.3, (x, 0, 1.05), "#3f2a1a", rot=(0, 90, 0), sides=20, rough=0.8, bevel=0.06)
+        k.cyl(0.35, 0.34, (x, 0, 1.05), GOLD, rot=(0, 90, 0), sides=12, rough=0.3, bevel=0.03)
+    k.box((0.25, 0.25, 0.7), (0, 1.1, 0.35), wood2, rough=0.8)                          # front leg
+    r = random.Random(5)
+    for i in range(40):                                                                 # heap of coins
+        x, y = r.uniform(-1.7, 1.7), r.uniform(-1.0, 1.0)
+        _coin(k, x, y, 2.7 + (1.0 - abs(x) / 1.7) * 0.8 * r.uniform(0.5, 1.0), r=0.3,
+              tilt=(r.uniform(-30, 30), r.uniform(-30, 30), 0))
+    for (x, y) in ((-1.9, -1.2), (1.9, -1.2), (-1.9, 1.2), (1.9, 1.2)):                 # canopy poles
+        k.box((0.16, 0.16, 3.0), (x, y, 4.1), GOLD2, rough=0.4, bevel=0.03)
+    k.box((4.4, 3.0, 0.3), (0, 0, 5.65), purple, rough=0.6, bevel=0.1)
+    for i in range(9):                                                                  # scalloped trim
+        k.box((0.42, 0.1, 0.4), (-1.9 + i * 0.475, 1.52, 5.35), GOLD if i % 2 else purple, rough=0.5, bevel=0.03)
+    k.box((1.6, 0.5, 0.6), (0, 0, 6.0), GOLD, rough=0.3, bevel=0.1)                     # $ crest
+    k.box((3.0, 0.2, 0.2), (0, -2.0, 3.1), wood2, rough=0.7, bevel=0.05)                # push handle
+    for x in (-1.4, 1.4):
+        k.box((0.2, 0.9, 0.2), (x, -1.6, 2.85), wood2, rot=(25, 0, 0), rough=0.7, bevel=0.05)
+
+
+def ledger(k):
+    """The Banker's giant ledger, closed: thick maroon book with gold corners and a $ (held up, faces +y)."""
+    k.box((1.9, 0.45, 2.4), (0, 0, 1.2), "#7f1d1d", rough=0.7, bevel=0.08)
+    k.box((1.8, 0.4, 2.3), (0.06, 0, 1.2), "#fef3c7", rough=0.9, bevel=0.02)            # pages
+    k.box((1.92, 0.47, 2.42), (-0.9, 0, 1.2), "#7f1d1d", rough=0.7, bevel=0.06)
+    for (x, z) in ((-0.8, 0.15), (0.8, 0.15), (-0.8, 2.25), (0.8, 2.25)):
+        k.box((0.3, 0.5, 0.3), (x, 0, z), GOLD, rough=0.3, bevel=0.04)
+    k.box((0.9, 0.06, 0.9), (0, 0.24, 1.35), GOLD, rough=0.3, bevel=0.03)
+    k.box((0.12, 0.08, 0.7), (0, 0.27, 1.35), "#7f1d1d", rough=0.5, bevel=0.0)
+
+
+def ledger_open(k):
+    """The giant ledger lying open on a desk: two big cream pages of red and black number rows (5.0 x 3.4)."""
+    k.box((5.0, 3.4, 0.25), (0, 0, 0.12), "#7f1d1d", rough=0.7, bevel=0.06)
+    for sx in (-1, 1):
+        k.box((2.3, 3.1, 0.3), (sx * 1.22, 0, 0.3), "#fef3c7", rot=(0, sx * -4, 0), rough=0.9, bevel=0.04)
+        for i in range(9):
+            w = 1.4 if i % 3 else 1.9
+            k.box((w, 0.08, 0.02), (sx * 1.22 - 0.1, 1.2 - i * 0.3, 0.47 + (1.1 - abs(sx * 1.22 - 0.1)) * 0.0),
+                  "#dc2626" if (i + (sx > 0)) % 3 == 0 else "#1f2937", rough=0.8, bevel=0.0)
+    k.box((0.1, 3.2, 0.3), (0, 0, 0.35), "#5b1414", rough=0.6, bevel=0.0)
+    k.box((0.12, 1.2, 0.12), (1.6, -0.3, 0.55), "#1f2937", rot=(0, 0, 35), rough=0.5, bevel=0.03)   # quill pen
+    k.box((0.3, 0.9, 0.06), (1.95, 0.15, 0.62), "#f8fafc", rot=(0, 0, 35), rough=0.7, bevel=0.02)
+
+
+def stink_bomb(k):
+    """A cartoon stink bomb: green glass ball with a cork and a skull-and-fumes label."""
+    k.sphere(0.45, (0, 0, 0.5), "#65a30d", rough=0.25)
+    k.cyl(0.16, 0.3, (0, 0, 1.0), "#a16207", rough=0.8, bevel=0.03)
+    k.box((0.42, 0.08, 0.3), (0, 0.42, 0.5), "#f8fafc", rough=0.7, bevel=0.02)
+    k.box((0.1, 0.09, 0.1), (0, 0.44, 0.55), "#111827", rough=0.7, bevel=0.0)
+
+
+def stink_cloud(k):
+    """A big puffy green stink cloud (about 7 wide, 5 tall)."""
+    r = random.Random(9)
+    for i in range(14):
+        k.sphere(r.uniform(1.0, 1.8), (r.uniform(-2.6, 2.6), r.uniform(-1.4, 1.4), r.uniform(1.2, 4.0)),
+                 r.choice(("#84cc16", "#a3e635", "#65a30d")), rough=0.95)
+
+
+def trash_can(k):
+    """A green metal street trash can with a lid (kicked over in the hook)."""
+    k.cyl(0.95, 2.6, (0, 0, 1.3), "#15803d", sides=18, rough=0.5, bevel=0.05)
+    for z in (0.5, 1.3, 2.1):
+        k.cyl(0.98, 0.12, (0, 0, z), "#166534", sides=18, rough=0.5, bevel=0.0)
+    k.cyl(1.02, 0.18, (0, 0, 2.7), "#14532d", sides=18, rough=0.5, bevel=0.04)
+    k.box((0.6, 0.2, 0.2), (0, 0, 2.85), "#14532d", rough=0.5, bevel=0.05)
+
+
+def statue(k, stache=False):
+    """The town founder's statue on a pedestal: a stone man in a long coat, one hand on his chest (8.6 tall)."""
+    k.box((4.0, 4.0, 2.4), (0, 0, 1.2), STONE2, rough=0.9, bevel=0.15)
+    k.box((4.4, 4.4, 0.4), (0, 0, 2.5), STONE, rough=0.9, bevel=0.1)
+    k.box((2.6, 0.08, 0.7), (0, 2.02, 1.4), "#a16207", rough=0.4, bevel=0.02)          # brass plaque
+    for x in (-0.55, 0.55):
+        k.box((0.95, 1.0, 2.2), (x, 0, 3.8), STONE2, rough=0.9, bevel=0.1)
+    k.box((2.4, 1.3, 2.4), (0, 0, 6.1), STONE2, rough=0.9, bevel=0.1)                  # coat
+    k.box((2.6, 1.4, 0.9), (0, 0, 4.9), STONE2, rough=0.9, bevel=0.1)                  # coat tails
+    k.box((0.9, 1.0, 2.1), (-1.65, 0, 6.0), STONE2, rough=0.9, bevel=0.1)
+    k.box((0.9, 0.9, 1.6), (1.25, 0.6, 6.5), STONE2, rot=(-60, 0, 20), rough=0.9, bevel=0.1)
+    k.box((1.6, 1.4, 1.5), (0, 0, 8.05), STONE, rough=0.9, bevel=0.15)                 # head
+    k.box((0.22, 0.05, 0.22), (-0.35, 0.72, 8.25), "#6b7280", rough=0.9, bevel=0.0)
+    k.box((0.22, 0.05, 0.22), (0.35, 0.72, 8.25), "#6b7280", rough=0.9, bevel=0.0)
+    k.box((1.8, 1.6, 0.25), (0, 0, 8.9), STONE2, rough=0.9, bevel=0.05)                # hat brim
+    k.box((1.2, 1.1, 0.9), (0, 0, 9.4), STONE2, rough=0.9, bevel=0.08)
+    if stache:                                                                          # fresh black paint
+        k.box((1.3, 0.12, 0.28), (0, 0.74, 7.88), "#111827", rough=0.25, bevel=0.06)
+        for sx in (-1, 1):
+            k.box((0.45, 0.12, 0.24), (sx * 0.78, 0.74, 8.0), "#111827", rot=(0, sx * -35, 0), rough=0.25, bevel=0.06)
+
+
+def statue_mustache(k):
+    statue(k, stache=True)
+
+
+def paintbrush(k):
+    """A big paintbrush dipped in black paint."""
+    k.cyl(0.12, 1.6, (0, 0, 0.8), "#b45309", sides=10, bevel=0.03)
+    k.box((0.42, 0.22, 0.25), (0, 0, 1.7), "#9ca3af", rough=0.3, bevel=0.03)
+    k.box((0.4, 0.2, 0.55), (0, 0, 2.05), "#111827", rough=0.4, bevel=0.06)
+
+
+def donut(k):
+    """A jelly donut: sugared bun with red jelly peeking out."""
+    k.sphere(0.48, (0, 0, 0.45), "#d97706", scale=(1, 1, 0.75), rough=0.8)
+    k.sphere(0.5, (0, 0, 0.47), "#fef3c7", scale=(0.92, 0.92, 0.6), rough=0.95)
+    k.sphere(0.16, (0, 0.42, 0.45), "#dc2626", rough=0.2)
+
+
+def donut_box(k):
+    """An open pink box of jelly donuts, held flat like a tray."""
+    k.box((2.2, 1.6, 0.35), (0, 0, 0.17), "#f9a8d4", rough=0.7, bevel=0.05)
+    k.box((2.2, 0.06, 1.4), (0, -0.82, 1.0), "#f9a8d4", rot=(-20, 0, 0), rough=0.7, bevel=0.03)
+    for (x, y) in ((-0.65, -0.35), (0.0, -0.35), (0.65, -0.35), (-0.65, 0.4), (0.0, 0.4), (0.65, 0.4)):
+        k.sphere(0.32, (x, y, 0.42), "#d97706", scale=(1, 1, 0.7), rough=0.8)
+        k.sphere(0.1, (x, y + 0.28, 0.45), "#dc2626", rough=0.2)
+
+
+def broom(k):
+    """A straw broom (held at the middle of the stick, bristles down)."""
+    k.cyl(0.12, 4.6, (0, 0, 3.1), "#b45309", sides=10, bevel=0.03)
+    k.box((1.3, 0.45, 0.3), (0, 0, 0.95), "#a16207", rough=0.8, bevel=0.06)
+    k.box((1.5, 0.4, 0.95), (0, 0, 0.45), "#eab308", rough=0.95, bevel=0.08)
+
+
+def hammer(k):
+    k.cyl(0.11, 1.5, (0, 0, 0.75), "#92400e", sides=10, bevel=0.03)
+    k.box((0.9, 0.35, 0.35), (0.1, 0, 1.55), "#6b7280", rough=0.3, bevel=0.06)
+
+
+def mitten(k):
+    """A knitted red mitten with a white cuff (lost and found)."""
+    k.box((0.75, 0.45, 1.0), (0, 0, 0.6), "#dc2626", rough=0.95, bevel=0.2)
+    k.box((0.3, 0.4, 0.5), (0.45, 0, 0.65), "#dc2626", rot=(0, 25, 0), rough=0.95, bevel=0.12)
+    k.box((0.85, 0.5, 0.3), (0, 0, 0.12), "#f8fafc", rough=0.95, bevel=0.08)
+
+
+def lunch(k):
+    """A bright lunch box with a handle on top."""
+    k.box((1.4, 0.7, 1.0), (0, 0, 0.5), "#2563eb", rough=0.5, bevel=0.1)
+    k.box((1.42, 0.72, 0.2), (0, 0, 0.75), "#facc15", rough=0.5, bevel=0.04)
+    k.box((0.6, 0.15, 0.15), (0, 0, 1.15), "#1e3a8a", rough=0.5, bevel=0.05)
+    for x in (-0.3, 0.3):
+        k.box((0.12, 0.12, 0.2), (x, 0, 1.03), "#1e3a8a", rough=0.5, bevel=0.03)
+
+
+def fence(k):
+    """A white picket fence section with one broken, crooked picket (about 8 wide, 3.4 tall)."""
+    for i in range(9):
+        x = -3.6 + i * 0.9
+        if i == 4:
+            k.box((0.55, 0.2, 2.2), (x + 0.3, 0.3, 0.9), "#f8fafc", rot=(0, 30, 0), rough=0.7, bevel=0.05)
+            continue
+        k.box((0.55, 0.2, 3.0), (x, 0, 1.5), "#f8fafc", rough=0.7, bevel=0.05)
+        k.box((0.4, 0.2, 0.4), (x, 0, 3.1), "#f8fafc", rot=(0, 45, 0), rough=0.7, bevel=0.05)
+    for z in (0.9, 2.3):
+        k.box((8.2, 0.18, 0.3), (0, -0.18, z), "#e5e7eb", rough=0.7, bevel=0.04)
+
+
+def vault_door(k):
+    """A giant round steel vault door leaf, hinged at its x = 0 edge (spans x 0..7.2, faces +y). Swing it with a path
+    yaw (0 = shut; -100 = open toward +y)."""
+    k.cyl(3.5, 1.0, (3.6, 0, 3.7), "#9ca3af", rot=(90, 0, 0), sides=40, rough=0.25, bevel=0.12)
+    k.cyl(2.7, 1.1, (3.6, 0, 3.7), "#6b7280", rot=(90, 0, 0), sides=36, rough=0.3, bevel=0.06)
+    k.torus(2.1, 0.18, (3.6, 0.6, 3.7), "#d1d5db", rot=(90, 0, 0), rough=0.2)
+    k.cyl(0.45, 0.5, (3.6, 0.75, 3.7), "#e5e7eb", rot=(90, 0, 0), sides=20, rough=0.2, bevel=0.05)
+    for a in range(0, 360, 60):                                                       # wheel spokes
+        k.box((0.18, 0.18, 1.6), (3.6 + math.cos(math.radians(a)) * 0.8, 0.85, 3.7 + math.sin(math.radians(a)) * 0.8),
+              "#e5e7eb", rot=(0, -a + 90, 0), rough=0.2, bevel=0.04)
+    for a in range(0, 360, 30):                                                       # bolts round the rim
+        k.cyl(0.16, 0.2, (3.6 + math.cos(math.radians(a)) * 3.1, 0.55, 3.7 + math.sin(math.radians(a)) * 3.1),
+              GOLD2, rot=(90, 0, 0), sides=10, rough=0.3, bevel=0.03)
+    k.box((7.2, 0.4, 7.4), (3.6, -0.55, 3.7), "#4b5563", rough=0.35, bevel=0.1)       # square backing plate
+    for z in (1.8, 5.6):                                                              # hinges
+        k.box((0.9, 1.2, 0.8), (0.2, 0, z), "#4b5563", rough=0.4, bevel=0.08)
+
+
+def vault_lever(k):
+    """A big wall lever: steel box plate with a red-knobbed handle. Pull it by pitching the prop (path pitch)."""
+    k.box((1.0, 0.3, 1.6), (0, -0.15, 0.0), "#4b5563", rough=0.4, bevel=0.06)
+    k.cyl(0.1, 1.9, (0, 0.1, 0.95), "#d1d5db", sides=10, rough=0.2, bevel=0.03)
+    k.sphere(0.32, (0, 0.1, 1.95), "#dc2626", rough=0.3)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike bike_old "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
+    "coin coin_pile coin_burst coin_cart ledger ledger_open stink_bomb stink_cloud trash_can statue statue_mustache "
+    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever").split()}
 
 
 def build(name, parent=None):

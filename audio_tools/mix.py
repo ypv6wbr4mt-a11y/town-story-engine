@@ -27,6 +27,12 @@ SFX = {
     'rise': lambda: np.sin(2 * np.pi * np.cumsum(300 + 900 * (t_(0.5) / 0.5) ** 2) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,   # floating up, growing
     'fall': lambda: np.sin(2 * np.pi * np.cumsum(1100 - 800 * (t_(0.5) / 0.5)) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,
     'tick': lambda: tone(2400, 0.04, 0.001, (1,)) * 0.5,
+    # coins: a handful of bright metallic clinks, slightly detuned, scattered over 0.35 s (cash, payouts)
+    'coins': lambda: sum(np.pad(tone(f, 0.22, 0.0008, (1, 0.5, 0.35, 0.2)), (int(d * SR), int((0.4 - d) * SR)))
+                         for f, d in ((3520, 0.0), (4186, 0.05), (2960, 0.11), (3730, 0.16), (4435, 0.22), (3322, 0.29))) * 0.45,
+    # squeak: a creaky floorboard, a wobbling mid-pitch rub
+    'squeak': lambda: np.sin(2 * np.pi * np.cumsum(520 + 160 * np.sin(2 * np.pi * 9 * t_(0.42)) + 220 * t_(0.42)) / SR)
+                      * np.sin(np.pi * t_(0.42) / 0.42) ** 1.5 * (1 + 0.3 * smooth(noise(0.42), 40)) * 0.6,
 }
 def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. Deliberately simple and quiet.
     out = np.zeros(int(d * SR) + SR); beat = 60 / 112; chords = [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]]
