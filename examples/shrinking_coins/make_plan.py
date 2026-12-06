@@ -346,17 +346,17 @@ beat(t, set="main_street",
             "kai": [13.5, -0.5, -60], "lily": [15.5, 3.5, -50], "grandma": [11.5, 3.0, -55], "ben": [16.0, -3.6, -70],
             "zoe": [33.0, 1.8, 60], "dex": [34.5, -4.6, 40], "milo": [36.0, -1.0, 60], "jax": [31.0, -2.0, 70]},
      do=[{"who": "mina", "do": "hold", "item": "ledger", "at": 0},
-         {"who": "mina", "do": "pose", "pose": "wave", "face": "angry", "at": W(t, "held", off=0.1), "keep": True},
+         {"who": "mina", "do": "pose", "pose": "wave", "face": "angry", "at": W(t, "whole"), "keep": True},
          {"who": "theo", "do": "nod", "at": W(t, "\"he")},
          {"who": "grandma", "do": "shock", "at": W(t, "cut")},
          {"who": "jax", "do": "shock", "at": W(t, "cut")},
          {"who": "kai", "do": "face", "face": "shock", "at": W(t, "cut")},
-         {"who": "zoe", "do": "pose", "pose": "hands_on_face", "face": "shock", "at": W(t, "every"), "keep": True},
+         {"who": "zoe", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": W(t, "every"), "keep": True},
          {"who": "jax", "do": "face", "face": "angry", "at": W(t, "wanted")},
          {"who": "ben", "do": "pose", "pose": "arms_crossed", "face": "angry", "at": W(t, "wanted"), "keep": True}],
      props=[{"prop": "coin_pile", "name": "coins", "pos": [26.6, -3.6, 0]}],
      life=[0, 3],
-     shots=[shot(0, ["mina", "kai", "zoe"], "wide", "high", 0),
+     shots=[shot(0, ["mina", "theo", "ben", "jax"], "wide", "chest", 0),
             shot(W(t, "mina", off=-0.1), "mina", "medium", "chest", -10, punch=W(t, "up")),
             shot(W(t, "cut", off=-0.15), ["zoe", "jax"], "medium", "chest", 0),
             shot(W(t, "wanted", off=-0.1), "mina", "close", "chest", 10)])
@@ -365,20 +365,20 @@ beat(t, set="main_street",
 t = "Pennyworth voted on a new rule: coins would now be paid for helping,"
 beat(t, set="main_street",
      place={"kai": [15.2, 0.6, -25], "lily": [19.4, 0.2, -10], "grandma": [23.6, 0.6, 0], "ben": [27.8, 0.2, 10],
-            "zoe": [32.0, 0.8, 25], "mina": [21.5, -4.4, 0]},
+            "zoe": [32.0, 0.8, 25], "mina": [35.0, 4.6, 0]},
      do=[{"who": "lily", "do": "pose", "pose": "wave", "face": "happy", "at": W(t, "voted"), "keep": True},
          {"who": "kai", "do": "pose", "pose": "wave", "face": "happy", "at": W(t, "voted", off=0.08), "keep": True},
          {"who": "grandma", "do": "pose", "pose": "wave", "face": "happy", "at": W(t, "voted", off=0.16), "keep": True},
          {"who": "ben", "do": "pose", "pose": "wave", "face": "happy", "at": W(t, "voted", off=0.24), "keep": True},
          {"who": "zoe", "do": "pose", "pose": "wave", "face": "happy", "at": W(t, "voted", off=0.32), "keep": True},
          {"who": "mina", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": W(t, "helping"), "keep": True}],
-     signs=[{"text": "NEW RULE", "pos": [23.5, -3.6, 9.0], "color": WHITE, "show": W(t, "new"), "size": 1.0},
-            {"text": "HELPING = COINS", "pos": [23.5, -3.6, 7.6], "color": GREEN, "show": W(t, "helping"),
-             "size": 0.9, "sfx": "sparkle"}],
+     signs=[{"text": "NEW RULE", "pos": [33.5, -3.0, 11.2], "color": WHITE, "show": W(t, "new"), "size": 0.9},
+            {"text": "HELPING = COINS", "pos": [33.5, -3.0, 9.6], "color": GREEN, "show": W(t, "helping"),
+             "size": 0.85, "sfx": "sparkle"}],
      life=[0, 2],
-     shots=[shot(0, ["lily", "kai", "grandma"], "medium", "chest", 0),
-            shot(W(t, "rule:", off=-0.1), ["grandma", "lily", "ben"], "wide", "chest", 0),
-            shot(W(t, "paid", off=-0.1), "mina", "medium", "high", 0, punch=W(t, "helping"))])
+     shots=[shot(0, ["lily", "kai"], "medium", "chest", 0),
+            shot(W(t, "rule:", off=-0.1), ["grandma", "ben"], "medium", "chest", 0),
+            shot(W(t, "paid", off=-0.1), "mina", "medium", "chest", 0, punch=W(t, "helping"))])
 
 # 18 fixing fences, sharing lunch, returning lost mittens (all in the park)
 t = "like fixing fences, sharing lunch, or returning lost mittens."
@@ -413,7 +413,7 @@ beat(t, set="main_street",
      sfx=[["sad", W(t, "vest"), 0.4]],
      life=[0, 2],
      shots=[shot(0, "banker2", "medium", "chest", 15),
-            shot(W(t, "plain", off=-0.1), "banker2", "close", "chest", -15)])
+            shot(W(t, "plain", off=-0.1), "banker2", "medium", "chest", -15)])
 
 # 20 Mina and Theo roll the cart down Main Street: "Excellent kindness, Pennyworth!"
 t = "And every morning, Mina and Theo rolled the cart down Main Street, singing: \"Excellent kindness, Pennyworth!\""

@@ -2151,7 +2151,7 @@
      "do": "pose",
      "pose": "wave",
      "face": "angry",
-     "at": "w8+0.1",
+     "at": "w3",
      "keep": true
     },
     {
@@ -2178,7 +2178,7 @@
     {
      "who": "zoe",
      "do": "pose",
-     "pose": "hands_on_face",
+     "pose": "hands_on_head",
      "face": "shock",
      "at": "w17",
      "keep": true
@@ -2218,11 +2218,12 @@
      "at": 0,
      "on": [
       "mina",
-      "kai",
-      "zoe"
+      "theo",
+      "ben",
+      "jax"
      ],
      "size": "wide",
-     "height": "high",
+     "height": "chest",
      "az": 0
     },
     {
@@ -2282,8 +2283,8 @@
      25
     ],
     "mina": [
-     21.5,
-     -4.4,
+     35.0,
+     4.6,
      0
     ]
    },
@@ -2341,24 +2342,24 @@
     {
      "text": "NEW RULE",
      "pos": [
-      23.5,
-      -3.6,
-      9.0
+      33.5,
+      -3.0,
+      11.2
      ],
      "color": "#ffffff",
      "show": "w4",
-     "size": 1.0
+     "size": 0.9
     },
     {
      "text": "HELPING = COINS",
      "pos": [
-      23.5,
-      -3.6,
-      7.6
+      33.5,
+      -3.0,
+      9.6
      ],
      "color": "#22c55e",
      "show": "w12",
-     "size": 0.9,
+     "size": 0.85,
      "sfx": "sparkle"
     }
    ],
@@ -2371,8 +2372,7 @@
      "at": 0,
      "on": [
       "lily",
-      "kai",
-      "grandma"
+      "kai"
      ],
      "size": "medium",
      "height": "chest",
@@ -2382,10 +2382,9 @@
      "at": "w5-0.1",
      "on": [
       "grandma",
-      "lily",
       "ben"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0
     },
@@ -2393,7 +2392,7 @@
      "at": "w10-0.1",
      "on": "mina",
      "size": "medium",
-     "height": "high",
+     "height": "chest",
      "az": 0,
      "punch": "w12"
     }
@@ -2612,7 +2611,7 @@
     {
      "at": "w7-0.1",
      "on": "banker2",
-     "size": "close",
+     "size": "medium",
      "height": "chest",
      "az": -15
     }
