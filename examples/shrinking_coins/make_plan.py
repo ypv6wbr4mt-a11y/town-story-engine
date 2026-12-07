@@ -205,11 +205,11 @@ beat(t, set="park",
          {"who": "theo", "do": "eat", "item": "donut", "at": 0.1, "until": W(t, "theo")},
          {"who": "theo", "do": "face", "face": "worried", "at": W(t, "theo")},
          {"who": "mina", "do": "point", "xy": [-30, -30], "at": W(t, "goes"), "face": "angry"}],
-     signs=[{"text": "-10?", "over": "mina", "color": RED, "show": W(t, "vanish"), "size": 1.0, "sfx": "fall"}],
+     signs=[{"text": "-10?", "over": "mina", "color": RED, "show": W(t, "vanish"), "size": 1.0, "sfx": "fall", "z": 7.6}],
      life=[2, 1],
-     shots=[shot(0, "mina", "medium", "chest", -10),
-            shot(W(t, "she", off=-0.05), ["theo", "mina"], "medium", "chest", 5),
-            shot(W(t, "\"it", off=-0.05), "mina", "close", "chest", 10, punch=W(t, "somewhere"))])
+     shots=[shot(0, ["mina", "theo"], "medium", "chest", -30),
+            shot(W(t, "she", off=-0.05), "theo", "medium", "chest", 30),
+            shot(W(t, "\"it", off=-0.05), "mina", "medium", "chest", -10, punch=W(t, "somewhere"))])
 
 # 9 that night she creeps to the bank and peeks through the glowing window
 t = "That night, she crept to the bank and peeked through a window."
