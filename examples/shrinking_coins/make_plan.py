@@ -120,7 +120,7 @@ beat(t, set="main_street",
 # 4 "Excellent mischief, Pennyworth!" outside the town hall
 t = "\"Excellent mischief, Pennyworth!\" he'd sing."
 beat(t, set="main_street",
-     place={"banker": [22.0, 0.4, 0], "kai": [16.8, -1.2, 30], "lily": [27.4, -1.4, -30], "dex": [31.6, 2.0, -45]},
+     place={"banker": [22.0, 0.4, 0], "kai": [17.2, -0.6, 30], "lily": [26.8, -0.6, -30], "dex": [31.6, 2.0, -45]},
      props=[{"prop": "coin_cart", "name": "cart", "pos": [10.5, 2.0, 0], "yaw": -70}],
      do=[{"who": "banker", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": 0, "keep": True},
          {"who": "kai", "do": "hop", "at": W(t, "pennyworth!\"")},
@@ -130,7 +130,7 @@ beat(t, set="main_street",
      sfx=[["sparkle", W(t, "pennyworth!\""), 0.5]],
      life=[2, 1],
      shots=[shot(0, "banker", "medium", "ground", 0, punch=0.08),
-            shot(W(t, "pennyworth!\"", off=-0.05), ["banker", "kai", "lily"], "medium", "chest", 5)])
+            shot(W(t, "pennyworth!\"", off=-0.05), ["banker", "kai"], "medium", "chest", 5)])
 
 # 5 everyone loved him, except Mina (11, loves numbers)
 t = "Everyone loved him, except Mina, age eleven, who loved numbers more."
