@@ -35,7 +35,11 @@ def build(rng, lk):
         else:
             B.box((cx, cy, H / 2), (size[0], size[1], H), wall)
             B.box((cx, cy, 1.8), (size[0] + 0.02, size[1] + 0.3, 3.6), panel)
-        B.box((cx, cy, 3.7), (size[0] + 0.04, size[1] + 0.4, 0.25), gold)
+        if hole:                                                # gold rail stops at the vault opening
+            for (a0, a1) in ((X0, VX0 - 0.7), (VX1 + 0.7, X1)):
+                B.box(((a0 + a1) / 2, cy, 3.7), (a1 - a0, size[1] + 0.4, 0.25), gold)
+        else:
+            B.box((cx, cy, 3.7), (size[0] + 0.04, size[1] + 0.4, 0.25), gold)
         B.box((cx, cy, H - 0.4), (size[0] + 0.04, size[1] + 0.5, 0.6), trim)
         if extra:
             extra(B)
