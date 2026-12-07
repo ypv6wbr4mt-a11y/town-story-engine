@@ -28,7 +28,8 @@ SFX = {
     'fall': lambda: np.sin(2 * np.pi * np.cumsum(1100 - 800 * (t_(0.5) / 0.5)) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,
     'tick': lambda: tone(2400, 0.04, 0.001, (1,)) * 0.5,
     # coins: a handful of bright metallic clinks, slightly detuned, scattered over 0.35 s (cash, payouts)
-    'coins': lambda: sum(np.pad(tone(f, 0.22, 0.0008, (1, 0.5, 0.35, 0.2)), (int(d * SR), int((0.4 - d) * SR)))
+    # every clink is padded/trimmed to one fixed length so they add up (rounding made them differ by a sample)
+    'coins': lambda: sum(np.pad(tone(f, 0.22, 0.0008, (1, 0.5, 0.35, 0.2)), (int(d * SR), int(0.62 * SR)))[:int(0.62 * SR)]
                          for f, d in ((3520, 0.0), (4186, 0.05), (2960, 0.11), (3730, 0.16), (4435, 0.22), (3322, 0.29))) * 0.45,
     # squeak: a creaky floorboard, a wobbling mid-pitch rub
     'squeak': lambda: np.sin(2 * np.pi * np.cumsum(520 + 160 * np.sin(2 * np.pi * 9 * t_(0.42)) + 220 * t_(0.42)) / SR)
