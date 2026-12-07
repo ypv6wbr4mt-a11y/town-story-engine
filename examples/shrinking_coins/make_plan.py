@@ -370,13 +370,13 @@ beat(t, set="main_street",
          {"who": "ben", "do": "pose", "pose": "wave", "face": "happy", "at": W(t, "voted", off=0.24), "keep": True},
          {"who": "zoe", "do": "pose", "pose": "wave", "face": "happy", "at": W(t, "voted", off=0.32), "keep": True},
          {"who": "mina", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": W(t, "helping"), "keep": True}],
-     signs=[{"text": "NEW RULE", "pos": [33.5, -3.0, 11.2], "color": WHITE, "show": W(t, "new"), "size": 0.9},
-            {"text": "HELPING = COINS", "pos": [33.5, -3.0, 9.6], "color": GREEN, "show": W(t, "helping"),
-             "size": 0.85, "sfx": "sparkle"}],
+     signs=[{"text": "NEW RULE", "pos": [35.0, -3.0, 11.2], "color": WHITE, "show": W(t, "new"), "size": 0.8},
+            {"text": "HELPING = COINS", "pos": [35.0, -3.0, 9.6], "color": GREEN, "show": W(t, "helping"),
+             "size": 0.65, "sfx": "sparkle"}],
      life=[0, 2],
      shots=[shot(0, ["lily", "kai"], "medium", "chest", 0),
             shot(W(t, "rule:", off=-0.1), ["grandma", "ben"], "medium", "chest", 0),
-            shot(W(t, "paid", off=-0.1), "mina", "medium", "chest", 0, punch=W(t, "helping"))])
+            shot(W(t, "paid", off=-0.1), "mina", "medium", "chest", 0)])
 
 # 18 fixing fences, sharing lunch, returning lost mittens (all in the park)
 t = "like fixing fences, sharing lunch, or returning lost mittens."
