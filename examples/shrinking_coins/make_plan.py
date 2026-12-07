@@ -261,9 +261,9 @@ beat(t, set="bank_inside",
 # 12 the Banker spins round: Theo is standing right beside him
 t = "The Banker spun around, and Theo was standing right beside him."
 beat(t, set="bank_inside",
-     place={"banker": [-2.6, -1.4, -70], "theo": [1.4, -1.8, -20], "mina": [-11.0, 2.0, -50]},
+     place={"banker": [-2.6, -1.4, 10], "theo": [1.6, -1.8, 40], "mina": [-11.0, 2.0, -50]},
      props=[{"prop": "ledger_open", "name": "giant ledger", "on": "bank_desk", "x": -3.2, "y": -5.0}],
-     do=[{"who": "banker", "do": "turn", "yaw": 40, "at": W(t, "spun", off=-0.05)},
+     do=[{"who": "banker", "do": "turn", "yaw": -95, "at": W(t, "spun", off=-0.05)},
          {"who": "banker", "do": "face", "face": "angry", "at": W(t, "around")},
          {"who": "theo", "do": "hold", "item": "donut_box", "at": 0},
          {"who": "theo", "do": "face", "face": "worried", "at": 0},
@@ -271,8 +271,8 @@ beat(t, set="bank_inside",
          {"who": "mina", "do": "face", "face": "terror", "at": W(t, "theo", off=0.05)}],
      sfx=[["whoosh", W(t, "spun"), 0.5]],
      life=[0, 0],
-     shots=[shot(0, "banker", "medium", "chest", 50),
-            shot(W(t, "theo", off=-0.1), ["theo", "banker"], "medium", "chest", 0, punch=W(t, "theo")),
+     shots=[shot(0, "banker", "medium", "chest", -50),
+            shot(W(t, "theo", off=-0.1), "theo", "medium", "chest", -40, punch=W(t, "theo")),
             shot(W(t, "beside", off=-0.05), "mina", "close", "chest", 0)])
 
 # 13 "He promised me free jelly donuts," Theo whispers
