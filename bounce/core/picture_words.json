@@ -1088,7 +1088,9 @@
    ],
    "need": [
     "held:donut",
-    "held:donut_box"
+    "held:donut_box",
+    "prop:donut_box",
+    "prop:donut"
    ]
   },
   {
