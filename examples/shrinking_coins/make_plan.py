@@ -354,10 +354,10 @@ beat(t, set="main_street",
          {"who": "ben", "do": "pose", "pose": "arms_crossed", "face": "angry", "at": W(t, "wanted"), "keep": True}],
      props=[{"prop": "coin_pile", "name": "coins", "pos": [26.6, -3.6, 0]}],
      life=[0, 3],
-     shots=[shot(0, ["mina", "theo", "ben", "jax"], "wide", "chest", 0),
+     shots=[shot(0, ["mina", "theo"], "medium", "chest", 0),
             shot(W(t, "mina", off=-0.1), "mina", "medium", "chest", -10, punch=W(t, "up")),
             shot(W(t, "cut", off=-0.15), ["zoe", "jax"], "medium", "chest", 0),
-            shot(W(t, "wanted", off=-0.1), "mina", "close", "chest", 10)])
+            shot(W(t, "wanted", off=-0.1), "mina", "medium", "chest", 10)])
 
 # 17 Pennyworth votes on a new rule: coins for helping
 t = "Pennyworth voted on a new rule: coins would now be paid for helping,"
