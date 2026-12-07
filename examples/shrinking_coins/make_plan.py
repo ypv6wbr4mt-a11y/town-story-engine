@@ -381,8 +381,8 @@ beat(t, set="main_street",
 # 18 fixing fences, sharing lunch, returning lost mittens (all in the park)
 t = "like fixing fences, sharing lunch, or returning lost mittens."
 beat(t, set="park",
-     place={"remy": [-11.7, -10.0, 0], "ivy": [-0.6, -2.0, -70], "zoe": [2.6, -3.0, 72],
-            "skye": [9.4, -2.0, -70], "ben": [12.6, -3.0, 72]},
+     place={"remy": [-11.7, -10.0, 0], "ivy": [-2.2, -0.6, -135], "zoe": [0.8, -3.8, 45],
+            "skye": [8.2, -0.6, -135], "ben": [11.2, -3.8, 45]},
      props=[{"prop": "fence", "name": "fence", "pos": [-12.0, -8.6, 0]}],
      do=[{"who": "remy", "do": "hold", "item": "hammer", "at": 0},
          {"who": "remy", "do": "loop", "kind": "swat", "at": 0.05, "until": W(t, "lunch")},
@@ -392,13 +392,13 @@ beat(t, set="park",
          {"who": "skye", "do": "give", "to": "ben", "item": "mitten", "at": W(t, "returning")},
          {"who": "ben", "do": "face", "face": "joy", "at": W(t, "mittens")}],
      signs=[{"text": "+5", "over": "remy", "color": GOLD, "show": W(t, "fences"), "size": 1.0, "sfx": "coins"},
-            {"text": "+5", "over": "ivy", "color": GOLD, "show": W(t, "lunch"), "size": 1.0, "sfx": "coins"},
-            {"text": "+5", "over": "skye", "color": GOLD, "show": W(t, "mittens"), "size": 1.0, "sfx": "coins"}],
+            {"text": "+5", "over": "zoe", "color": GOLD, "show": W(t, "lunch"), "size": 0.9, "sfx": "coins", "z": 7.4},
+            {"text": "+5", "over": "ben", "color": GOLD, "show": W(t, "mittens"), "size": 0.9, "sfx": "coins", "z": 7.4}],
      sfx=[["wood_knock", 0.1, 0.5], ["wood_knock", W(t, "fences"), 0.5]],
      life=[0, 1],
      shots=[shot(0, "remy", "medium", "chest", 0),
-            shot(W(t, "sharing", off=-0.08), "zoe", "medium", "chest", -52),
-            shot(W(t, "returning", off=-0.08), "ben", "medium", "chest", -52)])
+            shot(W(t, "sharing", off=-0.08), "zoe", "medium", "chest", -40),
+            shot(W(t, "returning", off=-0.08), "ben", "medium", "chest", -40)])
 
 # 19 the Banker gets a broom and a plain gray vest
 t = "The Banker got a broom and a plain gray vest."
