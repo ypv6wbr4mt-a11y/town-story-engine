@@ -294,11 +294,11 @@ beat(t, set="bank_inside",
 # 14 "It's hurting everyone!" - the Banker backs away into his open vault
 t = "\"It's hurting everyone!\" Mina said. \"We don't trust each other anymore!\""
 beat(t, set="bank_inside",
-     place={"mina": [-3.6, 0.6, -40], "theo": [1.6, -1.8, -20], "banker": [9.4, -8.2, 10]},
+     place={"mina": [-3.6, 0.6, -40], "theo": [1.6, -1.8, -20], "banker": [7.6, -8.2, 0]},
      props=[{"prop": "vault_door", "name": "vault", "pos": [4.0, -11.6, 0], "yaw": 100},
             {"prop": "vault_lever", "name": "lever", "pos": [15.1, -8.0, 2.6]},
             {"pos": [15.1, -8.0, 0], "size": [0.9, 0.9, 2.6], "color": "#4b5563"}],
-     do=[{"who": "mina", "do": "point", "xy": [9.4, -8.2], "at": 0, "face": "furious"},
+     do=[{"who": "mina", "do": "point", "xy": [7.6, -8.2], "at": 0, "face": "furious"},
          {"who": "banker", "do": "face", "face": "worried", "at": W(t, "mina")},
          {"who": "banker", "do": "backwards", "dist": 6.5, "dur": 1.2, "at": W(t, "\"we")},
          {"who": "theo", "do": "face", "face": "sad", "at": 0},
