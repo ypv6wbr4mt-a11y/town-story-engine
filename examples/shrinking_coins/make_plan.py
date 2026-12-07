@@ -279,7 +279,7 @@ t = "\"He promised me free jelly donuts,\" Theo whispered. \"I didn't think it w
 beat(t, set="bank_inside",
      place={"theo": [1.0, -2.0, -30], "banker": [-3.0, -7.6, 20], "mina": [-2.8, 0.8, -55]},
      props=[{"prop": "ledger_open", "name": "giant ledger", "on": "bank_desk", "x": -3.2, "y": -5.0},
-            {"prop": "donut_box", "name": "donuts", "on": "bank_desk", "x": 0.0, "y": -4.4}],
+            {"prop": "donut_box", "name": "donuts", "on": "bank_desk", "x": -5.4, "y": -4.0, "yaw": 20}],
      do=[{"who": "theo", "do": "face", "face": "teary", "at": 0},
          {"who": "theo", "do": "look", "nod": 18, "at": W(t, "whispered")},
          {"who": "banker", "do": "face", "face": "smug", "at": 0},
