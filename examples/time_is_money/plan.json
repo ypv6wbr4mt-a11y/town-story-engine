@@ -672,12 +672,12 @@
      "pos": [
       0,
       -22,
-      9
+      1.5
      ],
      "size": [
-      16,
+      18,
       2,
-      12
+      14
      ]
     },
     {
@@ -1394,6 +1394,19 @@
     },
     {
      "who": "mum",
+     "do": "pose",
+     "pose": "neutral",
+     "at": "w4-0.15",
+     "keep": true
+    },
+    {
+     "who": "mum",
+     "do": "turn",
+     "yaw": 35,
+     "at": "w4-0.15"
+    },
+    {
+     "who": "mum",
      "do": "face",
      "face": "sad",
      "at": 0
@@ -1452,14 +1465,14 @@
      "height": "chest",
      "az": -25,
      "amount": 0.12,
-     "pose_at": 0.8
+     "pose_at": 0.3
     },
     {
      "at": "w4-0.1",
      "on": "mum",
      "size": "close",
      "height": "chest",
-     "az": -35,
+     "az": 0,
      "amount": 0.2,
      "pose_at": "w4"
     },
@@ -1573,12 +1586,12 @@
      "pos": [
       0,
       -22,
-      9
+      1.5
      ],
      "size": [
-      16,
+      18,
       2,
-      12
+      14
      ]
     }
    ],
@@ -1707,7 +1720,7 @@
      170
     ],
     "mayor": [
-     -5.6,
+     -7.8,
      -7.2,
      180
     ]
@@ -1718,7 +1731,7 @@
      "pos": [
       0,
       -15.0,
-      4.5
+      0.5
      ],
      "size": [
       10,
@@ -1729,7 +1742,7 @@
     {
      "name": "mayor wrist",
      "pos": [
-      -7.1,
+      -9.3,
       -6.65,
       2.05
      ],
@@ -1759,7 +1772,7 @@
       2.6,
       -1.0
      ],
-     "at": 0
+     "at": 0.9
     },
     {
      "who": "leo",
@@ -1824,7 +1837,7 @@
      "on": "prop:empty vault",
      "size": "medium",
      "height": "chest",
-     "az": 25,
+     "az": -20,
      "amount": 0.15
     },
     {
@@ -2145,12 +2158,12 @@
      "pos": [
       0,
       -22,
-      9
+      1.5
      ],
      "size": [
-      16,
+      18,
       2,
-      12
+      14
      ]
     }
    ],
@@ -2300,17 +2313,17 @@
      0
     ],
     "ben": [
-     -5.0,
+     -2.6,
      -2.0,
      170
     ],
     "lily": [
-     4.6,
-     -1.0,
+     2.4,
+     -1.4,
      190
     ],
     "dad": [
-     -2.2,
+     -5.6,
      -6.0,
      180
     ]
@@ -2321,12 +2334,12 @@
      "pos": [
       14.0,
       -95.6,
-      25.0
+      12.0
      ],
      "size": [
       17,
       1,
-      25
+      26
      ]
     }
    ],
@@ -2421,10 +2434,11 @@
     {
      "at": 1.0,
      "on": "prop:billboard",
-     "size": "medium",
+     "size": 0.8,
      "height": "chest",
-     "az": 0,
-     "amount": 0.12
+     "az": 18,
+     "amount": 0.12,
+     "top_y": 0.1
     },
     {
      "at": 2.2,
@@ -2780,40 +2794,59 @@
      "who": "mum",
      "do": "face",
      "face": "sleep",
-     "at": 2.15
+     "at": 2.4
     },
     {
      "who": "mum",
      "do": "face",
      "face": "neutral",
-     "at": 2.4
+     "at": 2.6
     },
     {
      "who": "mum",
      "do": "face",
      "face": "sleep",
-     "at": 2.55
+     "at": 2.72
     },
     {
      "who": "mum",
      "do": "face",
      "face": "happy",
-     "at": 2.75
+     "at": 2.88
     },
     {
      "who": "leo",
      "do": "run",
      "to": [
-      -1.0,
-      -3.6
+      -3.0,
+      -4.4
      ],
-     "at": 2.4
+     "at": 2.5
     },
     {
      "who": "leo",
-     "do": "hug",
-     "to": "mum",
-     "at": "w1-0.05"
+     "do": "turn",
+     "yaw": -35,
+     "at": "w0-0.1"
+    },
+    {
+     "who": "mum",
+     "do": "turn",
+     "yaw": 25,
+     "at": "w0"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "mum",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w2",
+     "keep": true
     },
     {
      "who": "leo",
@@ -2843,7 +2876,7 @@
      "amount": 0.12
     },
     {
-     "at": 1.45,
+     "at": 2.2,
      "on": "mum",
      "size": "close",
      "height": "chest",
@@ -2852,11 +2885,15 @@
     },
     {
      "at": "w0-0.05",
-     "on": "mum",
+     "on": [
+      "mum",
+      "leo"
+     ],
      "size": "medium",
      "height": "chest",
-     "az": 35,
-     "amount": 0.15
+     "az": 0,
+     "amount": 0.15,
+     "world_az": true
     }
    ]
   },
@@ -2897,10 +2934,10 @@
      "pos": [
       0,
       -215.5,
-      172.5
+      167.0
      ],
      "size": [
-      44,
+      46,
       2,
       20
      ]
@@ -2969,7 +3006,7 @@
     {
      "at": "w6-0.05",
      "on": "prop:clock",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
      "az": 0,
      "amount": 0.08
