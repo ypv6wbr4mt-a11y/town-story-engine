@@ -43,7 +43,15 @@ def write(path, a, sr):
 a = read(raw, SR)
 a = N.tidy(a, SR, maxp)
 d0 = len(a) / SR
-speed = min(1.25, max(1.0, d0 / target))
+if target <= 0:   # "auto": keep the voice's own pace times settings.json voice.tempo; the video follows the voice
+    try:
+        _t = float(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                               "settings.json")))["voice"].get("tempo", 1.0))
+    except Exception:
+        _t = 1.0
+    speed = min(1.5, max(0.8, _t))
+else:
+    speed = min(1.25, max(1.0, d0 / target))
 tight = os.path.join(A, "_tight.wav")
 write(tight, a, SR)
 out48 = os.path.join(A, "vo.wav")

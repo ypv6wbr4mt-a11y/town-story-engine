@@ -1,0 +1,16 @@
+{
+  "voice": {
+    "provider": "elevenlabs",
+    "speed": 1.2,
+    "edge_voice": "en-US-AndrewNeural",
+    "kokoro_voice": "am_puck",
+    "elevenlabs_voice": "pNInz6obpgDQGcFmaJgB",
+    "stability": 0.25,
+    "style": 0.5,
+    "pitch": 1.332,
+    "tempo": 1.3,
+    "remove_breaths": 1
+  },
+  "blender": "",
+  "render_jobs": 3
+}
