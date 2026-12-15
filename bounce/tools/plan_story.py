@@ -30,7 +30,7 @@ Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+lie, sleep (on: bed; dur 0.04 = already lying at the cut), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
 """
@@ -717,7 +717,8 @@ def build_beat(plan, i):
             else:
                 lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                 lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
-            done = U.lie(a, t, lx, ly, lz, lyaw, face="sleep" if verb == "sleep" else d.get("face"))
+            done = U.lie(a, t, lx, ly, lz, lyaw, dur=float(d.get("dur", 0.45)),
+                         face="sleep" if verb == "sleep" else d.get("face"))
             if verb == "sleep":
                 U.sleep_layer(a, done, dur)
         elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice

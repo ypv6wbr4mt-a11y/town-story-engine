@@ -140,7 +140,7 @@ def build(rng, lk):
     for (x, y) in ((-9.6, 22), (9.6, -18), (-9.6, -52), (9.6, 40)):
         LB = Batch("ns_lamp")
         N.lamp_post(LB, x, y, N.NEON["cyan"])
-        LB.build()
+        S.occluder(LB.build())                         # hidden on shots where a pole would block the subject
 
 
 def _billboard_mayor(bb):

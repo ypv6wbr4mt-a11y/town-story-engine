@@ -84,7 +84,7 @@ def build(rng, lk):
         N.lamp_post(P, x, -10.0, N.NEON["cyan"], h=10.0)
         P.box((x, -10.0, 0.6), (2.6, 2.6, 1.2), N.m("tb_planter", "#1b1e33", 0.4))
         P.box((x, -10.0, 1.3), (2.2, 2.2, 0.3), N.m("tb_hedge", "#1f5f4a", 0.8))
-    P.build()
+    S.occluder(P.build())
 
     # neighbouring blocks left and right + side street strips
     B, Wn = Batch("tb_side_body"), Batch("tb_side_win")

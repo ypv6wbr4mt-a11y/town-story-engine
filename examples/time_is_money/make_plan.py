@@ -43,13 +43,13 @@ TAP_WRIST = {"larm.swing": 55, "rarm.swing": 62, "rarm.twist": 38, "head.nod": 1
 REACH_DOWN = {"torso.pitch": 34, "head.nod": 16, "rarm.swing": 72, "larm.swing": 30}
 
 
-def wrist(name, x, y, z=2.7, yaw=0):
+def wrist(name, x, y, z=2.05, yaw=0):
     """Invisible framing box on someone's LEFT wrist (arm hanging), for wrist close-ups (shot on "prop:<name>")."""
     import math
     a = math.radians(yaw)
     dx, dy = -1.5, 0.55                         # the left arm sits 1.5 studs to the person's left, timer on its front
     return dict(name=name, pos=[x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a), z],
-                size=[1.6, 0.6, 1.1])
+                size=[1.4, 0.5, 1.0])
 
 
 # ============================================================ HOOK (apartment): the timer close-up, pull back to Mum
@@ -65,7 +65,7 @@ beat(t, set="apartment",
          {"who": "mum", "do": "face", "face": "sad", "at": W(t, "four")}],
      sfx=[["whoosh", 0.0, 0.5], ["ding", W(t, "four"), 0.35]],
      life=[0, 0],
-     shots=[shot(0, "prop:mum wrist", "close", "chest", 0, amount=0.12),
+     shots=[shot(0, "prop:mum wrist", 0.42, "chest", 0, amount=0.12),
             shot(W(t, "my", off=-0.12), "mum", "close", "chest", -15, move="pull", amount=0.45),
             shot(W(t, "four", off=-0.1), "mum", "medium", "chest", 20, move="pull", amount=0.2)])
 
@@ -115,7 +115,7 @@ beat(t, set="neon_street",
          {"who": "ben", "do": "hold", "item": "bread", "at": W(t, "costs", off=0.2)},
          {"who": "ben", "do": "face", "face": "worried", "at": W(t, "hour")},
          {"who": "vendor", "do": "face", "face": "grin", "at": W(t, "costs")}],
-     signs=[{"text": "-1 HOUR", "over": "ben", "color": AMBER, "show": W(t, "hour"), "sfx": "ui_pop", "size": 1.0, "z": 7.0}],
+     signs=[{"text": "-1 HOUR", "over": "ben", "color": AMBER, "show": W(t, "hour"), "sfx": "ui_pop", "size": 0.8, "z": 7.0}],
      sfx=[["ding", W(t, "1"), 0.35]],
      life=[3, 1],
      shots=[shot(0, ["ben", "vendor"], "medium", "chest", 0, amount=0.15, world_az=True),
@@ -142,7 +142,7 @@ beat(t, set="time_bank_front",
      place={"gary": [0.8, -3.0, 0], "agent1": [-4.6, -14.0, 0], "agent2": [4.6, -14.0, 0]},
      timers={"gary": {"from": "00:00:03", "count": True, "rate": 3.3, "color": RED},
              "agent1": {"from": "999:00:00", "color": PURPLE}, "agent2": {"from": "999:00:00", "color": PURPLE}},
-     frames=[{"name": "time bank", "pos": [0, -24, 14], "size": [24, 2, 22]},
+     frames=[{"name": "time bank", "pos": [0, -22, 9], "size": [16, 2, 12]},
              {"name": "empty spot", "pos": [0.8, -3.0, 0.4], "size": [3.2, 2.4, 1.6]}],
      props=[{"prop": "wrist_timer", "name": "timer left", "pos": [0.8, -2.6, 0], "yaw": 20, "show": W(t, "away")}],
      do=[{"who": "gary", "do": "pose", "pose": LOOKS_AT_WRIST, "face": "worried", "at": 0, "keep": True},
@@ -180,7 +180,7 @@ beat(t, set="apartment",
      place={"leo": [-6.0, -3.6, 0], "mum": [3.6, 4.6, 120]},
      timers={"leo": {"from": "23:59:41", "count": True, "color": RED,
                      "keys": [[W(t, "added", off=0.1), "+86400"], [W(t, "wrist"), "+86400"]]}},
-     do=[{"who": "leo", "do": "sleep", "on": "bed", "at": 0},
+     do=[{"who": "leo", "do": "sleep", "on": "bed", "at": 0, "dur": 0.04},
          {"who": "mum", "do": "walk", "to": [-4.2, -1.6], "at": W(t, "every")},
          {"who": "mum", "do": "pose", "pose": REACH_DOWN, "at": W(t, "secretly", off=0.1)},
          {"who": "mum", "do": "turn", "yaw": 95, "at": W(t, "secretly")}],
@@ -245,7 +245,7 @@ beat(t, set="apartment",
                      "keys": [[W(t, "giving", off=0.1), "-86400"]]},
              "leo": {"from": "23:59:50", "count": True, "color": CYAN,
                      "keys": [[W(t, "giving", off=0.1), "+86400"]]}},
-     do=[{"who": "leo", "do": "sleep", "on": "bed", "at": 0},
+     do=[{"who": "leo", "do": "sleep", "on": "bed", "at": 0, "dur": 0.04},
          {"who": "mum", "do": "pose", "pose": REACH_DOWN, "at": W(t, "been"), "keep": True},
          {"who": "mum", "do": "face", "face": "sad", "at": 0},
          {"who": "mum", "do": "face", "face": "happy", "at": W(t, "night", off=0.1)}],
@@ -273,7 +273,7 @@ t = "I broke into the Time Bank to get her more."
 beat(t, set="time_bank_front",
      place={"leo": [-6.0, 6.0, -167]},
      timers={"leo": {"from": "96:12:56", "count": True, "color": CYAN}},
-     frames=[{"name": "time bank", "pos": [0, -24, 14], "size": [24, 2, 22]}],
+     frames=[{"name": "time bank", "pos": [0, -22, 9], "size": [16, 2, 12]}],
      props=[{"prop": "glass_door", "name": "door left", "pos": [-1.7, -23.7, 0],
              "path": [[W(t, "broke", off=-0.1), -1.7, -23.7, 0, 0.0, 0], [W(t, "into", off=0.2), -5.0, -23.7, 0, 0.0, 0]]},
             {"prop": "glass_door", "name": "door right", "pos": [1.7, -23.7, 0],
@@ -307,7 +307,7 @@ beat(t, set="time_bank_vault", lead=2.8,
             shot(1.62, "leo", "close", "chest", 10, amount=0.2, pose_at=1.95),
             shot(1.95, "prop:empty vault", "wide", "chest", -10, amount=0.1),
             shot(2.7, "mayor", "medium", "chest", 0, amount=0.2, pose_at=2.8),
-            shot(W(t, "zero", off=-0.25), "prop:mayor wrist", "close", "chest", 0, amount=0.15),
+            shot(W(t, "zero", off=-0.25), "prop:mayor wrist", 0.42, "chest", 0, amount=0.15),
             shot(W(t, "and", off=-0.05), ["mayor", "leo"], "medium", "chest", 20, amount=0.15)])
 
 t = "He'd been at zero for 40 years."
@@ -348,7 +348,7 @@ beat(t, set="time_bank_front",
      place={"jax": [-0.8, 2.0, 178], "agent1": [-4.2, 2.4, 178], "agent2": [2.6, 2.4, 178]},
      timers={"jax": {"from": "31:02:10", "count": True, "color": PINK},
              "agent1": {"from": "999:00:00", "color": PURPLE}, "agent2": {"from": "999:00:00", "color": PURPLE}},
-     frames=[{"name": "time bank", "pos": [0, -24, 14], "size": [24, 2, 22]}],
+     frames=[{"name": "time bank", "pos": [0, -22, 9], "size": [16, 2, 12]}],
      props=[{"prop": "glass_door", "name": "door left", "pos": [-1.7, -23.7, 0],
              "path": [[1.2, -1.7, -23.7, 0, 0.0, 0], [1.6, -5.0, -23.7, 0, 0.0, 0]]},
             {"prop": "glass_door", "name": "door right", "pos": [1.7, -23.7, 0],
@@ -411,7 +411,7 @@ t = "She was still here."
 beat(t, set="apartment", lead=3.0,
      place={"mum": [1.6, -5.4, 0], "leo": [-4.0, 4.2, 140]},
      frames=[wrist("mum wrist", 1.6, -5.4)],
-     timers={"mum": {"from": "00:00:02", "count": True, "stop": 2.0, "color": CYAN}},
+     timers={"mum": {"from": "00:00:02", "count": True, "stop": 2.3, "color": CYAN}},
      do=[{"who": "mum", "do": "face", "face": "worried", "at": 0},
          {"who": "mum", "do": "face", "face": "sleep", "at": 2.15},
          {"who": "mum", "do": "face", "face": "neutral", "at": 2.4},
@@ -422,7 +422,7 @@ beat(t, set="apartment", lead=3.0,
          {"who": "leo", "do": "face", "face": "joy", "at": W(t, "was")}],
      sfx=[["ding", 2.0, 0.6]],
      life=[0, 0],
-     shots=[shot(0, "prop:mum wrist", "close", "chest", 0, amount=0.12),
+     shots=[shot(0, "prop:mum wrist", 0.42, "chest", 0, amount=0.12),
             shot(1.45, "mum", "close", "chest", -10, move="hold"),
             shot(W(t, "she", off=-0.05), "mum", "medium", "chest", 35, amount=0.15)])
 
