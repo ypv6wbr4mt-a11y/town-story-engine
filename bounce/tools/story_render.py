@@ -1,7 +1,7 @@
 """Render a segmented story clip end to end.
 
     python bounce/tools/story_render.py <clip_dir> [--res 540x960] [--samples 12] [--quality preview|final]
-                                        [--segs 0,3,5] [--only-post]
+                                        [--segs 0,3,5] [--only-post] [--upscale 1080x1920]
 
 <clip_dir>/story.py defines SEGMENTS and build(index); timings.json holds word times; audio/vo.wav the voice.
 Steps: each segment -> run.py (frames in <clip>/segs/<i>/frames) -> joined into <clip>/frames (absolute numbering)
@@ -28,6 +28,8 @@ ap.add_argument("clip")
 ap.add_argument("--res", default="540x960")
 ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--quality", default=None)
+ap.add_argument("--upscale", default=None, help="WxH: scale the drawn frames up (e.g. drawn at 720x1280 -> 1080x1920) "
+                "before the captions go on, so the words stay sharp; for slow computers")
 ap.add_argument("--segs", default=None)
 ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
@@ -42,6 +44,15 @@ story = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(story)
 FPS = story.FPS
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
+
+def _upscale(job):
+    from PIL import Image
+    path, wh = job
+    w, h = (int(v) for v in wh.lower().split("x"))
+    im = Image.open(path)
+    if im.size != (w, h):
+        im.resize((w, h), Image.LANCZOS).save(path, compress_level=1)
+
 
 # ------------------------------------------------------------------ 1. render segments
 if not args.only_post:
@@ -104,6 +115,10 @@ if args.grade != "none":
 else:
     for s, d in pairs:
         shutil.copyfile(s, d)
+if args.upscale:
+    from multiprocessing import Pool
+    with Pool(max(1, os.cpu_count() or 1)) as pool:
+        pool.map(_upscale, [(d, args.upscale) for _, d in pairs])
 sfx.sort(key=lambda e: e[0])
 json.dump(sfx, open(os.path.join(clip, "sfx.json"), "w"))
 json.dump(amb, open(os.path.join(clip, "amb.json"), "w"))
