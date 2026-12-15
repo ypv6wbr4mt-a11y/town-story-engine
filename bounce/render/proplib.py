@@ -878,6 +878,15 @@ def glass_door(k):
     k.box((0.1, 0.35, 2.2), (1.25, 0.05, 3.8), "#22e5ff", emit=4.0, bevel=0.02)
 
 
+def hover_car(k):
+    """A flying city car (moves past windows on a plan path): sleek dark body, glass bubble, pink underglow."""
+    k.box((2.6, 5.6, 1.2), (0, 0, 1.0), "#232845", rough=0.3, bevel=0.4)
+    k.box((2.2, 2.6, 0.9), (0, -0.3, 1.9), "#7fd8ff", emit=0.8, rough=0.1, bevel=0.35)
+    k.box((2.4, 5.0, 0.15), (0, 0, 0.35), "#ff3ea5", emit=6.0, bevel=0.05)
+    k.box((2.0, 0.15, 0.3), (0, 2.82, 1.1), "#fff4d6", emit=6.0, bevel=0.05)
+    k.box((2.0, 0.15, 0.3), (0, -2.82, 1.1), "#ff2d55", emit=6.0, bevel=0.05)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike bike_old "
@@ -885,7 +894,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "coin coin_pile coin_burst coin_cart ledger ledger_open stink_bomb stink_cloud trash_can statue statue_mustache "
-    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door").split()}
+    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car").split()}
 
 
 def build(name, parent=None):

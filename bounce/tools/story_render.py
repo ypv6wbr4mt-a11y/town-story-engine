@@ -119,6 +119,7 @@ caps = []
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
+    t1 = min(t1, max(times[k][1] + 0.6, t0 + 0.35))    # long silent stretches (plan "vo_gaps"): no caption hangs
     text = w.strip('".,!?;:¿¡').lower()
     if text:
         caps.append([t0, t1, text, "word"])

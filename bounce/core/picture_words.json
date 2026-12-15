@@ -1062,7 +1062,9 @@
    ],
    "need": [
     "set:bank_inside",
-    "set:main_street"
+    "set:main_street",
+    "set:time_bank_front",
+    "set:time_bank_vault"
    ]
   },
   {
@@ -1118,6 +1120,52 @@
    ],
    "need": [
     "prop:statue_mustache"
+   ]
+  },
+  {
+   "words": [
+    "timer",
+    "timers",
+    "wrist"
+   ],
+   "need": [
+    "timer"
+   ]
+  },
+  {
+   "words": [
+    "bread"
+   ],
+   "need": [
+    "held:bread",
+    "prop:bread"
+   ]
+  },
+  {
+   "words": [
+    "vault"
+   ],
+   "need": [
+    "set:time_bank_vault",
+    "set:bank_inside",
+    "prop:vault_door"
+   ]
+  },
+  {
+   "words": [
+    "billboard"
+   ],
+   "need": [
+    "prop:billboard"
+   ]
+  },
+  {
+   "words": [
+    "mayor",
+    "mayor's"
+   ],
+   "need": [
+    "cast:mayor"
    ]
   }
  ]

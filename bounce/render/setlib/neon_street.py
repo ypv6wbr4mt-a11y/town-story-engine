@@ -73,7 +73,7 @@ def build(rng, lk):
         F.box((fx - sx * 0.05, yc, 5.2), (0.3, d * 0.66, 0.4), N.m("ns_awning", "#0e0f1c", 0.5))
         c = cols[k % len(cols)]
         N.sign(names[k % len(names)], (fx - sx * 0.4, yc, 6.6), 1.5, c, yaw=90 if sx > 0 else -90)
-        N.glow_streak(sx * 10.5, yc, 5.0, d * 0.5, c, alpha=0.18)
+        N.glow_streak(sx * 10.5, yc, 4.0, d * 0.4, c, alpha=0.07)
         k += 1
     F.build()
 
@@ -93,7 +93,7 @@ def build(rng, lk):
         c = pal[j % 3]
         z = 15.5 + (j % 2) * 1.5
         N.strip(-14, y, 14, y + rng.uniform(-3, 3), z, c, sag=1.6)
-        N.glow_streak(0, y + 6, 10.0, 7.0, c, alpha=0.16)
+        N.glow_streak(0, y + 6, 8.0, 5.0, c, alpha=0.05)
     for (y, c) in ((12, pal[0]), (0, pal[1]), (-12, pal[2])):
         S.point((0.0, y, 13.0), c, 2600.0, 3.0)
     S.point((-11.0, 3.0, 7.0), N.NEON["amber"], 900.0, 1.5)
@@ -112,7 +112,7 @@ def build(rng, lk):
         P.box((-10.2, 3.0 + dy, 3.45), (1.6, 0.9, 0.7), bread)
     P.build()
     N.sign("BREAD  1 HOUR", (-9.0, 3.0, 8.0), 0.85, N.NEON["amber"], yaw=-90)
-    N.glow_streak(-8.0, 4.0, 4.0, 5.0, N.NEON["amber"], alpha=0.2)
+    N.glow_streak(-8.0, 4.0, 4.0, 5.0, N.NEON["amber"], alpha=0.08)
 
     # the RENT door (x 12.9, y -6, facing -x): a lit doorway in the right wall
     R = Batch("ns_rent")

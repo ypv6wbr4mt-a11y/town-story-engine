@@ -98,6 +98,7 @@ PROPS = {
     "bread":        dict(size=(1.5, 0.8, 0.7), hand=True),
     "wrist_timer":  dict(size=(1.3, 0.25, 0.8), hand=True),
     "glass_door":   dict(size=(3.4, 0.3, 7.8)),
+    "hover_car":    dict(size=(2.6, 5.8, 2.4)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
