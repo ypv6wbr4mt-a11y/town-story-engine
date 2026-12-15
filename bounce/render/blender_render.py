@@ -172,6 +172,95 @@ for aname, items in (data.get("held") or {}).items():
     for kind, t0, t1 in items:
         HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
 
+# glowing wrist timers (plan "timers", time_is_money): a band round the LEFT wrist + a face with the digits on the
+# front of the arm; the digits swap per baked key, everything keyed on hide_render (constant).
+def _key_vis(ob, spans):
+    """spans: [(frame, visible)] -> hide_render keys."""
+    ob.hide_render = not spans[0][1]
+    ob.keyframe_insert("hide_render", frame=0)
+    for f, v in spans:
+        ob.hide_render = not v
+        ob.keyframe_insert("hide_render", frame=f)
+
+
+def _vis_at(vis, t):
+    v = vis[0][1]
+    for tt, vv in vis:
+        if tt <= t + 1e-6:
+            v = vv
+    return v
+
+
+def _timer_kit(aname, rig, tm, fps):
+    import sets_school
+    from mathutils import Vector as _V
+    arm = rig["parts"].get("Left Arm")
+    if arm is None:
+        return
+    bb = [_V(c) for c in arm.bound_box]
+    lo = _V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb)))
+    hi = _V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+    cx, cy = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2
+    wx, wy = hi.x - lo.x, hi.y - lo.y
+    z = lo.z + 0.62
+    col = tm.get("color", "#22d3ee")
+    glow = bsets.emit_mat("timer_glow_" + col.strip("#"), col, 4.0)
+    dark = bsets.mat("timer_dark", "#05070d", 0.3)
+    parts = []
+    for (dx, dy, sx, sy) in ((0, wy / 2 + 0.06, wx + 0.24, 0.12), (0, -wy / 2 - 0.06, wx + 0.24, 0.12),
+                             (wx / 2 + 0.06, 0, 0.12, wy + 0.24), (-wx / 2 - 0.06, 0, 0.12, wy + 0.24)):
+        parts.append(bsets.box("timer_band", (cx + dx, cy + dy, z), (sx, sy, 0.42), glow, bevel=0.03))
+    band_only = tm.get("band")
+    if not band_only:
+        parts.append(bsets.box("timer_face", (cx, hi.y + 0.1, z), (wx + 0.22, 0.06, 0.6), dark, bevel=0.02))
+        parts.append(bsets.box("timer_rim", (cx, hi.y + 0.07, z), (wx + 0.36, 0.05, 0.72), glow, bevel=0.02))
+    for o in parts:
+        o.parent = arm
+        o.matrix_parent_inverse.identity()
+    keys, vis = tm["keys"], tm["vis"]
+    spans = sorted({0.0} | {k[0] for k in keys} | {v[0] for v in vis})
+    _key_vis_list = []
+    for o in parts:
+        _key_vis(o, [(int(round(t * fps)) + 1, _vis_at(vis, t)) for t in spans])
+    if band_only:
+        return
+    texts = {}
+    for k in keys:
+        if k[1] and k[1] not in texts:
+            n = len(k[1])
+            size = min(0.4, (wx + 0.12) / (0.56 * max(4, n)))
+            t = sets_school.text(k[1], (cx, hi.y + 0.14, z - 0.36 * size), size, col, emit=6.0, extrude=0.01)
+            t.parent = arm
+            t.matrix_parent_inverse.identity()
+            texts[k[1]] = t
+    for txt, ob in texts.items():
+        sp = []
+        for t in spans:
+            cur = [k[1] for k in keys if k[0] <= t + 1e-6][-1]
+            sp.append((int(round(t * fps)) + 1, _vis_at(vis, t) and cur == txt))
+        _key_vis(ob, sp)
+
+
+for aname, tm in (data.get("timers") or {}).items():
+    if aname in rigs:
+        _timer_kit(aname, rigs[aname], tm, data["fps"])
+
+# glowing world texts (plan "texts": a giant clock face, a billboard caption)
+for tx in data.get("texts") or []:
+    import sets_school
+    x, y, z = tx["pos"]
+    r = (math.radians(90), 0, math.radians(180 + tx.get("yaw", 0.0)))
+    ob = sets_school.text(tx["text"], (x, y, z), tx["size"], tx["color"], rot=r, emit=tx.get("emit", 6.0), extrude=0.05)
+    obs = [ob]
+    if tx.get("panel"):
+        w = 0.72 * len(tx["text"]) * tx["size"] + tx["size"]
+        pan = bsets.box("text_panel", (x, y - 0.15 * math.cos(math.radians(tx.get("yaw", 0))), z + 0.35 * tx["size"]),
+                        (w, 0.2, 1.5 * tx["size"]), bsets.emit_mat("text_panel", tx["panel"], 1.0),
+                        yaw=tx.get("yaw", 0.0), bevel=0.1)
+        obs.append(pan)
+    for o in obs:
+        _key_vis(o, [(int(round(t * data["fps"])) + 1, v) for t, v in tx["vis"]])
+
 for aname, rig in rigs.items():
     if any("girth" in fr["actors"].get(aname, {}) for fr in frames[:: max(1, len(frames) // 40)] + frames[-1:]):
         tor = rig["parts"]["Torso"]

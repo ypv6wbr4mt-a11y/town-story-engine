@@ -89,6 +89,21 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["neon"] = dict(          # neon city at night (time_is_money): blue-purple sky, coloured neon carries the light
+    exposure=0.15, sat=1.12, contrast=0.06, lift=(0.01, 0.0, 0.02),
+    bloom=0.85, bloom_threshold=0.75, bloom_size=0.65,
+    haze=dict(color="#2b1f5e", start=45.0, scale=140.0, max=0.75),
+    dof=((18.0, 1.0), (10.0, 4.5), (5.5, 8.0)),
+    sun=dict(energy=1.3, elev=48.0, az=30.0, color="#b9b4ff", angle=3.0),
+    ambient=dict(color="#7a6fe0", strength=0.62), night=True, lights=1.0,
+    sky=[(0.0, "#4a2a7a"), (0.05, "#33236e"), (0.22, "#1d1a55"), (0.55, "#110f3a"), (1.0, "#080822")])
+LOOKS["neon_room"] = dict(     # inside at night: dim warm lamp, neon spill through the window, faces still readable
+    exposure=0.2, sat=1.1, contrast=0.05, lift=(0.01, 0.0, 0.02),
+    bloom=0.75, bloom_threshold=0.78, bloom_size=0.6, haze=None,
+    dof=((16.0, 1.0), (10.0, 4.0), (5.5, 7.0)),
+    sun=dict(energy=0.0, elev=40.0, az=30.0, color="#b9b4ff", angle=4.0, shadow=False),
+    ambient=dict(color="#8579e6", strength=0.75), night=True, lights=1.0,
+    sky=[(0.0, "#4a2a7a"), (0.05, "#33236e"), (0.22, "#1d1a55"), (0.55, "#110f3a"), (1.0, "#080822")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -553,7 +568,7 @@ def sky(scene, kind, lk):
     L(py, comb.inputs["Y"])
     dome = comb.outputs[0]
     if kind == "night":
-        col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
+        col = ramp(z, lk.get("sky") or [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
         # big sparse grey 4-point stars + a few small dots
         rot = nt.nodes.new("ShaderNodeVectorRotate")
         rot.rotation_type = "Z_AXIS"

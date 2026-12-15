@@ -87,9 +87,15 @@ class Plan:
             times = [[i / 2.6, (i + 1) / 2.6] for i in range(len(words))]
             dur = len(words) / 2.6 + 0.5
         k = 0
+        last_end = 0.0
         for b in beats:
             bw = _words(b["text"])
             b["_wt"] = []
+            if not bw:                           # silent beat (no narration): {"text": "", "dur": 3.0}
+                t_s = last_end + b.get("after", 0.35)
+                b["_wt"] = [t_s]
+                last_end = t_s + b.get("dur", 2.0) - b.get("after", 0.35)
+                continue
             for w in bw:
                 # tolerate small mismatches: search forward a few words for the same word
                 j = k
@@ -98,10 +104,14 @@ class Plan:
                 if j >= len(words) or _norm(words[j]) != _norm(w):
                     j = min(k, len(words) - 1)
                 b["_wt"].append(times[j][0])
+                last_end = times[j][1]
                 k = j + 1
+        for i, b in enumerate(beats):          # "lead": s = the beat starts that long before its first word
+            t0 = 0.0 if i == 0 else b["_wt"][0] - (b.get("lead", 0.0) if b["text"].strip() else 0.0)
+            b["_lead_t0"] = t0
         for i, b in enumerate(beats):
-            t0 = 0.0 if i == 0 else b["_wt"][0]
-            t1 = beats[i + 1]["_wt"][0] if i + 1 < len(beats) else dur
+            t0 = b["_lead_t0"]
+            t1 = beats[i + 1]["_lead_t0"] if i + 1 < len(beats) else dur
             b["_t0"], b["_t1"] = t0, t1
         self.duration = dur
 
@@ -444,6 +454,73 @@ def _depth_at(a, t):
         if t0 <= t:
             d = depth
     return d
+
+
+# ------------------------------------------------------------------ wrist timers + glowing texts (time_is_money)
+# beat "timers": {"mom": {"from": "00:04:12", "count": true, "show": "w3", "hide": "w9", "stop": "w8",
+#                         "keys": [["w5", "00:00:00"], ["w6", "+86400"]], "color": "#22d3ee", "size": 1.0}}
+#   a glowing timer band on the person's LEFT wrist (rendered by blender_render). "count": tick down one second per
+#   second from the last value (until "stop"); "keys" set a value ("+N"/"-N" = add/remove seconds; any other text,
+#   e.g. "3 DAYS", is shown as it is). Plan top-level "timer_bands": true gives every extra a glowing band too;
+#   a beat's "bands_off": "w4" takes them off (crowd pulls off timers).
+# beat "texts": [{"text": "23:59", "pos": [x, y, z], "size": 4, "color": "#22d3ee", "yaw": 0, "show", "hide",
+#                 "emit": 6}] glowing text in the world (a giant clock face, a billboard caption).
+
+def _tsec(v):
+    m = re.match(r"^(\d+):(\d\d):(\d\d)$", str(v).strip())
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) if m else None
+
+
+def _tfmt(sec):
+    sec = max(0, int(sec))
+    return "%02d:%02d:%02d" % (sec // 3600, (sec % 3600) // 60, sec % 60)
+
+
+def add_timers(S, b, at, actors, dur, plan):
+    for name, tm in (b.get("timers") or {}).items():
+        if name not in actors:
+            continue
+        show = at(tm["show"]) if "show" in tm else 0.0
+        hide = at(tm["hide"]) if "hide" in tm else None
+        stop = at(tm["stop"]) if "stop" in tm else (dur + 1 if tm.get("count") else 0.0)
+        sets = sorted([(at(k[0]), str(k[1])) for k in tm.get("keys", [])])
+        cur = str(tm.get("from", "00:00:00"))
+        keys = [[0.0, cur]]
+        step = 1.0 / float(tm.get("rate", 1.0))
+        ev = [(tt, 0, val) for tt, val in sets]
+        if tm.get("count"):
+            n = 1
+            while n * step <= min(stop, dur):
+                ev.append((n * step, 1, None))
+                n += 1
+        for tt, kind, val in sorted(ev, key=lambda e: (e[0], e[1])):
+            if kind == 0:
+                cur = _tfmt(_tsec(cur) + int(val)) if val[:1] in "+-" and _tsec(cur) is not None else val
+            else:
+                s_ = _tsec(cur)
+                if s_ is None or s_ <= 0:
+                    continue
+                cur = _tfmt(s_ - 1)
+            keys.append([round(tt, 3), cur])
+        vis = [[0.0, show <= 0.0]] + ([[show, True]] if show > 0 else []) + ([[hide, False]] if hide is not None else [])
+        actors[name].timers = dict(keys=keys, vis=vis, color=tm.get("color", "#22d3ee"), size=tm.get("size", 1.0))
+        if "show" in tm and show > 0:
+            S.effect(show, "sfx", name=tm.get("show_sfx", "ui_pop"), gain=0.35)
+    if plan.p.get("timer_bands"):
+        off = at(b["bands_off"]) if "bands_off" in b else None
+        for a in S.actors:
+            if getattr(a, "extra", False) and not getattr(a, "timers", None) and not a.name.startswith("_spot"):
+                vis = [[0.0, True]] + ([[off + (sum(map(ord, a.name)) % 7) * 0.06, False]] if off is not None else [])
+                a.timers = dict(keys=[[0.0, ""]], vis=vis, color=["#22d3ee", "#f472b6", "#a78bfa"][sum(map(ord, a.name)) % 3],
+                                size=1.0, band=True)
+    S.texts = []
+    for tx in b.get("texts", []):
+        show = at(tx["show"]) if "show" in tx else 0.0
+        vis = [[0.0, show <= 0.0]] + ([[show, True]] if show > 0 else [])
+        if "hide" in tx:
+            vis.append([at(tx["hide"]), False])
+        S.texts.append(dict(text=tx["text"], pos=list(tx["pos"]), size=tx.get("size", 2.0), color=tx.get("color", "#22d3ee"),
+                            yaw=tx.get("yaw", 0.0), emit=tx.get("emit", 6.0), vis=vis, panel=tx.get("panel")))
 
 
 # ------------------------------------------------------------------ build one beat
@@ -873,6 +950,7 @@ def build_beat(plan, i):
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
+    add_timers(S, b, at, actors, dur, plan)
     # shots
     group = list(actors.values())
     if b.get("shots"):

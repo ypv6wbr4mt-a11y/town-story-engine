@@ -852,6 +852,32 @@ def vault_lever(k):
     k.sphere(0.32, (0, 0.1, 1.95), "#dc2626", rough=0.3)
 
 
+# ------------------------------------------------------------------ time is money (2026-12-15)
+
+def bread(k):
+    """A crusty loaf (hand)."""
+    k.box((1.4, 0.75, 0.55), (0, 0, 0.3), "#d38f45", rough=0.75, bevel=0.22)
+    for dx in (-0.4, 0.0, 0.4):
+        k.box((0.12, 0.8, 0.08), (dx, 0, 0.58), "#f3c27e", rot=(0, 0, 25), rough=0.8, bevel=0.03)
+
+
+def wrist_timer(k):
+    """A glowing wrist timer band, taken off (hand): a cyan loop with a dark face and its digits glow."""
+    k.box((1.2, 0.18, 0.7), (0, 0, 0.4), "#22e5ff", emit=4.0, bevel=0.06)
+    k.box((0.9, 0.06, 0.45), (0, 0.11, 0.4), "#05060c", bevel=0.03)
+    k.box((0.7, 0.04, 0.14), (0, 0.15, 0.4), "#ff2d55", emit=6.0, bevel=0.01)
+
+
+def glass_door(k):
+    """A sliding glass door leaf of the Time Bank: pale lit glass in a dark frame (front +y)."""
+    k.box((3.4, 0.12, 7.6), (0, 0, 3.8), "#bfe9ff", emit=0.9, rough=0.1, bevel=0.02)
+    k.box((3.4, 0.3, 0.25), (0, 0, 7.75), "#0c1424", bevel=0.04)
+    k.box((3.4, 0.3, 0.2), (0, 0, 0.1), "#0c1424", bevel=0.04)
+    k.box((0.2, 0.3, 7.8), (-1.6, 0, 3.9), "#0c1424", bevel=0.04)
+    k.box((0.2, 0.3, 7.8), (1.6, 0, 3.9), "#0c1424", bevel=0.04)
+    k.box((0.1, 0.35, 2.2), (1.25, 0.05, 3.8), "#22e5ff", emit=4.0, bevel=0.02)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike bike_old "
@@ -859,7 +885,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "coin coin_pile coin_burst coin_cart ledger ledger_open stink_bomb stink_cloud trash_can statue statue_mustache "
-    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever").split()}
+    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door").split()}
 
 
 def build(name, parent=None):

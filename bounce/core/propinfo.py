@@ -94,6 +94,10 @@ PROPS = {
     "fence":        dict(size=(8.2, 0.6, 3.4)),
     "vault_door":   dict(size=(7.2, 1.2, 7.4)),
     "vault_lever":  dict(size=(1.0, 0.6, 2.3)),
+    # time is money (2026-12-15)
+    "bread":        dict(size=(1.5, 0.8, 0.7), hand=True),
+    "wrist_timer":  dict(size=(1.3, 0.25, 0.8), hand=True),
+    "glass_door":   dict(size=(3.4, 0.3, 7.8)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -104,6 +108,8 @@ SURFACES = {
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
     "bank_inside": {"bank_desk": (-7.0, -6.6, 1.0, -3.4, 2.6)},
+    "apartment": {"counter": (8.4, -6.4, 10.8, 0.4, 3.2), "bed": (-10.6, -8.0, -6.6, 1.0, 2.6)},
+    "neon_street": {"stall": (-11.8, 0.4, -8.8, 5.6, 3.15)},
 }
 
 
@@ -114,6 +120,7 @@ SEATS = {
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "apartment": {"bed": (-6.6, -2.6, -90.0, 2.5)},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

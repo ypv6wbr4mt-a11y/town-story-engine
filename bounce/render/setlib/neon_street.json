@@ -1,0 +1,9 @@
+{
+  "use": "big city street at night, neon signs and light strips, crowds, the giant clock skyscraper at the end, bread stall, rent door, billboard",
+  "look": "neon",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-8, -12, 8, 8],
+  "lanes": [[-11.0, 50, -11.0, -60], [11.0, 50, 11.0, -60]],
+  "spots": [[-11.5, -16, 60], [11.5, -22, -60], [-11.0, 14, 120], [11.0, 10, -120], [-11.5, -34, 40]]
+}
