@@ -37,11 +37,22 @@ Inside, the vault is empty. The Mayor turns around. His timer reads 00:00:00.
 
 TWIST 2:
 "The Mayor's timer was at zero, and he was standing right there. He'd been at zero for 40 years."
-"The timers were fake. They never did anything. The Bank just took away anyone who found out the truth."
+"The timers were fake. They never did anything."
+"Nobody here ever ran out of time. The countdown was just there to scare us into paying. All those nights, Mum was
+scared for nothing."   (added in version 2: more of Leo figuring it out)
+"The Bank just took away anyone who found out the truth."
 
-ENDING: Leo shows the Mayor's wrist on a giant billboard screen on a skyscraper. Crowds in the street pull off their
-timers.
+ENDING: Leo shows the Mayor's wrist on a giant billboard screen on a skyscraper.
+"So I made sure everyone found out."   (added in version 2)
+Crowds in the street pull off their timers.
 At home, Mum's timer hits 00:00:00. Silence. She blinks, then smiles.
 "She was still here."
-Wide shot of the skyline: the giant clock on the skyscraper stops and goes dark.
+CELEBRATION (added in version 2): agents walk the Mayor into his own Time Bank while the town cheers (nobody hurt);
+a street party with confetti and fireworks.
+"That night, the Bank took the Mayor away instead. And the whole city partied all night long."
+Wide shot of the skyline: the giant clock on the skyscraper stops and goes dark, then fireworks burst around it.
 "In this town, nobody counts down anymore."
+
+Version 2 changes (user notes): the bank alarm plays 2 s and quieter; Leo no longer floats in the "giving me her time"
+shot (the camera stayed behind the bed wall, which hid the bed); new lines voiced with the same ElevenLabs Adam voice
+and spliced into the existing narration.

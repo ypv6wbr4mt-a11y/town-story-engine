@@ -29,9 +29,17 @@
   "15": 0.4,
   "16": 0.5,
   "17": 0.3,
-  "21": 9.2
+  "18": 0.3,
+  "19": 0.3,
+  "20": 0.6,
+  "21": 0.4,
+  "22": 0.205,
+  "24": 7.255,
+  "25": 0.015,
+  "26": 0.3,
+  "27": 0.4
  },
- "vo_tail": 2.5,
+ "vo_tail": 3.4,
  "beats": [
   {
    "text": "In this town, my mum had four minutes left.",
@@ -1338,14 +1346,14 @@
    "set": "apartment",
    "place": {
     "leo": [
-     -6.0,
+     -8.6,
      -3.6,
      0
     ],
     "mum": [
-     -3.2,
-     -1.2,
-     95
+     -4.8,
+     -6.6,
+     -60
     ]
    },
    "timers": {
@@ -1382,34 +1390,20 @@
     },
     {
      "who": "mum",
-     "do": "pose",
-     "pose": {
-      "torso.pitch": 34,
-      "head.nod": 16,
-      "rarm.swing": 72,
-      "larm.swing": 30
-     },
-     "at": "w1",
-     "keep": true
-    },
-    {
-     "who": "mum",
-     "do": "pose",
-     "pose": "neutral",
-     "at": "w4-0.15",
-     "keep": true
-    },
-    {
-     "who": "mum",
-     "do": "turn",
-     "yaw": 35,
-     "at": "w4-0.15"
-    },
-    {
-     "who": "mum",
      "do": "face",
      "face": "sad",
      "at": 0
+    },
+    {
+     "who": "mum",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 62,
+      "larm.raise": -8,
+      "head.nod": 6
+     },
+     "at": "w2-0.2",
+     "keep": true
     },
     {
      "who": "mum",
@@ -1422,9 +1416,9 @@
     {
      "text": "-1 DAY",
      "pos": [
-      -1.6,
-      -0.4,
-      7.6
+      -3.6,
+      -6.0,
+      8.4
      ],
      "color": "#ff2d55",
      "show": "w2+0.1",
@@ -1434,9 +1428,9 @@
     {
      "text": "+1 DAY",
      "pos": [
-      -8.2,
-      -2.4,
-      6.0
+      -8.6,
+      -4.6,
+      6.4
      ],
      "color": "#22e5ff",
      "show": "w2+0.2",
@@ -1457,24 +1451,34 @@
    "shots": [
     {
      "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "high",
+     "az": -45,
+     "amount": 0.12,
+     "world_az": true
+    },
+    {
+     "at": 0.8,
      "on": [
       "mum",
       "leo"
      ],
      "size": "medium",
      "height": "chest",
-     "az": -25,
+     "az": -40,
      "amount": 0.12,
-     "pose_at": 0.3
+     "world_az": true,
+     "pose_at": 1.2
     },
     {
      "at": "w4-0.1",
      "on": "mum",
      "size": "close",
      "height": "chest",
-     "az": 0,
+     "az": -55,
      "amount": 0.2,
-     "pose_at": "w4"
+     "world_az": true
     },
     {
      "at": "w6-0.1",
@@ -1484,8 +1488,9 @@
      ],
      "size": "medium",
      "height": "high",
-     "az": -50,
-     "amount": 0.15
+     "az": -35,
+     "amount": 0.15,
+     "world_az": true
     }
    ]
   },
@@ -1677,7 +1682,8 @@
     [
      "fire_alarm",
      "w1",
-     0.25
+     0.1,
+     2.0
     ],
     [
      "whoosh",
@@ -2118,8 +2124,344 @@
    ]
   },
   {
+   "text": "Nobody here ever ran out of time.",
+   "set": "time_bank_vault",
+   "not_shown": {
+    "ran": "figure of speech: 'ran out of time', nobody runs"
+   },
+   "place": {
+    "leo": [
+     2.6,
+     -1.0,
+     40
+    ],
+    "mayor": [
+     -5.6,
+     -7.2,
+     10
+    ]
+   },
+   "timers": {
+    "leo": {
+     "from": "96:12:38",
+     "count": true,
+     "color": "#22e5ff"
+    },
+    "mayor": {
+     "from": "00:00:00",
+     "color": "#ff2d55"
+    }
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 62,
+      "larm.raise": -8,
+      "head.nod": 6
+     },
+     "face": "grin",
+     "at": "w2-0.1",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "angry",
+     "at": "w6-0.05"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w6",
+     0.3
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "amount": 0.2,
+     "pose_at": "w2+0.3"
+    },
+    {
+     "at": "w4-0.1",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "amount": 0.2
+    }
+   ]
+  },
+  {
+   "text": "The countdown was just there to scare us into paying.",
+   "set": "neon_street",
+   "place": {
+    "vendor": [
+     -13.0,
+     1.6,
+     -30
+    ],
+    "ben": [
+     -6.8,
+     5.4,
+     35
+    ],
+    "grandma": [
+     -3.0,
+     2.6,
+     10
+    ]
+   },
+   "timers": {
+    "ben": {
+     "from": "05:11:58",
+     "count": true,
+     "color": "#22e5ff",
+     "rate": 6,
+     "keys": [
+      [
+       "w9",
+       "-3600"
+      ]
+     ]
+    },
+    "grandma": {
+     "from": "12:40:10",
+     "count": true,
+     "color": "#22e5ff",
+     "rate": 6
+    },
+    "vendor": {
+     "from": "77:20:31",
+     "count": true,
+     "color": "#ffb43a"
+    }
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 38,
+      "larm.twist": -10,
+      "head.nod": 16
+     },
+     "face": "worried",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 38,
+      "larm.twist": -10,
+      "head.nod": 16
+     },
+     "face": "worried",
+     "at": 0.1,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "terror",
+     "at": "w6"
+    },
+    {
+     "who": "vendor",
+     "do": "hold",
+     "item": "bread",
+     "at": 0
+    },
+    {
+     "who": "vendor",
+     "do": "face",
+     "face": "grin",
+     "at": "w9-0.1"
+    }
+   ],
+   "signs": [
+    {
+     "text": "-1 HOUR",
+     "over": "ben",
+     "color": "#ffb43a",
+     "show": "w9",
+     "sfx": "ui_pop",
+     "size": 0.8,
+     "z": 7.0
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ]
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ben",
+      "vendor"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w6-0.1",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "amount": 0.2,
+     "punch": "w6"
+    }
+   ]
+  },
+  {
+   "text": "All those nights, Mum was scared for nothing.",
+   "set": "apartment",
+   "lead": 0.3,
+   "place": {
+    "mum": [
+     1.6,
+     -5.4,
+     0
+    ],
+    "leo": [
+     -8.6,
+     -3.6,
+     0
+    ]
+   },
+   "frames": [
+    {
+     "name": "mum wrist",
+     "pos": [
+      0.10000000000000009,
+      -4.8500000000000005,
+      2.05
+     ],
+     "size": [
+      1.4,
+      0.5,
+      1.0
+     ]
+    }
+   ],
+   "timers": {
+    "mum": {
+     "from": "00:05:40",
+     "count": true,
+     "rate": 12,
+     "color": "#22e5ff"
+    }
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "sleep",
+     "on": "bed",
+     "at": 0,
+     "dur": 0.04
+    },
+    {
+     "who": "mum",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 38,
+      "larm.twist": -10,
+      "head.nod": 16
+     },
+     "face": "worried",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "mum",
+     "do": "face",
+     "face": "teary",
+     "at": "w5-0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "tick",
+     0.2,
+     0.25
+    ],
+    [
+     "tick",
+     0.7,
+     0.25
+    ],
+    [
+     "tick",
+     1.2,
+     0.25
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mum",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.15
+    },
+    {
+     "at": "w3-0.1",
+     "on": "prop:mum wrist",
+     "size": 0.42,
+     "height": "chest",
+     "az": 0,
+     "amount": 0.12
+    },
+    {
+     "at": "w5-0.1",
+     "on": "mum",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "amount": 0.2
+    }
+   ]
+  },
+  {
    "text": "The Bank just took away anyone who found out the truth.",
    "set": "time_bank_front",
+   "seed": 18,
    "place": {
     "jax": [
      -0.8,
@@ -2300,9 +2642,9 @@
    ]
   },
   {
-   "text": "",
+   "text": "So I made sure everyone found out.",
    "set": "neon_street",
-   "dur": 3.2,
+   "lead": 0.2,
    "look": {
     "billboard": "mayor"
    },
@@ -2457,6 +2799,8 @@
    "text": "",
    "set": "neon_street",
    "dur": 2.6,
+   "after": 1.6,
+   "seed": 20,
    "place": {
     "ben": [
      -4.4,
@@ -2748,6 +3092,7 @@
    "text": "She was still here.",
    "set": "apartment",
    "lead": 3.0,
+   "seed": 21,
    "place": {
     "mum": [
      1.6,
@@ -2898,6 +3243,501 @@
    ]
   },
   {
+   "text": "That night, the Bank took the Mayor away instead.",
+   "set": "time_bank_front",
+   "place": {
+    "mayor": [
+     0.0,
+     -4.0,
+     180
+    ],
+    "agent1": [
+     -3.6,
+     -3.6,
+     180
+    ],
+    "agent2": [
+     3.6,
+     -3.6,
+     180
+    ],
+    "leo": [
+     -3.4,
+     5.0,
+     180
+    ],
+    "mum": [
+     2.8,
+     5.4,
+     180
+    ],
+    "ben": [
+     -9.2,
+     6.6,
+     195
+    ],
+    "lily": [
+     8.4,
+     6.8,
+     165
+    ],
+    "dad": [
+     -12.4,
+     2.4,
+     210
+    ],
+    "zoe": [
+     12.0,
+     2.6,
+     150
+    ]
+   },
+   "timers": {
+    "mayor": {
+     "from": "00:00:00",
+     "color": "#ff2d55"
+    },
+    "agent1": {
+     "from": "999:00:00",
+     "color": "#b45cff"
+    },
+    "agent2": {
+     "from": "999:00:00",
+     "color": "#b45cff"
+    }
+   },
+   "bands_off": 0.0,
+   "props": [
+    {
+     "prop": "glass_door",
+     "name": "door left",
+     "pos": [
+      -5.0,
+      -23.7,
+      0
+     ]
+    },
+    {
+     "prop": "glass_door",
+     "name": "door right",
+     "pos": [
+      5.0,
+      -23.7,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "mayor",
+     "do": "walk",
+     "to": [
+      0.0,
+      -15.0
+     ],
+     "at": 0
+    },
+    {
+     "who": "agent1",
+     "do": "walk",
+     "to": [
+      -3.6,
+      -14.6
+     ],
+     "at": 0
+    },
+    {
+     "who": "agent2",
+     "do": "walk",
+     "to": [
+      3.6,
+      -14.6
+     ],
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w6",
+     "keep": true
+    },
+    {
+     "who": "mum",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w6+0.08",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w7",
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w7+0.05",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w7+0.1",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w8-0.1",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w8"
+    },
+    {
+     "who": "lily",
+     "do": "hop",
+     "at": "w8+0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ],
+    [
+     "sparkle",
+     "w7",
+     0.4
+    ]
+   ],
+   "life": [
+    2,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.12,
+     "follow": true
+    },
+    {
+     "at": "w6-0.1",
+     "on": [
+      "leo",
+      "mum"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.15
+    }
+   ]
+  },
+  {
+   "text": "And the whole city partied all night long.",
+   "set": "neon_street",
+   "place": {
+    "leo": [
+     -2.8,
+     2.0,
+     5
+    ],
+    "mum": [
+     3.2,
+     1.8,
+     -10
+    ],
+    "ben": [
+     -8.4,
+     2.4,
+     15
+    ],
+    "lily": [
+     8.8,
+     2.2,
+     -15
+    ],
+    "dad": [
+     -8.8,
+     -4.4,
+     25
+    ],
+    "grandma": [
+     9.0,
+     -4.8,
+     -25
+    ],
+    "kai": [
+     -3.4,
+     -6.6,
+     10
+    ],
+    "zoe": [
+     3.6,
+     -7.0,
+     -5
+    ]
+   },
+   "bands_off": 0.0,
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.05,
+     "keep": true
+    },
+    {
+     "who": "mum",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.09,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.13,
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.16999999999999998,
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.21000000000000002,
+     "keep": true
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.25,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.29,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.33,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "hop",
+     "at": 0.3
+    },
+    {
+     "who": "lily",
+     "do": "hop",
+     "at": 0.5700000000000001
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": 0.8400000000000001
+    },
+    {
+     "who": "zoe",
+     "do": "hop",
+     "at": 1.11
+    },
+    {
+     "who": "dad",
+     "do": "hop",
+     "at": 1.3800000000000001
+    },
+    {
+     "who": "grandma",
+     "do": "hop",
+     "at": 1.6500000000000001
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w4"
+    },
+    {
+     "who": "mum",
+     "do": "hop",
+     "at": "w4+0.12"
+    }
+   ],
+   "confetti": [
+    {
+     "at": 0.0,
+     "area": [
+      -9,
+      -4,
+      9,
+      12
+     ],
+     "z": 11,
+     "n": 220,
+     "dur": 4.0
+    }
+   ],
+   "fireworks": [
+    {
+     "at": 0.1,
+     "pos": [
+      -6,
+      -70,
+      46
+     ],
+     "color": [
+      "#ff4fd8",
+      "#ffd23f"
+     ],
+     "size": 9
+    },
+    {
+     "at": 0.7,
+     "pos": [
+      6,
+      -85,
+      56
+     ],
+     "color": [
+      "#22e5ff",
+      "#ffffff"
+     ],
+     "size": 10
+    },
+    {
+     "at": 1.3,
+     "pos": [
+      -2,
+      -100,
+      66
+     ],
+     "color": [
+      "#b56cff",
+      "#ff4fd8"
+     ],
+     "size": 11
+    },
+    {
+     "at": 1.9,
+     "pos": [
+      7,
+      -80,
+      70
+     ],
+     "color": [
+      "#7cff6b",
+      "#ffd23f"
+     ],
+     "size": 10
+    },
+    {
+     "at": 2.5,
+     "pos": [
+      -7,
+      -95,
+      60
+     ],
+     "color": [
+      "#22e5ff",
+      "#ff4fd8"
+     ],
+     "size": 10
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.1,
+     0.4
+    ]
+   ],
+   "life": [
+    4,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "mum"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "amount": 0.15
+    },
+    {
+     "at": "w4-0.1",
+     "on": "lily",
+     "size": "medium",
+     "height": "ground",
+     "az": -15,
+     "amount": 0.15
+    },
+    {
+     "at": "w5-0.1",
+     "on": [
+      "leo",
+      "mum"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "move": "pull",
+     "amount": 0.2
+    }
+   ]
+  },
+  {
    "text": "In this town, nobody counts down anymore.",
    "set": "neon_street",
    "look": {
@@ -2979,6 +3819,126 @@
      0.6
     ]
    ],
+   "confetti": [
+    {
+     "at": 0.0,
+     "area": [
+      -6,
+      -3,
+      6,
+      6
+     ],
+     "z": 13,
+     "n": 110,
+     "dur": 3.0
+    }
+   ],
+   "fireworks": [
+    {
+     "at": 0.2,
+     "pos": [
+      -24,
+      -120,
+      60
+     ],
+     "color": [
+      "#ff4fd8",
+      "#ffd23f"
+     ],
+     "size": 14
+    },
+    {
+     "at": "w4",
+     "pos": [
+      -60,
+      -200,
+      130
+     ],
+     "color": [
+      "#22e5ff",
+      "#ffffff"
+     ],
+     "size": 24
+    },
+    {
+     "at": "w6+0.75",
+     "pos": [
+      -38,
+      -215,
+      205
+     ],
+     "color": [
+      "#ff4fd8",
+      "#ffd23f"
+     ],
+     "size": 26
+    },
+    {
+     "at": "w6+1.15",
+     "pos": [
+      40,
+      -215,
+      220
+     ],
+     "color": [
+      "#22e5ff",
+      "#b56cff"
+     ],
+     "size": 28
+    },
+    {
+     "at": "w6+1.6",
+     "pos": [
+      0,
+      -230,
+      245
+     ],
+     "color": [
+      "#ffd23f",
+      "#ffffff"
+     ],
+     "size": 32
+    },
+    {
+     "at": "w6+2.1",
+     "pos": [
+      -70,
+      -190,
+      170
+     ],
+     "color": [
+      "#7cff6b",
+      "#ff4fd8"
+     ],
+     "size": 24
+    },
+    {
+     "at": "w6+2.5",
+     "pos": [
+      65,
+      -200,
+      180
+     ],
+     "color": [
+      "#ff4fd8",
+      "#22e5ff"
+     ],
+     "size": 26
+    },
+    {
+     "at": "w6+2.9",
+     "pos": [
+      10,
+      -220,
+      230
+     ],
+     "color": [
+      "#b56cff",
+      "#ffd23f"
+     ],
+     "size": 30
+    }
+   ],
    "life": [
     5,
     2
@@ -3019,6 +3979,15 @@
      "az": 0,
      "move": "pull",
      "amount": 0.12
+    },
+    {
+     "at": "w6+2.4",
+     "on": "prop:skyline",
+     "size": "wide",
+     "height": "chest",
+     "az": 8,
+     "move": "push",
+     "amount": 0.1
     }
    ]
   }

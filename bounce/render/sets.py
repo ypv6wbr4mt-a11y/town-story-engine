@@ -1408,6 +1408,65 @@ def build_effects(data):
                     ob.scale = (s, s, s * 0.8)
                     ob.keyframe_insert("location", frame=f)
                     ob.keyframe_insert("scale", frame=f)
+        elif kind == "fireworks":         # a burst of glowing sparks in the sky: {"pos", "color", "size", "n", "dur"}
+            n, size = e.get("n", 40), e.get("size", 12.0)
+            dur = max(6, int(round(e.get("dur", 1.5) * fps)))
+            cols = e.get("color")
+            cols = cols if isinstance(cols, list) else [cols or "#ff4fd8"]
+            fmats = [emit_mat("firework_%s" % c, c, 14.0) for c in cols]
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1)
+            src = bpy.context.object
+            me = src.data
+            bpy.data.objects.remove(src)
+            g = e.get("gravity", 0.35) * size
+            for i in range(n):
+                ob = _link(bpy.data.objects.new("firework", me.copy()))
+                ob.data.materials.append(fmats[i % len(fmats)])
+                ob.visible_shadow = False
+                # even spread over a sphere (golden spiral) with a little jitter
+                zz = 1 - 2 * (i + 0.5) / n
+                rr = math.sqrt(max(0.0, 1 - zz * zz))
+                th = i * 2.399963 + rng.uniform(-0.1, 0.1)
+                v = Vector((rr * math.cos(th), rr * math.sin(th), zz)) * size * rng.uniform(0.85, 1.1)
+                p0 = Vector(e["pos"])
+                rad = e.get("spark", 0.06) * size
+                _key_life(ob, f0, f0 + dur)
+                for f in range(f0, f0 + dur + 1, 2):
+                    u = (f - f0) / dur
+                    ob.location = p0 + v * _ease_out(min(1.0, u * 1.4)) - Vector((0, 0, g * u * u))
+                    s_ = rad * (1.0 if u < 0.55 else max(0.0, 1 - (u - 0.55) / 0.45))
+                    ob.scale = (s_, s_, s_)
+                    ob.keyframe_insert("location", frame=f)
+                    ob.keyframe_insert("scale", frame=f)
+        elif kind == "confetti":          # paper bits fluttering down: {"area": [x0, y0, x1, y1], "z", "n", "dur", "colors"}
+            x0, y0, x1, y1 = e["area"]
+            n, top = e.get("n", 120), e.get("z", 14.0)
+            dur = max(8, int(round(e.get("dur", 3.0) * fps)))
+            cols = e.get("colors") or ["#ff4fd8", "#22e5ff", "#b56cff", "#ffd23f", "#7cff6b", "#ffffff"]
+            cmats = [emit_mat("confetti_%s" % c, c, 2.5) for c in cols]
+            bpy.ops.mesh.primitive_plane_add(size=1)
+            src = bpy.context.object
+            me = src.data
+            bpy.data.objects.remove(src)
+            for i in range(n):
+                ob = _link(bpy.data.objects.new("confetti", me.copy()))
+                ob.data.materials.append(cmats[i % len(cmats)])
+                ob.visible_shadow = False
+                ob.scale = (0.32, 0.18, 1.0)
+                start = f0 + rng.randint(0, max(1, dur // 3))
+                life = int(dur * rng.uniform(0.7, 1.0))
+                px, py = rng.uniform(x0, x1), rng.uniform(y0, y1)
+                z0 = top + rng.uniform(-2.0, 3.0)
+                sway, ph = rng.uniform(0.4, 1.1), rng.uniform(0, 6.28)
+                spin = Vector((rng.uniform(4, 9), rng.uniform(3, 8), rng.uniform(1, 4)))
+                _key_life(ob, start, start + life)
+                for f in range(start, start + life + 1, 2):
+                    u = (f - start) / life
+                    tt = (f - start) / fps
+                    ob.location = (px + sway * math.sin(ph + tt * 3.1), py + sway * math.cos(ph + tt * 2.3), z0 - (z0 - 0.05) * u)
+                    ob.rotation_euler = (spin.x * tt + ph, spin.y * tt, spin.z * tt)
+                    ob.keyframe_insert("location", frame=f)
+                    ob.keyframe_insert("rotation_euler", frame=f)
         elif kind == "sparkle":
             n = e.get("n", 1)
             area = e.get("area", 0.0)

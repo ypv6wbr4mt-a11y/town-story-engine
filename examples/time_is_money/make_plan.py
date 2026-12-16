@@ -237,27 +237,27 @@ beat(t, set="apartment",
      life=[0, 0],
      shots=[shot(0, "mum", "close", "chest", 0, amount=0.22, pose_at=0.4)])
 
-# 11 she'd been giving him her time, one night at a time (at his bed, her timer drops as his rises)
+# 11 she'd been giving him her time, one night at a time: Mum sits on the edge of his bed while he sleeps,
+#    her timer drops as his rises. Cameras stay inside the room (the bed is part of the left wall).
 t = "She'd been giving me her time, one night at a time."
 beat(t, set="apartment",
-     place={"leo": [-6.0, -3.6, 0], "mum": [-3.2, -1.2, 95]},
+     place={"leo": [-8.6, -3.6, 0], "mum": [-4.8, -6.6, -60]},
      timers={"mum": {"from": "26:00:05", "count": True, "color": CYAN,
                      "keys": [[W(t, "giving", off=0.1), "-86400"]]},
              "leo": {"from": "23:59:50", "count": True, "color": CYAN,
                      "keys": [[W(t, "giving", off=0.1), "+86400"]]}},
      do=[{"who": "leo", "do": "sleep", "on": "bed", "at": 0, "dur": 0.04},
-         {"who": "mum", "do": "pose", "pose": REACH_DOWN, "at": W(t, "been"), "keep": True},
-         {"who": "mum", "do": "pose", "pose": "neutral", "at": W(t, "her", off=-0.15), "keep": True},
-         {"who": "mum", "do": "turn", "yaw": 35, "at": W(t, "her", off=-0.15)},
          {"who": "mum", "do": "face", "face": "sad", "at": 0},
+         {"who": "mum", "do": "pose", "pose": SHOW_WRIST, "at": W(t, "giving", off=-0.2), "keep": True},
          {"who": "mum", "do": "face", "face": "happy", "at": W(t, "night", off=0.1)}],
-     signs=[{"text": "-1 DAY", "pos": [-1.6, -0.4, 7.6], "color": RED, "show": W(t, "giving", off=0.1), "sfx": "sparkle", "size": 0.9},
-            {"text": "+1 DAY", "pos": [-8.2, -2.4, 6.0], "color": CYAN, "show": W(t, "giving", off=0.2), "size": 0.9}],
+     signs=[{"text": "-1 DAY", "pos": [-3.6, -6.0, 8.4], "color": RED, "show": W(t, "giving", off=0.1), "sfx": "sparkle", "size": 0.9},
+            {"text": "+1 DAY", "pos": [-8.6, -4.6, 6.4], "color": CYAN, "show": W(t, "giving", off=0.2), "size": 0.9}],
      sfx=[["sparkle", W(t, "time"), 0.5]],
      life=[0, 0],
-     shots=[shot(0, ["mum", "leo"], "medium", "chest", -25, amount=0.12, pose_at=0.3),
-            shot(W(t, "her", off=-0.1), "mum", "close", "chest", 0, amount=0.2, pose_at=W(t, "her")),
-            shot(W(t, "one", off=-0.1), ["mum", "leo"], "medium", "high", -50, amount=0.15)])
+     shots=[shot(0, "leo", "medium", "high", -45, amount=0.12, world_az=True),
+            shot(0.8, ["mum", "leo"], "medium", "chest", -40, amount=0.12, world_az=True, pose_at=1.2),
+            shot(W(t, "her", off=-0.1), "mum", "close", "chest", -55, amount=0.2, world_az=True),
+            shot(W(t, "one", off=-0.1), ["mum", "leo"], "medium", "high", -35, amount=0.15, world_az=True)])
 
 # ============================================================ CLIMAX: Leo runs under the neon strips to the Time Bank
 t = "With four minutes left,"
@@ -283,7 +283,7 @@ beat(t, set="time_bank_front",
      do=[{"who": "leo", "do": "run", "to": [0.0, -21.0], "at": 0},
          {"who": "leo", "do": "face", "face": "angry", "at": 0},
          {"who": "leo", "do": "hide", "at": W(t, "more", off=0.1)}],
-     sfx=[["fire_alarm", W(t, "broke"), 0.25], ["whoosh", W(t, "into"), 0.5]],
+     sfx=[["fire_alarm", W(t, "broke"), 0.1, 2.0], ["whoosh", W(t, "into"), 0.5]],
      life=[2, 1],
      shots=[shot(0, "leo", "medium", "chest", 30, follow=True, amount=0.12),
             shot(W(t, "the", off=-0.1), "prop:time bank", "wide", "chest", 0, amount=0.2)])
@@ -344,9 +344,53 @@ beat(t, set="time_bank_vault",
      shots=[shot(0, ["leo", "mayor"], "medium", "chest", 30, amount=0.15),
             shot(W(t, "anything", off=-0.15), "leo", "close", "chest", 15, amount=0.2)])
 
+# NEW commentary: what the fake timers really were
+t = "Nobody here ever ran out of time."
+beat(t, set="time_bank_vault", not_shown={"ran": "figure of speech: 'ran out of time', nobody runs"},
+     place={"leo": [2.6, -1.0, 40], "mayor": [-5.6, -7.2, 10]},
+     timers={"leo": {"from": "96:12:38", "count": True, "color": CYAN}, "mayor": {"from": "00:00:00", "color": RED}},
+     do=[{"who": "mayor", "do": "pose", "pose": SHOW_WRIST, "face": "grin", "at": W(t, "ever", off=-0.1), "keep": True},
+         {"who": "leo", "do": "face", "face": "shock", "at": 0},
+         {"who": "leo", "do": "face", "face": "angry", "at": W(t, "time", off=-0.05)}],
+     sfx=[["ding", W(t, "time"), 0.3]],
+     life=[0, 0],
+     shots=[shot(0, "mayor", "close", "chest", 15, amount=0.2, pose_at=W(t, "ever", off=0.3)),
+            shot(W(t, "out", off=-0.1), "leo", "close", "chest", -10, amount=0.2)])
+
+t = "The countdown was just there to scare us into paying."
+beat(t, set="neon_street",
+     place={"vendor": [-13.0, 1.6, -30], "ben": [-6.8, 5.4, 35], "grandma": [-3.0, 2.6, 10]},
+     timers={"ben": {"from": "05:11:58", "count": True, "color": CYAN, "rate": 6, "keys": [[W(t, "paying"), "-3600"]]},
+             "grandma": {"from": "12:40:10", "count": True, "color": CYAN, "rate": 6},
+             "vendor": {"from": "77:20:31", "count": True, "color": AMBER}},
+     do=[{"who": "ben", "do": "pose", "pose": LOOKS_AT_WRIST, "face": "worried", "at": 0, "keep": True},
+         {"who": "grandma", "do": "pose", "pose": LOOKS_AT_WRIST, "face": "worried", "at": 0.1, "keep": True},
+         {"who": "ben", "do": "face", "face": "terror", "at": W(t, "scare")},
+         {"who": "vendor", "do": "hold", "item": "bread", "at": 0},
+         {"who": "vendor", "do": "face", "face": "grin", "at": W(t, "paying", off=-0.1)}],
+     signs=[{"text": "-1 HOUR", "over": "ben", "color": AMBER, "show": W(t, "paying"), "sfx": "ui_pop", "size": 0.8, "z": 7.0}],
+     sfx=[["whoosh", 0.0, 0.4]],
+     life=[2, 0],
+     shots=[shot(0, ["ben", "vendor"], "medium", "chest", 0, amount=0.15, world_az=True),
+            shot(W(t, "scare", off=-0.1), "ben", "close", "chest", -10, amount=0.2, punch=W(t, "scare"))])
+
+t = "All those nights, Mum was scared for nothing."
+beat(t, set="apartment", lead=0.3,
+     place={"mum": [1.6, -5.4, 0], "leo": [-8.6, -3.6, 0]},
+     frames=[wrist("mum wrist", 1.6, -5.4)],
+     timers={"mum": {"from": "00:05:40", "count": True, "rate": 12, "color": CYAN}},
+     do=[{"who": "leo", "do": "sleep", "on": "bed", "at": 0, "dur": 0.04},
+         {"who": "mum", "do": "pose", "pose": LOOKS_AT_WRIST, "face": "worried", "at": 0, "keep": True},
+         {"who": "mum", "do": "face", "face": "teary", "at": W(t, "scared", off=-0.1)}],
+     sfx=[["tick", 0.2, 0.25], ["tick", 0.7, 0.25], ["tick", 1.2, 0.25]],
+     life=[0, 0],
+     shots=[shot(0, "mum", "medium", "chest", 0, amount=0.15),
+            shot(W(t, "mum", off=-0.1), "prop:mum wrist", 0.42, "chest", 0, amount=0.12),
+            shot(W(t, "scared", off=-0.1), "mum", "close", "chest", -10, amount=0.2)])
+
 # the Bank took away anyone who found out: two agents walk a man into the Time Bank (calm, nobody hurt)
 t = "The Bank just took away anyone who found out the truth."
-beat(t, set="time_bank_front",
+beat(t, set="time_bank_front", seed=18,
      place={"jax": [-0.8, 2.0, 178], "agent1": [-4.2, 2.4, 178], "agent2": [2.6, 2.4, 178]},
      timers={"jax": {"from": "31:02:10", "count": True, "color": PINK},
              "agent1": {"from": "999:00:00", "color": PURPLE}, "agent2": {"from": "999:00:00", "color": PURPLE}},
@@ -367,7 +411,8 @@ beat(t, set="time_bank_front",
             shot(W(t, "anyone", off=-0.1), "prop:time bank", "wide", "chest", 0, amount=0.15)])
 
 # ============================================================ ENDING (silent): the billboard, the crowd pulls off timers
-beat("", set="neon_street", dur=3.2, look={"billboard": "mayor"},
+t = "So I made sure everyone found out."
+beat(t, set="neon_street", lead=0.2, look={"billboard": "mayor"},
      place={"leo": [0.0, 2.0, 0], "ben": [-2.6, -2.0, 170], "lily": [2.4, -1.4, 190], "dad": [-5.6, -6.0, 180]},
      frames=[{"name": "billboard", "pos": [14.0, -95.6, 12.0], "size": [17, 1, 26]}],
      timers={"leo": {"from": "96:11:58", "count": True, "color": CYAN},
@@ -386,7 +431,7 @@ beat("", set="neon_street", dur=3.2, look={"billboard": "mayor"},
             shot(1.0, "prop:billboard", 0.8, "chest", 18, amount=0.12, top_y=0.1),
             shot(2.2, ["ben", "lily"], "medium", "chest", 0, amount=0.15)])
 
-beat("", set="neon_street", dur=2.6,
+beat("", set="neon_street", dur=2.6, after=1.6, seed=20,
      place={"ben": [-4.4, 1.0, 10], "lily": [0.4, 2.0, -5], "dad": [4.6, 0.2, -15], "grandma": [-5.8, -4.6, 25],
             "kai": [5.8, -5.0, -30], "zoe": [-0.6, -4.6, 0]},
      timers={"ben": {"from": "04:11:58", "count": True, "color": CYAN, "hide": 0.55},
@@ -410,7 +455,7 @@ beat("", set="neon_street", dur=2.6,
 
 # ============================================================ at home: Mum's timer hits 00:00:00. Silence. Blink, smile.
 t = "She was still here."
-beat(t, set="apartment", lead=3.0,
+beat(t, set="apartment", lead=3.0, seed=21,
      place={"mum": [1.6, -5.4, 0], "leo": [-4.0, 4.2, 140]},
      frames=[wrist("mum wrist", 1.6, -5.4)],
      timers={"mum": {"from": "00:00:02", "count": True, "stop": 2.3, "color": CYAN}},
@@ -431,6 +476,55 @@ beat(t, set="apartment", lead=3.0,
             shot(2.2, "mum", "close", "chest", -10, move="hold"),
             shot(W(t, "she", off=-0.05), ["mum", "leo"], "medium", "chest", 0, amount=0.15, world_az=True)])
 
+# ============================================================ CELEBRATION: the Mayor is walked into his own Bank, the city parties
+t = "That night, the Bank took the Mayor away instead."
+beat(t, set="time_bank_front",
+     place={"mayor": [0.0, -4.0, 180], "agent1": [-3.6, -3.6, 180], "agent2": [3.6, -3.6, 180],
+            "leo": [-3.4, 5.0, 180], "mum": [2.8, 5.4, 180], "ben": [-9.2, 6.6, 195], "lily": [8.4, 6.8, 165],
+            "dad": [-12.4, 2.4, 210], "zoe": [12.0, 2.6, 150]},
+     timers={"mayor": {"from": "00:00:00", "color": RED},
+             "agent1": {"from": "999:00:00", "color": PURPLE}, "agent2": {"from": "999:00:00", "color": PURPLE}},
+     bands_off=0.0,
+     props=[{"prop": "glass_door", "name": "door left", "pos": [-5.0, -23.7, 0]},
+            {"prop": "glass_door", "name": "door right", "pos": [5.0, -23.7, 0]}],
+     do=[{"who": "mayor", "do": "walk", "to": [0.0, -15.0], "at": 0},
+         {"who": "agent1", "do": "walk", "to": [-3.6, -14.6], "at": 0},
+         {"who": "agent2", "do": "walk", "to": [3.6, -14.6], "at": 0},
+         {"who": "mayor", "do": "face", "face": "terror", "at": 0},
+         {"who": "leo", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": W(t, "Mayor"), "keep": True},
+         {"who": "mum", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": W(t, "Mayor", off=0.08), "keep": True},
+         {"who": "ben", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": W(t, "away"), "keep": True},
+         {"who": "lily", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": W(t, "away", off=0.05), "keep": True},
+         {"who": "dad", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": W(t, "away", off=0.1), "keep": True},
+         {"who": "zoe", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": W(t, "instead", off=-0.1), "keep": True},
+         {"who": "leo", "do": "hop", "at": W(t, "instead")},
+         {"who": "lily", "do": "hop", "at": W(t, "instead", off=0.1)}],
+     sfx=[["whoosh", 0.0, 0.4], ["sparkle", W(t, "away"), 0.4]],
+     life=[2, 2],
+     shots=[shot(0, "mayor", "medium", "chest", 0, amount=0.12, follow=True),
+            shot(W(t, "Mayor", off=-0.1), ["leo", "mum"], "medium", "chest", 0, amount=0.15)])
+
+t = "And the whole city partied all night long."
+beat(t, set="neon_street",
+     place={"leo": [-2.8, 2.0, 5], "mum": [3.2, 1.8, -10], "ben": [-8.4, 2.4, 15], "lily": [8.8, 2.2, -15],
+            "dad": [-8.8, -4.4, 25], "grandma": [9.0, -4.8, -25], "kai": [-3.4, -6.6, 10], "zoe": [3.6, -7.0, -5]},
+     bands_off=0.0,
+     do=[{"who": w, "do": "pose", "pose": "both_arms_up", "face": "joy", "at": 0.05 + 0.04 * k, "keep": True}
+         for k, w in enumerate(("leo", "mum", "ben", "lily", "dad", "grandma", "kai", "zoe"))]
+        + [{"who": w, "do": "hop", "at": 0.3 + 0.27 * k} for k, w in enumerate(("ben", "lily", "kai", "zoe", "dad", "grandma"))]
+        + [{"who": "leo", "do": "hop", "at": W(t, "partied")}, {"who": "mum", "do": "hop", "at": W(t, "partied", off=0.12)}],
+     confetti=[{"at": 0.0, "area": [-9, -4, 9, 12], "z": 11, "n": 220, "dur": 4.0}],
+     fireworks=[{"at": 0.1, "pos": [-6, -70, 46], "color": ["#ff4fd8", "#ffd23f"], "size": 9},
+                {"at": 0.7, "pos": [6, -85, 56], "color": ["#22e5ff", "#ffffff"], "size": 10},
+                {"at": 1.3, "pos": [-2, -100, 66], "color": ["#b56cff", "#ff4fd8"], "size": 11},
+                {"at": 1.9, "pos": [7, -80, 70], "color": ["#7cff6b", "#ffd23f"], "size": 10},
+                {"at": 2.5, "pos": [-7, -95, 60], "color": ["#22e5ff", "#ff4fd8"], "size": 10}],
+     sfx=[["sparkle", 0.1, 0.4]],
+     life=[4, 2],
+     shots=[shot(0, ["leo", "mum"], "medium", "ground", 0, amount=0.15),
+            shot(W(t, "partied", off=-0.1), "lily", "medium", "ground", -15, amount=0.15),
+            shot(W(t, "all", off=-0.1), ["leo", "mum"], "medium", "ground", 10, move="pull", amount=0.2)])
+
 # ============================================================ the skyline: the giant clock stops and goes dark
 t = "In this town, nobody counts down anymore."
 beat(t, set="neon_street", look={"clock": "off"},
@@ -443,11 +537,21 @@ beat(t, set="neon_street", look={"clock": "off"},
      do=[{"who": "leo", "do": "face", "face": "happy", "at": 0},
          {"who": "mum", "do": "face", "face": "happy", "at": 0}],
      sfx=[["thud", W(t, "anymore", off=0.5), 0.6]],
+     confetti=[{"at": 0.0, "area": [-6, -3, 6, 6], "z": 13, "n": 110, "dur": 3.0}],
+     fireworks=[{"at": 0.2, "pos": [-24, -120, 60], "color": ["#ff4fd8", "#ffd23f"], "size": 14},
+                {"at": W(t, "counts"), "pos": [-60, -200, 130], "color": ["#22e5ff", "#ffffff"], "size": 24},
+                {"at": W(t, "anymore", off=0.75), "pos": [-38, -215, 205], "color": ["#ff4fd8", "#ffd23f"], "size": 26},
+                {"at": W(t, "anymore", off=1.15), "pos": [40, -215, 220], "color": ["#22e5ff", "#b56cff"], "size": 28},
+                {"at": W(t, "anymore", off=1.6), "pos": [0, -230, 245], "color": ["#ffd23f", "#ffffff"], "size": 32},
+                {"at": W(t, "anymore", off=2.1), "pos": [-70, -190, 170], "color": ["#7cff6b", "#ff4fd8"], "size": 24},
+                {"at": W(t, "anymore", off=2.5), "pos": [65, -200, 180], "color": ["#ff4fd8", "#22e5ff"], "size": 26},
+                {"at": W(t, "anymore", off=2.9), "pos": [10, -220, 230], "color": ["#b56cff", "#ffd23f"], "size": 30}],
      life=[5, 2],
      shots=[shot(0, ["leo", "mum"], "medium", "ground", 10, amount=0.15),
             shot(W(t, "counts", off=-0.1), "prop:skyline", "wide", "chest", 0, amount=0.1),
             shot(W(t, "anymore", off=-0.05), "prop:clock", "wide", "chest", 0, amount=0.08),
-            shot(W(t, "anymore", off=0.85), "prop:skyline", "wide", "chest", 0, move="pull", amount=0.12)])
+            shot(W(t, "anymore", off=0.85), "prop:skyline", "wide", "chest", 0, move="pull", amount=0.12),
+            shot(W(t, "anymore", off=2.4), "prop:skyline", "wide", "chest", 8, move="push", amount=0.1)])
 
 plan = {
     "cast": {"mum": "mom", "leo": "red", "mayor": "mayor", "ben": "ben", "lily": "lily", "dad": "dad",
@@ -455,8 +559,9 @@ plan = {
              "landlord": "teacher", "gary": "gary", "agent1": "doctor_suit", "agent2": "principal"},
     "timer_bands": True,
     "vo_gaps": {"1": 0.35, "5": 0.4, "6": 0.8, "8": 1.0, "9": 0.6, "10": 0.3, "12": 0.5, "14": 3.0, "15": 0.4,
-                "16": 0.5, "17": 0.3, "21": 9.2},
-    "vo_tail": 2.5,
+                "16": 0.5, "17": 0.3, "18": 0.3, "19": 0.3, "20": 0.6, "21": 0.4, "22": 0.205, "24": 7.255, "25": 0.015,
+                "26": 0.3, "27": 0.4},
+    "vo_tail": 3.4,
     "beats": beats,
 }
 os.makedirs(os.path.dirname(CLIP), exist_ok=True)

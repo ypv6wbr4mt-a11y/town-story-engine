@@ -19,8 +19,11 @@ plan.json
             {"who": "leo", "do": "fall", "at": "w9"}],                          fall: the IMPACT lands at that word
      "shots": [{"at": "w0", "on": "leo", "size": "medium", "height": "chest", "az": 45, "follow": true}],  optional
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
+     "seed": 18,                optional: the extras' random seed (default: the beat number)
      "bus": "w2",               a school bus passes behind (school_front)
-     "sfx": [["sparkle", "w5", 0.5]],
+     "sfx": [["sparkle", "w5", 0.5]],   [name, at, gain(, seconds)]
+     "fireworks": [{"at": "w2", "pos": [0, -80, 60], "color": ["#ff4fd8", "#ffd23f"], "size": 12}],  sky bursts
+     "confetti": [{"at": "w0", "area": [-6, -4, 6, 4], "z": 14, "n": 120, "dur": 3}],  paper bits falling
      "look": "hall_night"}      optional look override
   ]
 }
@@ -882,6 +885,12 @@ def build_beat(plan, i):
         _contact(S, actors[na], actors[nb], at(c0), at(c1) if c1 != "end" else dur)
     for fr in b.get("frames", []):                   # invisible framing box for "prop:<name>" shots (aerials):
         S.props.append(dict(kind="frame", name=fr["name"], pos=tuple(fr["pos"]), size=tuple(fr["size"]), yaw=0))
+    for fw in b.get("fireworks", []):                # {"at": "w3", "pos": [x, y, z], "color": "#ff4fd8" | [..], "size": 12}
+        S.effect(at(fw.get("at", 0.0)), "fireworks", **{k: v for k, v in fw.items() if k != "at"})
+        if fw.get("sfx", "pop") and fw.get("sfx") != "none":
+            S.effect(at(fw.get("at", 0.0)), "sfx", name=fw.get("sfx", "ui_pop"), gain=fw.get("gain", 0.35))
+    for cf in b.get("confetti", []):                 # {"at": "w0", "area": [x0, y0, x1, y1], "z": 14, "n": 120, "dur": 3}
+        S.effect(at(cf.get("at", 0.0)), "confetti", **{k: v for k, v in cf.items() if k != "at"})
     for sg in b.get("signs", []):                    # floating sign: {"text": "3 DAYS", "over": "lily" | "pos": [x,y,z],
         show = at(sg.get("show", 0.0))               #   "show": "w0", "hide": "w5", "color": "#facc15", "size": 1.0}
         if sg.get("over") in actors:
@@ -944,13 +953,13 @@ def build_beat(plan, i):
         ko = (min(xs) - 8, min(ys) - 4, max(xs) + 8, max(ys) + 4)
         avoid = tuple(set(cast.values()))           # extras never look like a story character
         if life[0]:
-            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + i, keep_out=ko, avoid=avoid)
+            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + b.get("seed", i), keep_out=ko, avoid=avoid)
         if life[1]:
-            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
+            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + b.get("seed", i), avoid=avoid)
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
-    for name, tt, g in b.get("sfx", []):
-        S.effect(at(tt), "sfx", name=name, gain=g)
+    for ev in b.get("sfx", []):                      # [name, at, gain] or [name, at, gain, seconds] (cut short, faded)
+        S.effect(at(ev[1]), "sfx", name=ev[0], gain=ev[2], dur=ev[3] if len(ev) > 3 else None)
     add_timers(S, b, at, actors, dur, plan)
     # shots
     group = list(actors.values())
