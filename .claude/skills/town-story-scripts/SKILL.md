@@ -15,7 +15,7 @@ beginners. Show them the script as plain text and ask before building.
    format usually does best once they're comfortable.
 3. Cast: use the bundled characters (`python make_video.py cast`, picture `assets/cast_lineup.jpg`). Use short,
    original names (Leo, Mia, Jax...).
-4. If `my-notes/what-works.md` exists, read it first: the user's own results beat anything in this file.
+4. If `in-this-world/what-works.md` exists, read it first: the user's own results beat anything in this file.
 
 ## 2. The numbers
 
@@ -148,7 +148,7 @@ Pitch the top 3 with the 60-second test: (a) first sentence, (b) first picture, 
 
 ## 8. Output
 
-Save to `scripts/<slug>.md`:
+Save to `in-this-world/stories/<slug>.md`:
 
 ```
 # <Title>
