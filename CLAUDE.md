@@ -70,6 +70,6 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `bounce/STORY_PIPELINE.md` | all staging rules, sets, verbs, props, checks |
 | `bounce/tools/plan_story.py` | plan.json format (docstring) -> animated segments |
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
-| `in-this-world/` | the user's "In this world..." rules, ideas and notes: read it before writing an "In this world" script |
+| `in-this-world/` | everything of the user's in one place: ideas, scripts (`stories/`), prompts, past sessions, what works. Read it before writing a script |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
 | `assets/` | characters, set models, sounds, textures, fonts |

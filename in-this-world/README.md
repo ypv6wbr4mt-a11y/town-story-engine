@@ -1,13 +1,23 @@
-# In this world...
+# In this world... (everything in one place)
 
-This folder is for your "In this world..." ideas and notes.
+All your story ideas, scripts, prompts and past sessions live here.
 
-Put anything here that helps make these videos, for example:
+| file | what's inside |
+|---|---|
+| `ideas.md` | new "In this world..." / "In this town..." ideas, one per line |
+| `stories/` | every script you've made, with notes (new scripts get saved here too) |
+| `prompts.md` | the messages you sent Claude that worked well, ready to copy and reuse |
+| `past-sessions.md` | what happened in each Claude session, with links to open them |
+| `what-works.md` | what did well on your published videos (views, how long people watched) |
 
-- **World rules**: the one strange rule of each world ("In this world, everyone shrinks when they lie").
-- **Ideas**: worlds you might make a video about one day.
-- **Notes**: what each world looks like, who lives there, what happens.
+## Your videos so far
 
-Tip: one world per file works well, like `shrink-when-you-lie.md`.
+| video | script | where the video work is saved |
+|---|---|---|
+| Lie Count | `stories/lie-count.md` | the `jessica-voice-and-lie-story` branch |
+| The Case of the Shrinking Coins | `stories/shrinking-coins.md` | the `jessica-voice-and-lie-story` branch |
+| In This Town, Time Is Money | `stories/time-is-money.md` | the `time-is-money` branch |
 
-Claude reads this folder when writing "In this world..." scripts.
+A "branch" is a saved version of the whole project. The drawings and plans for each video stay on their branch.
+
+Claude reads this folder before writing a new script.
