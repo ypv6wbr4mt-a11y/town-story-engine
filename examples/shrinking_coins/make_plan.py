@@ -209,7 +209,7 @@ beat(t, set="park",
      life=[2, 1],
      shots=[shot(0, ["mina", "theo"], "medium", "chest", 70),
             shot(W(t, "she", off=-0.05), "theo", "medium", "chest", -45),
-            shot(W(t, "\"it", off=-0.05), "mina", "close", "chest", -15, world_az=True,
+            shot(W(t, "\"it", off=-0.05), "mina", "close", "chest", -40, world_az=True,
                  punch=W(t, "somewhere"))])
 
 # 9 that night she creeps to the bank and peeks through the glowing window
