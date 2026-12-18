@@ -4,8 +4,9 @@ for the after-dark peek (shop windows glow, street lamps on).
 The actors stand on a wide sidewalk (y -5..6). Behind them (front walls at y -6.5) a row of shops facing the
 camera, left to right:
   BAKERY     x -31..-15: pink walls, striped awning, display window of bread and cakes, door at x -17.5
-  BANK       x -12..8:   stone front, four columns, a pediment with a gold "BANK" sign, a big window at x -9..-3
-             (sill z 2.4, a kid at (-6, -4.6) can peek in), heavy doors at x 1..5
+  BANK       x -12..8:   stone front, four columns, a pediment with a gold "BANK" sign, a big window at x -9.4..-4.6
+             (glass z 2..5.6, no steps in front: a kid at (-3.8, -4.9) beside it can peek in), steps and heavy
+             doors at x 1..5
   TOWN HALL  x 11..37:   red brick, white columns, steps, a clock tower, "PENNYWORTH TOWN HALL"
 more little shops on both sides beyond. In front of the camera (+y): the curb at y 6.4, the road, and a row of
 shops on the far side facing back (reverse shots). Lamps, planters and benches line the sidewalk edges.
@@ -82,17 +83,25 @@ def build(rng, lk):
     # BANK (x -12 .. 8): stone, columns, pediment, gold sign, big window, heavy doors
     stone, stone2 = mat("ms_stone", "#e7e1d3", 0.85), mat("ms_stone2", "#d3cbb8", 0.85)
     B.box((-2.0, YF - 8.0, 6.5), (20.0, 16.0, 13.0), stone)
-    for k in range(3):
-        B.box((-2.0, YF + 1.6 - k * 0.5, 0.2 + k * 0.3), (20.0, 1.2, 0.4 + k * 0.6), stone2)       # steps
+    for k in range(3):                                          # steps up to the doors only (the window is clear)
+        B.box((2.7, YF + 1.6 - k * 0.5, 0.2 + k * 0.3), (10.6, 1.2, 0.4 + k * 0.6), stone2)
     for x in (-11.0, -1.5, 6.5):
         B.box((x, YF + 1.3, 6.4), (1.3, 1.3, 11.0), white)
     B.box((-2.0, YF + 1.3, 12.3), (21.0, 2.0, 1.2), white)
     for k in range(6):                                                                          # stepped pediment
         B.box((-2.0, YF + 1.2, 13.15 + k * 0.5), (20.0 - k * 3.4, 1.6, 0.5), stone2)
-    B.box((-6.0, YF + 0.06, 4.6), (7.0, 0.2, 4.8), white)                                       # big window
-    B.box((-6.0, YF + 0.16, 4.6), (6.4, 0.1, 4.2), glass)
-    B.box((-6.0, YF + 0.22, 4.6), (0.2, 0.1, 4.2), white)
-    B.box((-6.0, YF + 0.5, 2.3), (7.4, 0.9, 0.25), white)
+    # big window at kid height (x -9.4 .. -4.6, glass z 2.0 .. 5.6): frame, 3 x 2 panes, curtains, sill
+    wglass = emit_mat("ms_bankglass", "#ffcf7a" if night else "#bfe3ff", 1.1 if night else 0.8)
+    curtain = mat("ms_curtain", "#7f1d1d", 0.8)
+    B.box((-7.0, YF + 0.06, 3.8), (5.4, 0.25, 4.2), white)                                      # frame
+    B.box((-7.0, YF + 0.16, 3.8), (4.8, 0.1, 3.6), wglass)
+    for x in (-8.2, -5.8):                                                                      # mullions
+        B.box((x, YF + 0.24, 3.8), (0.16, 0.12, 3.6), white)
+    B.box((-7.0, YF + 0.24, 3.8), (4.8, 0.12, 0.16), white)
+    for x in (-9.05, -4.95):                                                                    # curtains
+        B.box((x, YF + 0.2, 3.9), (0.6, 0.1, 3.4), curtain)
+    B.box((-7.0, YF + 0.2, 5.55), (4.8, 0.1, 0.35), curtain)
+    B.box((-7.0, YF + 0.35, 1.85), (5.8, 0.6, 0.22), white)                                     # sill
     B.box((3.0, YF + 0.08, 3.6), (4.6, 0.2, 7.2), gold)                                        # doors
     B.box((3.0, YF + 0.2, 3.5), (4.0, 0.1, 6.8), mat("ms_bankdoor", "#6b3f1f", 0.6))
     B.box((3.0, YF + 0.26, 3.5), (0.12, 0.1, 6.8), gold)
@@ -182,4 +191,4 @@ def build(rng, lk):
     K.place("mailbox", (-36.5, 5.2, 0.16), yaw=180, occ=True)
     if night:                                   # soft fill from the camera side so faces read at night
         S.point((0, 14.0, 9.0), "#9fb4ff", 900.0, 3.0)
-        S.point((-6.0, -2.0, 6.0), "#ffd99a", 260.0, 1.0)      # warm spill from the bank window
+        S.point((-7.0, -2.0, 5.0), "#ffd99a", 260.0, 1.0)      # warm spill from the bank window

@@ -198,33 +198,33 @@ beat(t, set="main_street",
 # 8 "Money doesn't just vanish," she tells Theo (who is munching a jelly donut)
 t = "\"Money doesn't just vanish,\" she told her best friend Theo. \"It goes somewhere.\""
 beat(t, set="park",
-     place={"mina": [-1.8, 0.4, 30], "theo": [1.8, 0.4, -30]},
+     place={"mina": [-2.2, 0.4, -60], "theo": [2.2, 0.4, 60]},          # turned toward each other
      do=[{"who": "mina", "do": "hold", "item": "homework", "at": 0},
          {"who": "mina", "do": "face", "face": "sus", "at": 0},
          {"who": "theo", "do": "hold", "item": "donut", "at": 0},
          {"who": "theo", "do": "eat", "item": "donut", "at": 0.1, "until": W(t, "theo")},
          {"who": "theo", "do": "face", "face": "worried", "at": W(t, "theo")},
-         {"who": "mina", "do": "point", "xy": [-30, -30], "at": W(t, "goes"), "face": "angry"}],
+         {"who": "mina", "do": "point", "xy": [2.2, 0.4], "at": W(t, "goes"), "face": "angry"}],
      signs=[{"text": "-10?", "over": "mina", "color": RED, "show": W(t, "vanish"), "size": 1.0, "sfx": "fall", "z": 7.6}],
      life=[2, 1],
-     shots=[shot(0, ["mina", "theo"], "medium", "chest", -30),
-            shot(W(t, "she", off=-0.05), "theo", "medium", "chest", 30),
-            shot(W(t, "\"it", off=-0.05), "mina", "medium", "chest", -10, punch=W(t, "somewhere"))])
+     shots=[shot(0, ["mina", "theo"], "medium", "chest", 60),
+            shot(W(t, "she", off=-0.05), "theo", "medium", "chest", -35),
+            shot(W(t, "\"it", off=-0.05), "mina", "medium", "chest", 35, punch=W(t, "somewhere"))])
 
 # 9 that night she creeps to the bank and peeks through the glowing window
 t = "That night, she crept to the bank and peeked through a window."
 beat(t, set="main_street", look="night",
      place={"mina": [-22.0, -1.0, -110]},
-     do=[{"who": "mina", "do": "scurry", "to": [-9.6, -5.4], "at": 0.1},
+     do=[{"who": "mina", "do": "scurry", "to": [-3.8, -4.9], "at": 0.1},
          {"who": "mina", "do": "face", "face": "sus", "at": 0},
-         {"who": "mina", "do": "turn", "yaw": -115, "at": W(t, "peeked", off=-0.15)},
-         {"who": "mina", "do": "pose", "pose": {"torso.roll": -14, "torso.twist": 20, "head.turn": 35},
+         {"who": "mina", "do": "turn", "yaw": -15, "at": W(t, "peeked", off=-0.15)},
+         {"who": "mina", "do": "pose", "pose": {"torso.roll": 10, "head.turn": 40},
           "at": W(t, "peeked"), "keep": True},
          {"who": "mina", "do": "face", "face": "shock", "at": W(t, "window")}],
      life=[0, 0],
      shots=[shot(0, "mina", "medium", "chest", 30, follow=True),
             shot(W(t, "bank", off=-0.1), "mina", "medium", "chest", 40, follow=True),
-            shot(W(t, "peeked", off=0.05), "mina", "medium", "chest", 60)])
+            shot(W(t, "peeked", off=0.05), "mina", "medium", "chest", -15)])
 
 # 10 inside: the Banker chuckles over the giant ledger
 t = "The Banker was chuckling over a giant ledger. \"Every bad deed pays me in the end,\" he said."
@@ -277,7 +277,7 @@ beat(t, set="bank_inside",
 # 13 "He promised me free jelly donuts," Theo whispers
 t = "\"He promised me free jelly donuts,\" Theo whispered. \"I didn't think it would hurt anyone.\""
 beat(t, set="bank_inside",
-     place={"theo": [3.4, -2.0, -30], "banker": [-3.0, -7.6, 20], "mina": [-2.8, 0.8, -55]},
+     place={"theo": [3.4, -2.0, 30], "banker": [-3.0, -7.6, 20], "mina": [-0.6, 0.2, -75]},
      props=[{"prop": "ledger_open", "name": "giant ledger", "on": "bank_desk", "x": -3.2, "y": -5.0},
             {"prop": "donut_box", "name": "donuts", "on": "bank_desk", "x": 0.0, "y": -3.9, "yaw": -20}],
      do=[{"who": "theo", "do": "face", "face": "teary", "at": 0},
@@ -287,8 +287,8 @@ beat(t, set="bank_inside",
          {"who": "theo", "do": "face", "face": "sob", "at": W(t, "hurt")}],
      life=[0, 0],
      shots=[shot(0, "theo", "medium", "chest", -10),
-            shot(W(t, "donuts,\"", off=-0.1), "theo", "medium", "chest", 15),
-            shot(W(t, "\"i", off=-0.05), ["theo", "mina"], "medium", "chest", -20)])
+            shot(W(t, "donuts,\"", off=-0.1), "theo", "medium", "chest", -35),
+            shot(W(t, "\"i", off=-0.05), ["theo", "mina"], "medium", "chest", -45)])
 
 # 14 "It's hurting everyone!" - the Banker backs away into his open vault
 t = "\"It's hurting everyone!\" Mina said. \"We don't trust each other anymore!\""
