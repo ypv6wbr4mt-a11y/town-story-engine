@@ -224,7 +224,7 @@ beat(t, set="main_street", look="night",
      life=[0, 0],
      shots=[shot(0, "mina", "medium", "chest", 30, follow=True),
             shot(W(t, "bank", off=-0.1), "mina", "medium", "chest", 40, follow=True),
-            shot(W(t, "peeked", off=0.05), "mina", "wide", "chest", -45)])
+            shot(W(t, "peeked", off=0.05), "mina", "medium", "chest", 15)])
 
 # 10 inside: the Banker chuckles over the giant ledger
 t = "The Banker was chuckling over a giant ledger. \"Every bad deed pays me in the end,\" he said."
