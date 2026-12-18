@@ -201,8 +201,8 @@ beat(t, set="park",
      place={"mina": [-1.9, 0.4, -70], "theo": [1.9, 0.4, 70]},          # turned toward each other
      do=[{"who": "mina", "do": "hold", "item": "homework", "at": 0},
          {"who": "mina", "do": "face", "face": "sus", "at": 0},
-         {"who": "theo", "do": "hold", "item": "donut", "at": 0},
-         {"who": "theo", "do": "eat", "item": "donut", "at": 0.1, "until": W(t, "theo")},
+         {"who": "theo", "do": "hold", "item": "donut", "at": 0, "until": W(t, "\"it", off=-0.15)},  # finished
+         {"who": "theo", "do": "eat", "at": 0.1, "until": W(t, "theo")},
          {"who": "theo", "do": "face", "face": "worried", "at": W(t, "theo")},
          {"who": "mina", "do": "point", "xy": [1.9, 0.4], "at": W(t, "goes"), "face": "angry"}],
      signs=[{"text": "-10?", "over": "mina", "color": RED, "show": W(t, "vanish"), "size": 1.0, "sfx": "fall", "z": 7.6}],
