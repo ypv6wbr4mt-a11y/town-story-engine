@@ -1,0 +1,165 @@
+{
+  "cast": {},
+  "beats": [
+    {
+      "text": "In this town, you're either a hero or a villain.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "And I was about to find out which one my sister was.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "At ten, everyone gets a key that turns them into one alien.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "One.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "Forever.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "But mine never stopped unlocking new ones.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "Nia said hers was broken.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "I promised I'd always protect her.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "Then the Locksmith came to steal every key in town.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "Wherever I hid, he found me.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "So he took Nia instead.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "I was winning.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "Until he said, 'Give me the key, or you'll never see her again.'",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "Nobody can take a key.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "You have to give it up.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "So I did.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "The cage was never locked.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "And her key was never broken.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "It was leading him to me.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "You got every alien, Kai.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "I got one.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "And you never even asked which.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "In this town, you're either a hero or a villain.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    },
+    {
+      "text": "I spent so long protecting her, I never asked which one she was.",
+      "set": "baseplate",
+      "place": {},
+      "do": []
+    }
+  ],
+  "vo_gaps": {
+    "2": 1.8,
+    "5": 2.6,
+    "6": 1.0,
+    "8": 1.6,
+    "10": 1.6,
+    "11": 3.8,
+    "13": 0.9,
+    "16": 2.6,
+    "17": 1.0,
+    "19": 0.9,
+    "21": 0.3,
+    "23": 0.4,
+    "22": 1.4
+  },
+  "vo_tail": 3.4
+}
