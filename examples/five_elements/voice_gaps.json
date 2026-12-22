@@ -76,14 +76,6 @@
    "text": "But there was never supposed to be a sixth."
   }
  ],
- "vo_gaps": {
-  "3": 0.3,
-  "6": 0.4,
-  "12": 0.3,
-  "14": 0.4,
-  "21": 0.4,
-  "23": 0.4,
-  "24": 0.6
- },
- "vo_tail": 0.5
+ "vo_gaps": {},
+ "vo_tail": 0
 }
