@@ -1,5 +1,6 @@
 """Emotional Japanese-style anime theme for "Everyone Has an Element" (instrumental, no singing).
 Run: python examples/five_elements/make_song.py <out_dir>   -> theme_song.mp3, theme_instrumental.wav
+Add "soft" to keep the gentle opening (piano, flute, koto) flowing for the whole track, with no drums or chorus.
 Piano, koto, bamboo flute (shakuhachi style), strings, taiko and a rock band for the chorus, all synthesised here."""
 import os, subprocess, sys
 import numpy as np, soundfile as sf
@@ -27,8 +28,11 @@ L = [
  (34, "62:1.5 65:0.5 64:1 62:1 63:1 68:5"),  # and the sixth... whose?
 ]
 CH = "Bb C Am Dm Dm Bb F C Gm Dm Bb A Gm Am Bb A Bb C Am Dm Bb C A Dm Bb C Am Dm Bb C A Dm Dm Gm Bb Dm".split()
+SOFT = "soft" in sys.argv[2:]
+if SOFT:                                    # bars 0-7 as in the full song, then the same two parts flow on, and a last chord
+    CH = CH[:8] * 2 + CH[:4] + ["Dm"]; L = [L[0], L[1], (12, L[0][1]), (14, L[1][1])]
 ROOT = dict(A=45, F=41, G=43, C=48, D=50, B=46); hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-N = int((36 * BAR + 3) * SR)
+N = int(((21 if SOFT else 36) * BAR + 3) * SR)
 
 def filt(x, f, kind, o=2): return sosfilt(butter(o, f, kind, fs=SR, output="sos"), x)
 def saw(f, n, det=0): p = (np.arange(n) * f * 2 ** (det / 1200) / SR + rng.random()) % 1; return 2 * p - 1
@@ -68,6 +72,7 @@ def band():
         r = ROOT[c[0]]; tri = [0, 3 if c.endswith("m") else 4, 7]; r += (-2 if c == "Bb" and ROOT["B"] == 48 else 0); t0 = b * BAR
         lo = r - 12 if r >= 46 else r                                       # bass root
         sec = "intro" if b < 4 else "v1" if b < 8 else "v2" if b < 12 else "pre" if b < 16 else "chorus" if b < 32 else "outro"
+        if SOFT: sec = "outro" if b == 20 else "intro" if b % 8 < 4 else "v1"
         full = sec == "chorus"; v = {"intro": .7, "v1": .75, "v2": .85, "pre": .95, "chorus": .8, "outro": .6}[sec]
         up = [r + 12 + k for k in tri] + [r + 24]
         for e in range(4 if sec == "outro" else 8):                          # rolling piano
@@ -89,27 +94,28 @@ def band():
             if b % 4 == 0: add(T["hat"], cr, t0, .9)
             for side in (0, 1): chug(r - 12 if r >= 48 else r, t0, BAR * .98, side)
             add(T["taiko"], tk, t0, .9); add(T["taiko"], tk, t0 + 2.5 * B, .6)
-        elif sec == "v2" and b >= 10 or sec == "pre":
+        elif not SOFT and (sec == "v2" and b >= 10 or sec == "pre"):
             add(T["kick"], kick, t0, .7); add(T["kick"], kick, t0 + 2 * B, .7); add(T["sn"], sn, t0 + 2 * B, .3)
-        if b == 14: [add(T["taiko"], tk, t0 + e * B, .4 + .1 * e) for e in range(4)]
-        if b == 15: [add(T["taiko"], tk, t0 + e * B / 2, .4 + .08 * e) for e in range(8)]; [add(T["sn"], sn, t0 + (2 + e / 4) * B, .1 * e + .1) for e in range(8)]
+        if b == 14 and not SOFT: [add(T["taiko"], tk, t0 + e * B, .4 + .1 * e) for e in range(4)]
+        if b == 15 and not SOFT: [add(T["taiko"], tk, t0 + e * B / 2, .4 + .08 * e) for e in range(8)]; [add(T["sn"], sn, t0 + (2 + e / 4) * B, .1 * e + .1) for e in range(8)]
         if b in (0, 32): add(T["taiko"], tk, t0, .8)
     hook = [(74, .5), (76, .5), (77, 1.5), (74, .5), (72, 1), (72, 1), (76, 1), (72, 2), (72, .5), (72, .5), (76, 1.5), (72, .5), (69, .5), (72, .5), (74, 4)]
-    tt = 0
-    for m, d in hook: add(T["flute"], flute(m, d * B * .98), tt); tt += d * B
-    for m, a, d in ((81, 23, 1), (84, 23.25, 1), (86, 23.5, 2), (81, 31, 1), (84, 31.25, 1), (86, 31.5, 2), (74, 33.25, 1), (72, 33.5, 2)): add(T["flute"], flute(m, d * B), a * BAR, .7)
+    for start in ((0, 8, 16) if SOFT else (0,)):
+        tt = start * BAR
+        for m, d in hook: add(T["flute"], flute(m, d * B * .98), tt); tt += d * B
+    for m, a, d in () if SOFT else ((81, 23, 1), (84, 23.25, 1), (86, 23.5, 2), (81, 31, 1), (84, 31.25, 1), (86, 31.5, 2), (74, 33.25, 1), (72, 33.5, 2)): add(T["flute"], flute(m, d * B), a * BAR, .7)
     for bar, line in L:                                                    # the tune: flute alone, then flute + strings, then everyone
         tt, notes = bar * BAR, [k.split(":") for k in line.split()]
         for j, (m, d) in enumerate(notes):
             m, d = int(m), float(d) * B
             if m:
                 hold = d * (1.0 if j + 1 < len(notes) else .96)
-                add(T["flute"], flute(m, hold + .05), tt, 1.0 if bar < 16 or bar >= 32 else .75)
-                if 8 <= bar < 16: strings(m - 12, tt, hold + .08, 1.1, .07)
+                add(T["flute"], flute(m, hold + .05), tt, 1.0 if SOFT or bar < 16 or bar >= 32 else .75)
+                if 8 <= bar < 16 and not SOFT: strings(m - 12, tt, hold + .08, 1.1, .07)
                 if 16 <= bar < 32: strings(m, tt, hold + .06, 2.3, .04); strings(m + 12, tt, hold + .06, .9, .05); strings(m - 12, tt, hold + .06, 1.2, .04)
                 if bar >= 24 and bar < 32: add(T["koto"], koto(m + 12), tt, .7)
             tt += d
-    for m in (50, 56, 63): strings(m, 35 * BAR, 4, 1.1, .8)                  # the sixth flame: a wrong, dark chord
+    for m in () if SOFT else (50, 56, 63): strings(m, 35 * BAR, 4, 1.1, .8)                  # the sixth flame: a wrong, dark chord
     gtr = lambda x: filt(filt(np.tanh(filt(x, 120, "highpass") * 1.2), 3600, "lowpass", 4), 90, "highpass")
     T["gl"], T["gr"] = gtr(T["gl"]), gtr(T["gr"]); T["bass"] = np.tanh(filt(T["bass"], 700, "lowpass") * 1.1); T["str"] = filt(filt(T["str"], 4200, "lowpass"), 180, "highpass")
     mx = {"gl": (.07, .1), "gr": (.07, .9), "bass": (.2, .5), "kick": (.5, .5), "sn": (.3, .52), "hat": (.12, .6), "flute": (.17, .42), "str": (.022, .5), "pno": (.13, .45), "koto": (.13, .66), "taiko": (.42, .5)}
