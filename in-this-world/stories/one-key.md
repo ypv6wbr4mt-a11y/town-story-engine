@@ -46,3 +46,7 @@ Version 3 (22 Dec 2026): the user said no looping. Two choices sent, waiting for
 Version 4 (22 Dec 2026): the user picked "keeps going", then asked for quieter music, no gaps and a faster narrator.
 Voice at the usual 1.3x with no added gaps; music `one_key_story_music_v4.mp3` mixed with MUSIC_DB=20 (was 13). Shorter than the first
 60-70 s target because of this. Full mix: `one_key_story_audio_v4.mp3`. Waiting for the user's OK to render.
+
+Version 5 (22 Dec 2026): v4 was too fast. Fresh takes at a natural pace (ElevenLabs speed 1.03, stability 0.4, style 0.3, no tempo
+speed-up; Nia 0.97), short pauses at scene changes, exactly 60 s. Music `one_key_story_music_v5.mp3`, MUSIC_DB=20. Full mix:
+`one_key_story_audio_v5.mp3`. Waiting for the user's OK to render.
