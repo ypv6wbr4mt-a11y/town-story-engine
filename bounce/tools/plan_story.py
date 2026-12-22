@@ -24,6 +24,7 @@ plan.json
      "sfx": [["sparkle", "w5", 0.5]],   [name, at, gain(, seconds)]
      "fireworks": [{"at": "w2", "pos": [0, -80, 60], "color": ["#ff4fd8", "#ffd23f"], "size": 12}],  sky bursts
      "confetti": [{"at": "w0", "area": [-6, -4, 6, 4], "z": 14, "n": 120, "dur": 3}],  paper bits falling
+     "wear": {"kai": [{"item": "key_neck1", "hide": "w4", "shake": 12}]},       worn on the chest / torso
      "look": "hall_night"}      optional look override
   ]
 }
@@ -32,7 +33,7 @@ plan.json
 Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
-point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
+point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand, kneel (until, depth),
 lie, sleep (on: bed; dur 0.04 = already lying at the cut), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
@@ -184,6 +185,19 @@ def backwards(a, s, e, dist):
         k = math.sin(2 * math.pi * (t - s) / (10 * F))
         return {"lleg.swing": 26 * k, "rleg.swing": -26 * k, "larm.swing": -22 * k, "rarm.swing": 22 * k,
                 "root.z": 0.05 * abs(k), "torso.pitch": -6}
+
+
+def kneel(a, s, e=None, depth=1.0, dur=0.22):
+    """One knee down: the whole body drops `depth` studs, one leg forward, one back (R6 legs have no knees)."""
+    @a.layer
+    def fn(actor, t):
+        u = max(0.0, min(1.0, (t - s) / dur))
+        if e is not None and t > e:
+            u = max(0.0, 1 - (t - e) / dur)
+        if u <= 0:
+            return {}
+        u = 1 - (1 - u) ** 3
+        return {"root.z": -depth * u, "lleg.swing": 72 * u, "rleg.swing": -62 * u, "torso.pitch": 8 * u}
 
 
 def reach_down(a, t):
@@ -838,6 +852,10 @@ def build_beat(plan, i):
                   a.value("root.yaw", t) + 90.0, face=d.get("face"))
             S.effect(t, "sfx", name="whoosh", gain=0.4)
             reactions.append((t, a))
+        elif verb == "kneel":                        # down on one knee (or crouching to hide); "until" = stands up again
+            kneel(a, t, at(d["until"]) if "until" in d else None, d.get("depth", 1.0))
+            S.effect(t + 0.1, "sfx", name=d.get("sfx", "hit_soft"), gain=0.5)
+            reactions.append((t, a))
         elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
             fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
             S.effect(t, "sfx", name="whoosh", gain=0.5)
@@ -961,6 +979,11 @@ def build_beat(plan, i):
     for ev in b.get("sfx", []):                      # [name, at, gain] or [name, at, gain, seconds] (cut short, faded)
         S.effect(at(ev[1]), "sfx", name=ev[0], gain=ev[2], dur=ev[3] if len(ev) > 3 else None)
     add_timers(S, b, at, actors, dur, plan)
+    for who_, items in (b.get("wear") or {}).items():  # {"kai": [{"item": "key_neck1", "show", "hide", "shake": 12, "scale"}]}
+        if who_ in actors:                             # worn on the chest / torso (render: worn items)
+            actors[who_].worn = [dict({k: v for k, v in it.items() if k not in ("show", "hide")},
+                                      t0=round(at(it["show"]), 3) if "show" in it else -1.0,
+                                      t1=round(at(it["hide"]) - 0.001, 3) if "hide" in it else dur + 1) for it in items]
     # shots
     group = list(actors.values())
     if b.get("shots"):

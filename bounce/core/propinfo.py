@@ -99,6 +99,14 @@ PROPS = {
     "wrist_timer":  dict(size=(1.3, 0.25, 0.8), hand=True),
     "glass_door":   dict(size=(3.4, 0.3, 7.8)),
     "hover_car":    dict(size=(2.6, 5.8, 2.4)),
+    # one key (2026-12-22). key_neck* and key_coat are worn: plan "wear"
+    "key_gold":     dict(size=(1.0, 0.25, 2.0), hand=True),
+    "key_multi":    dict(size=(1.0, 0.25, 2.0), hand=True),
+    "key_purple":   dict(size=(1.0, 0.25, 2.0), hand=True),
+    "key_swarm":    dict(size=(7.0, 2.5, 5.5)),
+    "cage_door":    dict(size=(4.2, 0.3, 7.6)),
+    "bracelet":     dict(size=(1.9, 1.9, 0.4)),
+    "broken_door":  dict(size=(4.8, 1.6, 7.8)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

@@ -372,6 +372,8 @@ class Actor:
         for tt, n in self.face_keys:
             if tt <= t:
                 cur = n
+        if cur is None and self.face_keys and self.face_keys[0][0] - t < 0.05:
+            cur = self.face_keys[0][1]           # a face set "at 0" must not leave one frame of the default smile
         return cur
 
     def visible_at(self, t):
@@ -690,6 +692,7 @@ class Scene:
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
                     held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
                     timers={a.name: a.timers for a in self.actors if getattr(a, "timers", None)},
+                    worn={a.name: a.worn for a in self.actors if getattr(a, "worn", None)},
                     texts=getattr(self, "texts", []))
 
     def collisions(self, fps=12, shrink=0.35, min_overlap=0.25, skip_extras=True):

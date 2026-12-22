@@ -1,151 +1,3269 @@
 {
-  "cast": {},
-  "beats": [
+ "cast": {
+  "kai": "kai",
+  "nia": "nia",
+  "locksmith": "locksmith",
+  "baker": "lunchlady",
+  "postman": "fogg",
+  "red": "red",
+  "zoe": "zoe",
+  "theo": "theo"
+ },
+ "belly": false,
+ "vo_gaps": {},
+ "vo_tail": 1.5,
+ "beats": [
+  {
+   "text": "In this town, you're either a hero or a villain.",
+   "set": "key_tower",
+   "place": {
+    "kai": [
+     4.5,
+     3.0,
+     0
+    ]
+   },
+   "wear": {
+    "kai": [
+     {
+      "item": "key_neck4",
+      "scale": 0.8,
+      "shake": 16
+     }
+    ]
+   },
+   "frames": [
     {
-      "text": "In this town, you're either a hero or a villain.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "And I was about to find out which one my sister was.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "At ten, everyone gets a key that turns them into one alien.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "One.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Forever.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "But mine never stopped unlocking new ones.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Nia said hers was broken.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I promised I'd always protect her.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Then the Locksmith came to steal every key in town.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Wherever I hid, he found me.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "So he took Nia instead.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I was winning.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Until he said, 'Give me the key, or you'll never see her again.'",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Nobody can take a key.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "You have to give it up.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "So I did.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "The cage was never locked.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "And her key was never broken.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "It was leading him to me.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "You got every alien, Kai.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I got one.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "And you never even asked which.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "In this town, you're either a hero or a villain.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I spent so long protecting her, I never asked which one she was.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "name": "chest key",
+     "pos": [
+      4.5,
+      3.6,
+      2.1
+     ],
+     "size": [
+      1.9,
+      0.3,
+      2.0
+     ]
     }
-  ],
-  "vo_gaps": {},
-  "vo_tail": 1.5
+   ],
+   "turkeys": [
+    {
+     "id": "s1",
+     "style": "moss_bear:shadow",
+     "scale": 1.15,
+     "at": [
+      9.5,
+      -3.5,
+      0
+     ],
+     "walk": [
+      [
+       0,
+       6.0,
+       -0.8
+      ]
+     ],
+     "speed": 9,
+     "hide": "w4"
+    },
+    {
+     "id": "s2",
+     "style": "storm_jelly:shadow",
+     "scale": 1.0,
+     "at": [
+      0.5,
+      -4.0,
+      0
+     ],
+     "walk": [
+      [
+       0.35,
+       2.4,
+       -1.0
+      ]
+     ],
+     "speed": 9,
+     "show": 0.3,
+     "hide": "w6"
+    },
+    {
+     "id": "s3",
+     "style": "magnet_giant:shadow",
+     "scale": 1.05,
+     "at": [
+      8.0,
+      -5.0,
+      0
+     ],
+     "walk": [
+      [
+       "w4",
+       5.5,
+       -1.8
+      ]
+     ],
+     "speed": 9,
+     "show": "w4",
+     "hide": "w7"
+    },
+    {
+     "id": "s4",
+     "style": "glass_tiger:shadow",
+     "scale": 1.4,
+     "at": [
+      0.0,
+      -5.0,
+      0
+     ],
+     "walk": [
+      [
+       "w6",
+       1.8,
+       -0.5
+      ]
+     ],
+     "speed": 10,
+     "show": "w6"
+    },
+    {
+     "id": "s5",
+     "style": "paper_moth:shadow",
+     "scale": 1.3,
+     "at": [
+      9.0,
+      -3.5,
+      0
+     ],
+     "hover": 0.4,
+     "z": 1.5,
+     "walk": [
+      [
+       "w7",
+       7.4,
+       -0.8
+      ]
+     ],
+     "speed": 7,
+     "show": "w7"
+    }
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "turn": 35,
+     "at": "w7"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.7
+    ],
+    [
+     "rise",
+     0.05,
+     0.4
+    ],
+    [
+     "ui_glitch",
+     0.3,
+     0.4
+    ],
+    [
+     "ui_glitch",
+     "w4",
+     0.4
+    ],
+    [
+     "thud",
+     "w6",
+     0.5
+    ],
+    [
+     "ui_glitch",
+     "w7",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:chest key",
+     "size": 0.5,
+     "height": "chest",
+     "az": 0,
+     "amount": 0.2
+    },
+    {
+     "at": 0.5,
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "pull",
+     "amount": 0.3,
+     "punch": "w6"
+    }
+   ]
+  },
+  {
+   "text": "And I was about to find out which one my sister was.",
+   "set": "key_tower",
+   "place": {
+    "kai": [
+     -2.6,
+     -1.4,
+     50
+    ],
+    "nia": [
+     -8.0,
+     -4.6,
+     0
+    ]
+   },
+   "wear": {
+    "kai": [
+     {
+      "item": "key_neck4",
+      "scale": 0.8,
+      "shake": 8
+     }
+    ],
+    "nia": [
+     {
+      "item": "key_neck_dull",
+      "scale": 0.7
+     }
+    ]
+   },
+   "frames": [
+    {
+     "name": "cage",
+     "pos": [
+      -8,
+      -6.5,
+      0.3
+     ],
+     "size": [
+      8.0,
+      7.0,
+      9.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "cage_door",
+     "name": "cage door",
+     "pos": [
+      -10,
+      -3,
+      0.3
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       -3,
+       0,
+       0.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nia",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       92,
+       92
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "head.nod": 4
+     },
+     "face": "worried",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nia",
+     "do": "look",
+     "turn": -14,
+     "at": "w5"
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "teary",
+     "at": "w10"
+    }
+   ],
+   "sfx": [
+    [
+     "metal_heavy",
+     0.02,
+     0.5
+    ],
+    [
+     "ding",
+     "w10",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nia",
+     "size": 0.42,
+     "height": "chest",
+     "az": 0,
+     "move": "pull",
+     "amount": 0.3
+    },
+    {
+     "at": "w5",
+     "on": "prop:cage",
+     "size": 0.55,
+     "height": "chest",
+     "az": -12,
+     "move": "pull",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "At ten, everyone gets a key that turns them into one alien.",
+   "set": "key_city",
+   "place": {
+    "red": [
+     -3.5,
+     1.0,
+     0
+    ],
+    "zoe": [
+     0.0,
+     1.0,
+     0
+    ],
+    "theo": [
+     3.5,
+     1.0,
+     0
+    ],
+    "baker": [
+     -6.6,
+     6.6,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "key_gold",
+     "name": "key",
+     "pos": [
+      -3.5,
+      3.6,
+      3
+     ],
+     "scale": 1.1,
+     "path": [
+      [
+       0,
+       -3.5,
+       3.4,
+       0,
+       17,
+       0
+      ],
+      [
+       0.75,
+       -3.5,
+       3.4,
+       420,
+       3.6,
+       0
+      ],
+      [
+       2.7,
+       -3.5,
+       3.4,
+       520,
+       3.4,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "key_gold",
+     "name": "key",
+     "pos": [
+      0.0,
+      3.6,
+      3
+     ],
+     "scale": 1.1,
+     "path": [
+      [
+       0,
+       0.0,
+       3.4,
+       0,
+       19,
+       0
+      ],
+      [
+       0.87,
+       0.0,
+       3.4,
+       420,
+       3.6,
+       0
+      ],
+      [
+       2.7,
+       0.0,
+       3.4,
+       520,
+       3.4,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "key_gold",
+     "name": "key",
+     "pos": [
+      3.5,
+      3.6,
+      3
+     ],
+     "scale": 1.1,
+     "path": [
+      [
+       0,
+       3.5,
+       3.4,
+       0,
+       21,
+       0
+      ],
+      [
+       0.99,
+       3.5,
+       3.4,
+       420,
+       3.6,
+       0
+      ],
+      [
+       2.7,
+       3.5,
+       3.4,
+       520,
+       3.4,
+       0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "line",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.6,
+      2,
+      7.0
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "bear",
+     "style": "moss_bear",
+     "scale": 1.15
+    }
+   ],
+   "wear": {
+    "baker": [
+     {
+      "item": "key_neck1",
+      "scale": 0.8
+     }
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "look",
+     "nod": -22,
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "look",
+     "nod": -22,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -22,
+     "at": 0
+    },
+    {
+     "who": "red",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 165,
+      "larm.swing": 20,
+      "head.nod": -16
+     },
+     "face": "joy",
+     "at": 0.5,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 165,
+      "larm.swing": 20,
+      "head.nod": -16
+     },
+     "face": "joy",
+     "at": 0.62,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 165,
+      "larm.swing": 20,
+      "head.nod": -16
+     },
+     "face": "joy",
+     "at": 0.74,
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "baker",
+     "do": "turkey",
+     "id": "bear",
+     "at": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.6,
+     0.6
+    ],
+    [
+     "sparkle",
+     "w5",
+     0.4
+    ],
+    [
+     "thud",
+     "w10",
+     0.6
+    ]
+   ],
+   "fireworks": [
+    {
+     "at": "w9",
+     "pos": [
+      -6.6,
+      6.2,
+      4.0
+     ],
+     "color": [
+      "#9dff6a",
+      "#ffd23f"
+     ],
+     "size": 5,
+     "sfx": "none",
+     "spark": 0.016,
+     "dur": 0.7,
+     "n": 34
+    }
+   ],
+   "life": [
+    2,
+    2
+   ],
+   "seed": 5,
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:line",
+     "size": 0.42,
+     "height": "ground",
+     "az": 0,
+     "amount": 0.2
+    },
+    {
+     "at": "w3",
+     "on": "zoe",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "amount": 0.2
+    },
+    {
+     "at": "w7-0.05",
+     "on": {
+      "x": -6.6,
+      "y": 6.6,
+      "yaw": 0
+     },
+     "size": 0.4,
+     "height": "chest",
+     "az": -8,
+     "move": "pull",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "One. Forever.",
+   "set": "key_city",
+   "place": {
+    "postman": [
+     6.0,
+     -3.0,
+     0
+    ]
+   },
+   "wear": {
+    "postman": [
+     {
+      "item": "key_neck1",
+      "scale": 0.8
+     }
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "moth",
+     "style": "paper_moth",
+     "scale": 1.1,
+     "hover": 0.5,
+     "z_keys": [
+      [
+       0.12,
+       0
+      ],
+      [
+       "w1+0.3",
+       3.2
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "postman",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "postman",
+     "do": "turkey",
+     "id": "moth",
+     "at": 0.12
+    }
+   ],
+   "fireworks": [
+    {
+     "at": 0.12,
+     "pos": [
+      6.0,
+      -3.2,
+      4.0
+     ],
+     "color": [
+      "#fff4d0",
+      "#6fa8ff"
+     ],
+     "size": 5,
+     "sfx": "none",
+     "spark": 0.016,
+     "dur": 0.7,
+     "n": 34
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w1",
+     0.5
+    ]
+   ],
+   "life": [
+    4,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 6.0,
+      "y": -3.0,
+      "yaw": 0
+     },
+     "size": 0.4,
+     "height": "chest",
+     "az": 8,
+     "amount": 0.12
+    },
+    {
+     "at": "w1",
+     "on": {
+      "x": 6.0,
+      "y": -3.0,
+      "yaw": 0
+     },
+     "size": 0.33,
+     "height": "ground",
+     "az": -18,
+     "move": "pull",
+     "amount": 0.2
+    }
+   ]
+  },
+  {
+   "text": "But mine never stopped unlocking new ones.",
+   "set": "key_city",
+   "place": {
+    "kai": [
+     0.5,
+     2.0,
+     0
+    ]
+   },
+   "wear": {
+    "kai": [
+     {
+      "item": "key_neck1",
+      "scale": 0.8,
+      "hide": "w2"
+     },
+     {
+      "item": "key_neck2",
+      "scale": 0.8,
+      "show": "w2",
+      "hide": "w4",
+      "shake": 8
+     },
+     {
+      "item": "key_neck3",
+      "scale": 0.8,
+      "show": "w4",
+      "hide": "w5",
+      "shake": 10
+     },
+     {
+      "item": "key_neck4",
+      "scale": 0.8,
+      "show": "w5",
+      "shake": 12
+     }
+    ]
+   },
+   "frames": [
+    {
+     "name": "chest key",
+     "pos": [
+      0.5,
+      2.6,
+      2.0
+     ],
+     "size": [
+      1.9,
+      0.3,
+      2.0
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "a1",
+     "style": "glass_tiger",
+     "scale": 1.1,
+     "at": [
+      -3.0,
+      -0.6,
+      14
+     ],
+     "show": "w4+0.12"
+    },
+    {
+     "id": "a2",
+     "style": "storm_jelly",
+     "scale": 0.95,
+     "at": [
+      3.9,
+      -2.0,
+      -10
+     ],
+     "hover": 0.4,
+     "z": 0.6,
+     "show": "w5"
+    },
+    {
+     "id": "a3",
+     "style": "magnet_giant",
+     "scale": 1.05,
+     "at": [
+      0.4,
+      -5.0,
+      0
+     ],
+     "z": 1.2,
+     "show": "w6"
+    }
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "nod": 22,
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w5",
+     "keep": true
+    }
+   ],
+   "sfx": [
+    [
+     "ui_confirm",
+     "w2",
+     0.5
+    ],
+    [
+     "ui_confirm",
+     "w4",
+     0.5
+    ],
+    [
+     "sparkle",
+     "w5",
+     0.6
+    ],
+    [
+     "thud",
+     "w6",
+     0.6
+    ]
+   ],
+   "life": [
+    3,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:chest key",
+     "size": 0.42,
+     "height": "chest",
+     "az": 0,
+     "amount": 0.22
+    },
+    {
+     "at": "w4+0.1",
+     "on": "kai",
+     "size": 0.3,
+     "height": "chest",
+     "az": 0,
+     "move": "pull",
+     "amount": 0.3,
+     "punch": "w6"
+    }
+   ]
+  },
+  {
+   "text": "Nia said hers was broken.",
+   "set": "apartment",
+   "place": {
+    "nia": [
+     1.6,
+     -3.4,
+     0
+    ],
+    "kai": [
+     -2.4,
+     -2.6,
+     -35
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_dull",
+      "scale": 0.7
+     }
+    ],
+    "kai": [
+     {
+      "item": "key_neck4",
+      "scale": 0.8
+     }
+    ]
+   },
+   "do": [
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "sad",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "nia",
+     "do": "look",
+     "nod": 14,
+     "at": "w2"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ui_error",
+     "w4",
+     0.35
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nia",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "amount": 0.3
+    }
+   ]
+  },
+  {
+   "text": "I promised I'd always protect her.",
+   "set": "apartment",
+   "place": {
+    "kai": [
+     -1.0,
+     -3.0,
+     -60
+    ],
+    "nia": [
+     1.4,
+     -3.0,
+     60
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_dull",
+      "scale": 0.7
+     }
+    ],
+    "kai": [
+     {
+      "item": "key_neck4",
+      "scale": 0.8
+     }
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "hug",
+     "to": "nia",
+     "at": 0.35
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "sad",
+     "at": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kai",
+      "nia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.35,
+     "world_az": true,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "Then the Locksmith came to steal every key in town.",
+   "set": "key_city",
+   "look": "purple_storm",
+   "place": {
+    "locksmith": [
+     0.0,
+     -4.0,
+     0
+    ],
+    "red": [
+     -6,
+     2.5,
+     0
+    ],
+    "zoe": [
+     6,
+     3.0,
+     0
+    ]
+   },
+   "wear": {
+    "locksmith": [
+     {
+      "item": "key_coat"
+     }
+    ],
+    "red": [
+     {
+      "item": "key_neck1",
+      "scale": 0.8,
+      "hide": "w5"
+     }
+    ],
+    "zoe": [
+     {
+      "item": "key_neck1",
+      "scale": 0.8,
+      "hide": "w5"
+     }
+    ]
+   },
+   "flying": {
+    "locksmith": 14
+   },
+   "props": [
+    {
+     "prop": "key_swarm",
+     "name": "stolen keys",
+     "pos": [
+      -9,
+      4,
+      3
+     ],
+     "show": "w5",
+     "path": [
+      [
+       "w5",
+       -10,
+       5,
+       0,
+       1.0,
+       0
+      ],
+      [
+       "w9",
+       -1.6,
+       -2.5,
+       80,
+       4.5,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "key_swarm",
+     "name": "stolen keys 2",
+     "pos": [
+      9,
+      4,
+      3
+     ],
+     "show": "w5+0.15",
+     "path": [
+      [
+       "w5+0.15",
+       10,
+       4,
+       0,
+       2.0,
+       0
+      ],
+      [
+       "w9+0.1",
+       1.6,
+       -2.5,
+       -80,
+       4.5,
+       0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "locksmith",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "locksmith",
+     "do": "land",
+     "at": 0.05,
+     "dur": 0.4
+    },
+    {
+     "who": "locksmith",
+     "do": "kneel",
+     "at": 0.35,
+     "until": 0.7,
+     "sfx": "metal_heavy"
+    },
+    {
+     "who": "locksmith",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       60,
+       60
+      ],
+      "arms.raise": [
+       58,
+       58
+      ],
+      "head.nod": -6
+     },
+     "face": "grin",
+     "at": "w5-0.1",
+     "keep": true
+    },
+    {
+     "who": "red",
+     "do": "run",
+     "to": [
+      -12,
+      12
+     ],
+     "at": 0.35
+    },
+    {
+     "who": "zoe",
+     "do": "run",
+     "to": [
+      12,
+      12
+     ],
+     "at": 0.35
+    },
+    {
+     "who": "red",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.7
+    ],
+    [
+     "thud",
+     0.4,
+     1.0
+    ],
+    [
+     "coins",
+     "w5",
+     0.5
+    ],
+    [
+     "whoosh",
+     "w6",
+     0.6
+    ],
+    [
+     "coins",
+     "w9",
+     0.4
+    ]
+   ],
+   "fireworks": [
+    {
+     "at": 0.42,
+     "pos": [
+      0,
+      -3.0,
+      0.8
+     ],
+     "color": [
+      "#c65cff",
+      "#ffd23f"
+     ],
+     "size": 7,
+     "sfx": "none",
+     "spark": 0.016,
+     "dur": 0.7,
+     "n": 34
+    }
+   ],
+   "life": [
+    0,
+    3
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "locksmith",
+     "size": 0.36,
+     "height": "ground",
+     "az": 0,
+     "amount": 0.2,
+     "kick": 0.42,
+     "pose_at": 0.75
+    },
+    {
+     "at": "w5-0.1",
+     "on": "locksmith",
+     "size": "medium",
+     "height": "chest",
+     "az": -14,
+     "move": "pull",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Wherever I hid, he found me.",
+   "set": "key_city",
+   "look": "purple_storm",
+   "place": {
+    "kai": [
+     1.0,
+     2.6,
+     0
+    ],
+    "locksmith": [
+     4.6,
+     -1.8,
+     20
+    ]
+   },
+   "flying": {
+    "locksmith": 15
+   },
+   "wear": {
+    "kai": [
+     {
+      "item": "key_neck4",
+      "scale": 0.8,
+      "shake": 9
+     }
+    ],
+    "locksmith": [
+     {
+      "item": "key_coat"
+     }
+    ]
+   },
+   "props": [
+    {
+     "prop": "trash_can",
+     "name": "bin",
+     "pos": [
+      -0.9,
+      4.0,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "kneel",
+     "at": 0,
+     "depth": 1.1
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "turn": 40,
+     "at": "w1"
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "turn": -35,
+     "at": "w2+0.05"
+    },
+    {
+     "who": "locksmith",
+     "do": "land",
+     "at": "w3-0.25",
+     "dur": 0.3
+    },
+    {
+     "who": "locksmith",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "locksmith",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 95,
+      "rarm.raise": -6,
+      "head.nod": 6
+     },
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "terror",
+     "at": "w4"
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "turn": 0,
+     "nod": -8,
+     "at": "w4"
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0,
+     0.5
+    ],
+    [
+     "thud",
+     "w3+0.05",
+     0.9
+    ]
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kai",
+     "size": 0.6,
+     "height": "chest",
+     "az": 0,
+     "amount": 0.2
+    },
+    {
+     "at": "w3-0.12",
+     "on": [
+      "kai",
+      "locksmith"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "amount": 0.2,
+     "kick": "w3+0.05",
+     "pose_at": "w4"
+    }
+   ]
+  },
+  {
+   "text": "So he took Nia instead.",
+   "set": "apartment",
+   "place": {
+    "locksmith": [
+     2.6,
+     0.4,
+     150
+    ],
+    "nia": [
+     2.0,
+     -1.2,
+     180
+    ],
+    "kai": [
+     -3.6,
+     -3.4,
+     -160
+    ]
+   },
+   "wear": {
+    "locksmith": [
+     {
+      "item": "key_coat"
+     }
+    ],
+    "nia": [
+     {
+      "item": "key_neck_dull",
+      "scale": 0.7
+     }
+    ],
+    "kai": [
+     {
+      "item": "key_neck4",
+      "scale": 0.8
+     }
+    ]
+   },
+   "props": [
+    {
+     "prop": "broken_door",
+     "name": "broken door",
+     "pos": [
+      6.0,
+      7.3,
+      0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "bracelet",
+     "name": "bracelet",
+     "pos": [
+      -3.0,
+      -5.4,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "locksmith",
+     "do": "scoop",
+     "target": "nia",
+     "at": 0.02,
+     "face": "terror"
+    },
+    {
+     "who": "locksmith",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "locksmith",
+     "do": "hide",
+     "at": "w4-0.12"
+    },
+    {
+     "who": "nia",
+     "do": "hide",
+     "at": "w4-0.12"
+    },
+    {
+     "who": "kai",
+     "do": "kneel",
+     "at": "w4-0.1"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "teary",
+     "at": "w3"
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "nod": 24,
+     "at": "w4-0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     0,
+     0.8
+    ],
+    [
+     "thud",
+     0.05,
+     0.6
+    ],
+    [
+     "ding",
+     "w4",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "locksmith",
+     "size": 0.45,
+     "height": "chest",
+     "az": 180,
+     "amount": 0.2,
+     "world_az": true
+    },
+    {
+     "at": "w4-0.12",
+     "on": "prop:bracelet",
+     "size": 0.16,
+     "height": "high",
+     "az": 160,
+     "amount": 0.3,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I was winning. Until he said,",
+   "set": "key_tower",
+   "place": {
+    "locksmith": [
+     6.5,
+     -3.0,
+     35
+    ],
+    "nia": [
+     -8.0,
+     -5.4,
+     0
+    ]
+   },
+   "wear": {
+    "locksmith": [
+     {
+      "item": "key_coat"
+     }
+    ],
+    "nia": [
+     {
+      "item": "key_neck_dull",
+      "scale": 0.7
+     }
+    ]
+   },
+   "props": [
+    {
+     "prop": "cage_door",
+     "name": "cage door",
+     "pos": [
+      -10,
+      -3,
+      0.3
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       -3,
+       0,
+       0.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "tiger",
+     "style": "glass_tiger",
+     "scale": 1.15,
+     "at": [
+      1.4,
+      1.2,
+      -115
+     ],
+     "walk": [
+      [
+       0.05,
+       4.4,
+       -1.4
+      ]
+     ],
+     "speed": 14,
+     "hide": "w2+0.1"
+    },
+    {
+     "id": "jelly",
+     "style": "storm_jelly",
+     "scale": 0.95,
+     "at": [
+      2.0,
+      -2.0,
+      -70
+     ],
+     "hover": 0.4,
+     "z": 0.8,
+     "show": "w2+0.1",
+     "hide": "w3+0.1"
+    },
+    {
+     "id": "giant",
+     "style": "magnet_giant",
+     "scale": 1.15,
+     "at": [
+      -0.4,
+      -1.0,
+      -75
+     ],
+     "walk": [
+      [
+       "w3+0.1",
+       1.6,
+       -1.6
+      ]
+     ],
+     "speed": 8,
+     "show": "w3+0.1"
+    }
+   ],
+   "do": [
+    {
+     "who": "locksmith",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "locksmith",
+     "do": "pose",
+     "pose": "cover",
+     "at": 0.15,
+     "keep": true
+    },
+    {
+     "who": "locksmith",
+     "do": "backwards",
+     "dist": 1.6,
+     "dur": 0.3,
+     "at": 0.28
+    },
+    {
+     "who": "locksmith",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w2+0.2",
+     "keep": true
+    },
+    {
+     "who": "locksmith",
+     "do": "kneel",
+     "at": "w3+0.2",
+     "sfx": "metal_heavy"
+    },
+    {
+     "who": "locksmith",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       25,
+       25
+      ],
+      "head.nod": 22
+     },
+     "face": "sad",
+     "at": "w3+0.2",
+     "keep": true
+    }
+   ],
+   "fireworks": [
+    {
+     "at": 0.3,
+     "pos": [
+      5.4,
+      -1.6,
+      3.6
+     ],
+     "color": [
+      "#8fe9ff",
+      "#ffffff"
+     ],
+     "size": 5,
+     "sfx": "none",
+     "spark": 0.016,
+     "dur": 0.7,
+     "n": 34
+    },
+    {
+     "at": "w2+0.18",
+     "pos": [
+      5.6,
+      -2.4,
+      4.2
+     ],
+     "color": [
+      "#fff04a",
+      "#9f8bff"
+     ],
+     "size": 6,
+     "sfx": "none",
+     "spark": 0.016,
+     "dur": 0.7,
+     "n": 34
+    },
+    {
+     "at": "w3+0.22",
+     "pos": [
+      5.6,
+      -2.4,
+      3.0
+     ],
+     "color": [
+      "#ff5a6a",
+      "#e9eef7"
+     ],
+     "size": 6,
+     "sfx": "none",
+     "spark": 0.016,
+     "dur": 0.7,
+     "n": 34
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ],
+    [
+     "punch",
+     0.3,
+     1.0
+    ],
+    [
+     "fire_alarm",
+     "w2+0.15",
+     0.05,
+     0.25
+    ],
+    [
+     "punch",
+     "w2+0.2",
+     0.9
+    ],
+    [
+     "whoosh",
+     "w3",
+     0.6
+    ],
+    [
+     "metal_heavy",
+     "w3+0.22",
+     1.0
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 3.2,
+      "y": -0.8,
+      "yaw": 0
+     },
+     "size": 0.36,
+     "height": "chest",
+     "az": 12,
+     "amount": 0.25
+    },
+    {
+     "at": "w2+0.1",
+     "on": {
+      "x": 4.3,
+      "y": -2.4,
+      "yaw": 0
+     },
+     "size": 0.33,
+     "height": "chest",
+     "az": -18,
+     "amount": 0.25
+    },
+    {
+     "at": "w3+0.1",
+     "on": {
+      "x": 4.2,
+      "y": -2.2,
+      "yaw": 0
+     },
+     "size": 0.31,
+     "height": "ground",
+     "az": 14,
+     "amount": 0.2
+    }
+   ]
+  },
+  {
+   "text": "'Give me the key, or you'll never see her again.'",
+   "set": "key_tower",
+   "not_shown": {
+    "give": "he only demands it here; Kai gives it up two lines later"
+   },
+   "place": {
+    "locksmith": [
+     2.6,
+     -1.6,
+     10
+    ],
+    "kai": [
+     6.6,
+     1.4,
+     95
+    ],
+    "nia": [
+     -8.0,
+     -4.6,
+     -10
+    ]
+   },
+   "wear": {
+    "locksmith": [
+     {
+      "item": "key_coat"
+     }
+    ],
+    "kai": [
+     {
+      "item": "key_neck4",
+      "scale": 0.8
+     }
+    ],
+    "nia": [
+     {
+      "item": "key_neck_dull",
+      "scale": 0.7
+     }
+    ]
+   },
+   "frames": [
+    {
+     "name": "cage",
+     "pos": [
+      -8,
+      -6.5,
+      0.3
+     ],
+     "size": [
+      8.0,
+      7.0,
+      9.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "cage_door",
+     "name": "cage door",
+     "pos": [
+      -10,
+      -3,
+      0.3
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       -3,
+       0,
+       0.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "locksmith",
+     "do": "kneel",
+     "at": -0.5,
+     "until": "w4+0.1",
+     "sfx": "cloth"
+    },
+    {
+     "who": "locksmith",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 95,
+      "rarm.raise": -6,
+      "head.nod": 6
+     },
+     "face": "angry",
+     "at": 0.02,
+     "keep": true
+    },
+    {
+     "who": "locksmith",
+     "do": "face",
+     "face": "smug",
+     "at": "w3"
+    },
+    {
+     "who": "nia",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       92,
+       92
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "head.nod": 4
+     },
+     "face": "cry",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     "w6",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "locksmith",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.3
+    },
+    {
+     "at": "w6-0.08",
+     "on": "nia",
+     "size": "close",
+     "height": "chest",
+     "az": 6,
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Nobody can take a key. You have to give it up.",
+   "set": "key_tower",
+   "place": {
+    "kai": [
+     3.4,
+     1.4,
+     35
+    ],
+    "locksmith": [
+     -1.0,
+     0.2,
+     -35
+    ]
+   },
+   "wear": {
+    "kai": [
+     {
+      "item": "key_neck4",
+      "scale": 0.8,
+      "hide": "w6"
+     }
+    ],
+    "locksmith": [
+     {
+      "item": "key_coat"
+     }
+    ]
+   },
+   "do": [
+    {
+     "who": "locksmith",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 95,
+      "rarm.raise": -6,
+      "head.nod": 6
+     },
+     "face": "smug",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 66,
+      "rarm.twist": 48,
+      "head.nod": 10
+     },
+     "at": "w2",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "item": "key_multi",
+     "at": "w6"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "teary",
+     "at": "w8"
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "nod": 16,
+     "at": "w8"
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     "w6",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "give": "he holds the key out here and drops it on the very next line"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kai",
+      "locksmith"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.2,
+     "world_az": true
+    },
+    {
+     "at": "w5-0.08",
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "So I did.",
+   "set": "key_tower",
+   "place": {
+    "kai": [
+     3.4,
+     1.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "key_multi",
+     "name": "falling key",
+     "pos": [
+      2.6,
+      3.4,
+      0.15
+     ],
+     "scale": 0.95,
+     "path": [
+      [
+       0,
+       2.6,
+       3.4,
+       0,
+       3.4,
+       0
+      ],
+      [
+       0.24,
+       2.6,
+       3.4,
+       60,
+       0.3,
+       -60
+      ],
+      [
+       0.33,
+       2.6,
+       3.5,
+       110,
+       0.9,
+       -150
+      ],
+      [
+       0.45,
+       2.6,
+       3.6,
+       150,
+       0.15,
+       -84
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "floor",
+     "pos": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": [
+      2.6,
+      2.0,
+      2.6
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     0.24,
+     0.9
+    ],
+    [
+     "metal",
+     0.45,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:floor",
+     "size": 0.42,
+     "height": "chest",
+     "az": 0,
+     "amount": 0.2
+    }
+   ]
+  },
+  {
+   "text": "The cage was never locked.",
+   "set": "key_tower",
+   "place": {
+    "nia": [
+     -8.0,
+     -5.4,
+     0
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_dull",
+      "scale": 0.7
+     }
+    ]
+   },
+   "frames": [
+    {
+     "name": "cage",
+     "pos": [
+      -8,
+      -6.5,
+      0.3
+     ],
+     "size": [
+      8.0,
+      7.0,
+      9.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "cage_door",
+     "name": "cage door",
+     "pos": [
+      -10,
+      -3,
+      0.3
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       -3,
+       0,
+       0.3,
+       0
+      ],
+      [
+       "w2",
+       -10,
+       -3,
+       0,
+       0.3,
+       0
+      ],
+      [
+       "w3+0.15",
+       -10,
+       -3,
+       100,
+       0.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "neutral",
+     "at": 0.25
+    },
+    {
+     "who": "nia",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 92
+     },
+     "at": "w2-0.15"
+    },
+    {
+     "who": "nia",
+     "do": "walk",
+     "to": [
+      -8.0,
+      -0.2
+     ],
+     "at": "w3"
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "smug",
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     "w2",
+     0.9
+    ],
+    [
+     "metal",
+     "w2",
+     0.5
+    ]
+   ],
+   "contacts": [],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nia",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.2
+    },
+    {
+     "at": "w2-0.05",
+     "on": "prop:cage",
+     "size": 0.55,
+     "height": "chest",
+     "az": -10,
+     "amount": 0.3
+    }
+   ]
+  },
+  {
+   "text": "And her key was never broken.",
+   "set": "key_tower",
+   "place": {
+    "nia": [
+     -1.0,
+     1.0,
+     0
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_dull",
+      "scale": 0.7,
+      "hide": "w4"
+     },
+     {
+      "item": "key_neck_purple",
+      "scale": 0.7,
+      "show": "w4",
+      "shake": 5
+     }
+    ]
+   },
+   "frames": [
+    {
+     "name": "nia key",
+     "pos": [
+      -1.0,
+      1.6,
+      2.1
+     ],
+     "size": [
+      1.9,
+      0.3,
+      2.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nia",
+     "do": "hold",
+     "item": "key_multi",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "grin",
+     "at": "w5"
+    }
+   ],
+   "fireworks": [
+    {
+     "at": "w4",
+     "pos": [
+      -1.0,
+      1.2,
+      2.6
+     ],
+     "color": [
+      "#c65cff",
+      "#ffffff"
+     ],
+     "size": 4,
+     "sfx": "none",
+     "spark": 0.016,
+     "dur": 0.7,
+     "n": 34
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     0,
+     0.4
+    ],
+    [
+     "rise",
+     "w4-0.1",
+     0.6
+    ],
+    [
+     "sparkle",
+     "w4",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nia",
+     "size": "medium",
+     "height": "chest",
+     "az": 18,
+     "amount": 0.2
+    },
+    {
+     "at": "w4-0.1",
+     "on": "prop:nia key",
+     "size": 0.36,
+     "height": "chest",
+     "az": 0,
+     "move": "pull",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "It was leading him to me.",
+   "set": "key_tower",
+   "place": {
+    "nia": [
+     0.6,
+     1.8,
+     0
+    ],
+    "locksmith": [
+     4.2,
+     -0.4,
+     5
+    ],
+    "kai": [
+     -6.4,
+     0.6,
+     -70
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_purple",
+      "scale": 0.7,
+      "shake": 5
+     }
+    ],
+    "locksmith": [
+     {
+      "item": "key_coat"
+     }
+    ]
+   },
+   "do": [
+    {
+     "who": "locksmith",
+     "do": "walk",
+     "to": [
+      4.6,
+      1.2
+     ],
+     "at": 0
+    },
+    {
+     "who": "locksmith",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w2",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "shock",
+     "at": "w5-0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w5",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nia",
+      "locksmith"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.2
+    },
+    {
+     "at": "w4-0.08",
+     "on": "kai",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "You got every alien, Kai.",
+   "set": "key_tower",
+   "place": {
+    "nia": [
+     -1.6,
+     1.4,
+     22
+    ],
+    "kai": [
+     -8.0,
+     -5.6,
+     0
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_purple",
+      "scale": 0.7
+     }
+    ]
+   },
+   "props": [
+    {
+     "prop": "cage_door",
+     "name": "cage door",
+     "pos": [
+      -10,
+      -3,
+      0.3
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       -3,
+       100,
+       0.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "cage",
+     "pos": [
+      -8,
+      -6.5,
+      0.3
+     ],
+     "size": [
+      8.0,
+      7.0,
+      9.0
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "g1",
+     "style": "moss_bear:shadow",
+     "scale": 0.95,
+     "at": [
+      3.4,
+      -6.5,
+      0
+     ],
+     "show": "w2"
+    },
+    {
+     "id": "g2",
+     "style": "glass_tiger:shadow",
+     "scale": 0.95,
+     "at": [
+      0.4,
+      -5.0,
+      0
+     ],
+     "show": "w2+0.09"
+    },
+    {
+     "id": "g3",
+     "style": "magnet_giant:shadow",
+     "scale": 0.95,
+     "at": [
+      7.0,
+      -7.5,
+      0
+     ],
+     "show": "w2+0.18"
+    }
+   ],
+   "do": [
+    {
+     "who": "nia",
+     "do": "hold",
+     "item": "key_multi",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     "w2",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nia",
+     "size": 0.42,
+     "height": "chest",
+     "az": 12,
+     "amount": 0.3
+    }
+   ]
+  },
+  {
+   "text": "I got one.",
+   "set": "key_tower",
+   "place": {
+    "nia": [
+     -1.6,
+     1.4,
+     0
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_purple",
+      "scale": 0.7,
+      "shake": 4
+     }
+    ]
+   },
+   "do": [
+    {
+     "who": "nia",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 66,
+      "rarm.twist": 48,
+      "head.nod": 10
+     },
+     "face": "teary",
+     "at": 0,
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nia",
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "amount": 0.2
+    }
+   ]
+  },
+  {
+   "text": "And you never even asked which.",
+   "set": "key_tower",
+   "place": {
+    "nia": [
+     -3.4,
+     0.2,
+     140
+    ],
+    "kai": [
+     -8.0,
+     -4.6,
+     -10
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_purple",
+      "scale": 0.7
+     }
+    ]
+   },
+   "props": [
+    {
+     "prop": "cage_door",
+     "name": "cage door",
+     "pos": [
+      -10,
+      -3,
+      0.3
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       -3,
+       100,
+       0.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "cage",
+     "pos": [
+      -8,
+      -6.5,
+      0.3
+     ],
+     "size": [
+      8.0,
+      7.0,
+      9.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "teary",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "nod": 18,
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.35
+    }
+   ]
+  },
+  {
+   "text": "In this town, you're either a hero or a villain.",
+   "set": "key_tower",
+   "place": {
+    "nia": [
+     1.0,
+     1.8,
+     0
+    ],
+    "locksmith": [
+     4.6,
+     1.0,
+     0
+    ],
+    "kai": [
+     -8.0,
+     -5.4,
+     0
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_purple",
+      "scale": 0.7
+     }
+    ],
+    "locksmith": [
+     {
+      "item": "key_coat"
+     }
+    ]
+   },
+   "frames": [
+    {
+     "name": "cage",
+     "pos": [
+      -8,
+      -6.5,
+      0.3
+     ],
+     "size": [
+      8.0,
+      7.0,
+      9.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "cage_door",
+     "name": "cage door",
+     "pos": [
+      -10,
+      -3,
+      0.3
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       -3,
+       100,
+       0.3,
+       0
+      ],
+      [
+       "w7-0.1",
+       -10,
+       -3,
+       100,
+       0.3,
+       0
+      ],
+      [
+       "w8+0.12",
+       -10,
+       -3,
+       0,
+       0.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nia",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "locksmith",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "locksmith",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0.1,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "walk",
+     "to": [
+      -8.0,
+      -4.6
+     ],
+     "at": "w6"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       92,
+       92
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "head.nod": 4
+     },
+     "face": "terror",
+     "at": "w9",
+     "keep": true
+    }
+   ],
+   "sfx": [
+    [
+     "metal_heavy",
+     "w8+0.1",
+     1.0
+    ],
+    [
+     "thud",
+     "w8+0.12",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nia",
+      "locksmith"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "amount": 0.2
+    },
+    {
+     "at": "w6-0.05",
+     "on": "prop:cage",
+     "size": 0.55,
+     "height": "chest",
+     "az": 8,
+     "amount": 0.3,
+     "kick": "w8+0.12"
+    }
+   ]
+  },
+  {
+   "text": "I spent so long protecting her, I never asked which one she was.",
+   "set": "key_tower",
+   "place": {
+    "kai": [
+     -8.0,
+     -4.6,
+     0
+    ],
+    "nia": [
+     -2.0,
+     3.4,
+     60
+    ]
+   },
+   "wear": {
+    "nia": [
+     {
+      "item": "key_neck_purple",
+      "scale": 0.7
+     }
+    ]
+   },
+   "props": [
+    {
+     "prop": "cage_door",
+     "name": "cage door",
+     "pos": [
+      -10,
+      -3,
+      0.3
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       -3,
+       0,
+       0.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "cage",
+     "pos": [
+      -8,
+      -6.5,
+      0.3
+     ],
+     "size": [
+      8.0,
+      7.0,
+      9.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       92,
+       92
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "head.nod": 4
+     },
+     "face": "sad",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "teary",
+     "at": "w7"
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "nod": 20,
+     "at": "w9"
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "walk",
+     "to": [
+      4.0,
+      6.0
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kai",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.2
+    },
+    {
+     "at": "w6-0.08",
+     "on": "prop:cage",
+     "size": 0.6,
+     "height": "chest",
+     "az": 0,
+     "move": "pull",
+     "amount": 0.35
+    }
+   ]
+  },
+  {
+   "text": "",
+   "set": "key_void",
+   "after": 0.12,
+   "dur": 1.4,
+   "place": {},
+   "props": [
+    {
+     "prop": "key_purple",
+     "name": "new key",
+     "pos": [
+      0,
+      0,
+      1.0
+     ],
+     "scale": 1.0,
+     "show": 0.45,
+     "path": [
+      [
+       0,
+       0,
+       0,
+       -50,
+       1.0,
+       0
+      ],
+      [
+       1.5,
+       0,
+       0,
+       20,
+       1.5,
+       0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "dark",
+     "pos": [
+      0,
+      0,
+      0.6
+     ],
+     "size": [
+      2.4,
+      1,
+      3.2
+     ]
+    }
+   ],
+   "do": [
+    {
+     "do": "sfx",
+     "name": "rise",
+     "gain": 0.4,
+     "at": 0.35
+    },
+    {
+     "do": "sfx",
+     "name": "sparkle",
+     "gain": 0.6,
+     "at": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dark",
+     "size": 0.4,
+     "height": "chest",
+     "az": 0,
+     "amount": 0.3
+    }
+   ]
+  }
+ ]
 }

@@ -70,12 +70,16 @@ def _evidence(b):
         style = str(tk.get("style", "turkey"))
         ev.add("creature:" + style)
         ev.add("creature:" + style.partition(":")[0])
+        if style.partition(":")[0] in ("moss_bear", "paper_moth", "glass_tiger", "storm_jelly", "magnet_giant"):
+            ev.add("creature:alien")
         if tk.get("walk"):                               # a creature walking counts as walking (the Gatekeeper)
             ev.update({"verb:walk", "verb:run"} if tk.get("speed", 5.5) > 7 else {"verb:walk"})
         if style.partition(":")[0] in ("beetle", "ladybug", "firefly", "cootie", "queen"):  # (dog is not a bug)
             ev.add("creature:bug")
     if b.get("bus") is not None:
         ev.add("bus")
+    for items in (b.get("wear") or {}).values():         # worn keys / coats (one key)
+        ev.update("wear:" + it["item"].partition("_")[0] for it in items)
     if b.get("timers"):                                  # glowing wrist timers (time_is_money)
         ev.add("timer")
     for fr in b.get("frames", []):                       # an invisible framing box names what it frames

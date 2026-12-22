@@ -104,6 +104,24 @@ LOOKS["neon_room"] = dict(     # inside at night: dim warm lamp, neon spill thro
     sun=dict(energy=0.0, elev=40.0, az=30.0, color="#b9b4ff", angle=4.0, shadow=False),
     ambient=dict(color="#8579e6", strength=0.75), night=True, lights=1.0,
     sky=[(0.0, "#4a2a7a"), (0.05, "#33236e"), (0.22, "#1d1a55"), (0.55, "#110f3a"), (1.0, "#080822")])
+LOOKS["city_dusk"] = dict(     # one key: a big city at golden hour, warm glass towers, everything bright and readable
+    exposure=0.12, sat=1.12, contrast=0.05, lift=(0.01, 0.0, 0.0),
+    bloom=0.5, bloom_threshold=0.85, bloom_size=0.6,
+    haze=dict(color="#f0a58c", start=70.0, scale=200.0, max=0.6),
+    dof=((18.0, 0.5), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=2.9, elev=38.0, az=-35.0, color="#ffd2a0", angle=2.5),
+    ambient=dict(color="#b9a4ea", strength=0.75), lights=1.0,
+    sky=[(0.0, "#ffd79a"), (0.06, "#ffae78"), (0.2, "#f08a9a"), (0.5, "#8a78d8"), (1.0, "#3a4cb0")])
+LOOKS["purple_storm"] = dict(LOOKS["neon"],     # one key: the sky turns purple when the Locksmith arrives
+    exposure=0.2, haze=dict(color="#5a1f9a", start=45.0, scale=130.0, max=0.75),
+    sun=dict(energy=1.7, elev=48.0, az=30.0, color="#d9a8ff", angle=3.0),
+    ambient=dict(color="#9a62ea", strength=0.75),
+    sky=[(0.0, "#e06bff"), (0.06, "#a93cf0"), (0.22, "#6a1fc0"), (0.55, "#3a0f86"), (1.0, "#1c0648")])
+LOOKS["key_tower"] = dict(LOOKS["neon_room"],
+    exposure=0.3, ambient=dict(color="#a68cf0", strength=0.85),
+    sky=[(0.0, "#c05cf0"), (0.06, "#7c34d0"), (0.22, "#4a1c9c"), (0.55, "#260c62"), (1.0, "#120532")])
+LOOKS["black"] = dict(LOOKS["neon_room"], stars=False, exposure=0.0, ambient=dict(color="#000000", strength=0.0),
+    sky=[(0.0, "#000000"), (0.5, "#000000"), (1.0, "#000000")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -597,7 +615,7 @@ def sky(scene, kind, lk):
         keep = math("GREATER_THAN", cs.outputs[0], 0.78)
         star = math("MULTIPLY", star, keep)
         star = math("MULTIPLY", star, math("ADD", 0.45, math("MULTIPLY", cs.outputs[1], 0.5)))
-        above = math("GREATER_THAN", z, 0.06)
+        above = math("GREATER_THAN", z, 0.06 if lk.get("stars", True) else 2.0)   # "stars": False = plain dark sky
         star = math("MULTIPLY", star, above)
         col = mixc(star, col, hexcol("#8a90b8"))
         # tiny dots

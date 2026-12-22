@@ -88,6 +88,8 @@ def _prop_boxes(S, t):
             sx, sy, sz = p["size"]
             if abs(((yaw + 45) % 180) - 45) > 45:          # turned ~90 deg: swap the footprint
                 sx, sy = sy, sx
+            if p.get("prop") == "cage_door":   # bars: you see the person straight through them
+                continue
             if sz < 0.3:                       # flat things on the floor (mud, paper) never block
                 continue
             out.append(((p.get("name") or "prop") + "@(%.0f,%.0f)" % (x, y), [x - sx / 2, y - sy / 2, z], [x + sx / 2, y + sy / 2, z + sz]))

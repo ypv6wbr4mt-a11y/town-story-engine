@@ -20,6 +20,7 @@ BILLBOARD = dict(x=14.0, y=-95.6, z=25.0, w=16.0, h=24.0)
 
 
 def build(rng, lk):
+    keys = lk.get("theme") == "keys"                     # one key: the same street with key signs (setlib/key_city.py)
     N.wet_ground(-600, -600, 600, 600)
     G = Batch("ns_curbs")
     curb = N.m("ns_curb", "#2b2e45", 0.5)
@@ -60,6 +61,8 @@ def build(rng, lk):
     # shop fronts: lit window + door at street level, neon sign above
     names = ["RAMEN", "24/7", "ARCADE", "HOTEL", "CAFE", "NOODLES", "OPEN", "SUSHI", "TATTOO", "KARAOKE", "BAR",
              "PIZZA", "TIME = $", "LAUNDRY", "GAMES", "DINER"]
+    if keys:
+        names[names.index("TIME = $")] = "KEYS"
     cols = [N.NEON["pink"], N.NEON["cyan"], N.NEON["purple"], N.NEON["amber"], N.NEON["blue"], N.NEON["green"]]
     F = Batch("ns_shopfront")
     k = 0
@@ -111,7 +114,7 @@ def build(rng, lk):
     for dy in (-1.8, -0.6, 0.6, 1.8):
         P.box((-10.2, 3.0 + dy, 3.45), (1.6, 0.9, 0.7), bread)
     P.build()
-    N.sign("BREAD  1 HOUR", (-9.0, 3.0, 8.0), 0.85, N.NEON["amber"], yaw=-90)
+    N.sign("BAKERY" if keys else "BREAD  1 HOUR", (-9.0, 3.0, 8.0), 0.85, N.NEON["amber"], yaw=-90)
     N.glow_streak(-8.0, 4.0, 4.0, 5.0, N.NEON["amber"], alpha=0.08)
 
     # the RENT door (x 12.9, y -6, facing -x): a lit doorway in the right wall
@@ -119,7 +122,7 @@ def build(rng, lk):
     R.box((13.95, -6.0, 3.8), (0.3, 4.6, 7.6), N.m("ns_door_frame", "#0e0f1c", 0.5))
     R.box((13.8, -6.0, 3.6), (0.12, 3.6, 7.0), N.em("ns_door_glow", "#ffd9a3", 1.3))
     R.build()
-    N.sign("RENT  1 WEEK", (13.5, -6.0, 8.6), 0.85, N.NEON["cyan"], yaw=90)
+    N.sign("POST" if keys else "RENT  1 WEEK", (13.5, -6.0, 8.6), 0.85, N.NEON["cyan"], yaw=90)
 
     # billboard facing the camera at the end of the street
     bb = BILLBOARD
@@ -129,18 +132,38 @@ def build(rng, lk):
         _billboard_mayor(bb)
     else:
         S.box("ns_bb_screen", (bb["x"], bb["y"] - 0.05, bb["z"]), (bb["w"], 0.1, bb["h"]), N.em("ns_bb_ad", "#2a0f45", 1.5), bevel=0)
-        K.text("TIME", (bb["x"], bb["y"] + 0.1, bb["z"] + 5.0), 4.2, N.NEON["pink"], emit=7.0)
-        K.text("IS", (bb["x"], bb["y"] + 0.1, bb["z"] - 0.5), 4.2, N.NEON["cyan"], emit=7.0)
-        K.text("MONEY", (bb["x"], bb["y"] + 0.1, bb["z"] - 6.0), 3.6, N.NEON["pink"], emit=7.0)
+        words = (("ONE", 4.6), ("KEY", 4.6), ("EACH", 4.0)) if keys else (("TIME", 4.2), ("IS", 4.2), ("MONEY", 3.6))
+        for (wd, sz), dz, c in zip(words, (5.0, -0.5, -6.0), ("amber", "cyan", "amber") if keys else ("pink", "cyan", "pink")):
+            K.text(wd, (bb["x"], bb["y"] + 0.1, bb["z"] + dz), sz, N.NEON[c], emit=7.0)
 
     # far away: skyline + the clock tower centred at the end of the street
     N.skyline(rng, -140, -330, -260, 260, hmin=50, hmax=150)
     N.skyline(rng, 130, 60, -260, 260, hmin=40, hmax=110, faces=("-y",))
-    N.clock_tower(0.0, -230.0, 46.0, 190.0, lk)
+    if keys:
+        _key_tower(rng)
+    else:
+        N.clock_tower(0.0, -230.0, 46.0, 190.0, lk)
     for (x, y) in ((-9.6, 22), (9.6, -18), (-9.6, -52), (9.6, 40)):
         LB = Batch("ns_lamp")
         N.lamp_post(LB, x, y, N.NEON["cyan"])
         S.occluder(LB.build())                         # hidden on shots where a pole would block the subject
+
+
+def _key_tower(rng):
+    """The Locksmith's skyscraper at the end of the street: the tallest one, a giant glowing key on its top floors."""
+    B, W = Batch("ns_kt_body"), Batch("ns_kt_win")
+    N.tower(B, W, 0.0, -200.0, 40.0, 30.0, 150.0, rng, faces=("+y",), lit=0.5, floor=3.4, col=3.0, crown=N.NEON["purple"])
+    B.box((0, -200, 162), (30, 24, 24), N.m("ns_kt_top", "#241640", 0.4))
+    B.box((0, -200, 182), (1.4, 1.4, 18), N.m("ns_kt_spire", "#3a2a66", 0.4))
+    B.build()
+    W.build(shadows=False)
+    y, g = -184.6, N.em("ns_kt_key", "#ffc21f", 6.0)
+    S.box("ns_kt_panel", (0, y - 0.3, 118), (26, 0.4, 56), N.m("ns_kt_panel", "#0c0618", 0.4), bevel=0.3)
+    Q = Batch("ns_kt_keyshape")
+    for (dx, z, w, h) in ((0, 140, 16, 4), (0, 127, 16, 4), (-6, 133.5, 4, 17), (6, 133.5, 4, 17), (0, 110, 4, 32),
+                          (6, 97, 9, 4), (6, 105, 7, 4)):
+        Q.box((dx, y, z), (w, 0.6, h), g)
+    Q.build(shadows=False)
 
 
 def _billboard_mayor(bb):

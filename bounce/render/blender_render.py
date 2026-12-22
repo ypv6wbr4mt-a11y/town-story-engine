@@ -172,6 +172,25 @@ for aname, items in (data.get("held") or {}).items():
     for kind, t0, t1 in items:
         HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
 
+# worn items (plan "wear", one key): a prop fixed to the torso (a key on the chest, a coat), shown in its window.
+# "shake": degrees of trembling. Neck keys hang on the chest; "at": [x, y, z] (torso space, front +y) overrides.
+for aname, items in (data.get("worn") or {}).items():
+    if aname not in rigs or rigs[aname]["parts"].get("Torso") is None:
+        continue
+    import proplib
+    for it in items:
+        root = proplib.build(it["item"], parent=rigs[aname]["parts"]["Torso"])
+        sc = it.get("scale", 1.0)
+        root.location = it.get("at") or ((0, 0, 0) if it["item"] == "key_coat" else (0, 0.66, 0.95 - 2.42 * sc))
+        root.scale = (sc, sc, sc)
+        if it.get("shake"):
+            for f_ in range(1, len(frames) + 1):
+                k_ = it["shake"]
+                root.rotation_euler = (math.radians(0.35 * k_ * (1 + math.sin(f_ * 2.1))), math.radians(k_ * math.sin(f_ * 2.7)),
+                                       math.radians(0.5 * k_ * math.sin(f_ * 1.9 + 1)))
+                root.keyframe_insert("rotation_euler", frame=f_)
+        HELD.setdefault(aname, []).append(([root] + list(root.children_recursive), it["t0"], it["t1"]))
+
 # glowing wrist timers (plan "timers", time_is_money): a band round the LEFT wrist + a face with the digits on the
 # front of the arm; the digits swap per baked key, everything keyed on hide_render (constant).
 def _key_vis(ob, spans):
