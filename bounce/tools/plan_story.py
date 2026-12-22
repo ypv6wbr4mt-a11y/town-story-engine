@@ -188,7 +188,9 @@ def backwards(a, s, e, dist):
 
 
 def kneel(a, s, e=None, depth=1.0, dur=0.22):
-    """One knee down: the whole body drops `depth` studs, one leg forward, one back (R6 legs have no knees)."""
+    """One knee down: one leg folds forward, one back (R6 legs have no knees) and the body drops until they rest ON the
+    floor (root.ground), never through it. `depth` 0..1 = how far down."""
+    lo = min(1.0, max(0.0, depth))
     a.no_hole = True
     @a.layer
     def fn(actor, t):
@@ -198,7 +200,7 @@ def kneel(a, s, e=None, depth=1.0, dur=0.22):
         if u <= 0:
             return {}
         u = 1 - (1 - u) ** 3
-        return {"root.z": -depth * u, "lleg.swing": 72 * u, "rleg.swing": -62 * u, "torso.pitch": 8 * u}
+        return {"root.ground": 1.0, "lleg.swing": 80 * u * lo, "rleg.swing": -80 * u * lo, "torso.pitch": 6 * u}
 
 
 def reach_down(a, t):

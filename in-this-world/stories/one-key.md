@@ -52,4 +52,10 @@ speed-up; Nia 0.97), short pauses at scene changes, exactly 60 s. Music `one_key
 `one_key_story_audio_v5.mp3`. Waiting for the user's OK to render.
 
 Version 6 (22 Dec 2026): the user did not like v5. Back to the v4 take, slowed slightly (1.18x instead of 1.3x), nothing else changed:
-no added gaps, MUSIC_DB=20, music `one_key_story_music_v6.mp3`. Full mix: `one_key_story_audio_v6.mp3`. Waiting for the OK to render.
+no added gaps, MUSIC_DB=20, music `one_key_story_music_v6.mp3`. Full mix: `one_key_story_audio_v6.mp3`. **Approved.**
+
+Video (22 Dec 2026): the user asked for a metropolitan city with skyscrapers (sets `key_city`, `key_tower`, `key_void`). Staging:
+`examples/one_key/`. Drawn at 720x1280 with 6 samples, enlarged to 1080x1920; 36.5 s, about 2 h on a cloud computer with no
+graphics card.
+The user then asked to go through every clip and fix anything going through objects, the ground or walls, in every session from
+now on: 115 overlaps found and fixed (kneeling, cage floor, keys, coat tails, creatures), `tools/clip_check.py` added to `check`.

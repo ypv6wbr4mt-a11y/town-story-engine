@@ -135,7 +135,8 @@ for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
     t1 = min(t1, max(times[k][1] + 0.6, t0 + 0.35))    # long silent stretches (plan "vo_gaps"): no caption hangs
-    text = w.strip('".,!?;:¿¡').lower()
+    text = w.strip("\".,!?;:¿¡'‘’“”").lower()
+    text = {"i": "I", "i'm": "I'm", "i'll": "I'll", "i've": "I've", "i'd": "I'd"}.get(text.replace("’", "'"), text)
     if text:
         caps.append([t0, t1, text, "word"])
 data = dict(fps=FPS, captions=caps, effects=[])

@@ -126,6 +126,7 @@ def build(rng, lk):
     for o in bpy.data.objects:                       # small coloured fills: no shadows (much faster without a GPU)
         if o.type == "LIGHT" and o.data.type == "POINT":
             o.data.use_shadow = False
+            o.data.specular_factor = 0.0                 # no coloured blobs mirrored in the shiny floor
 
 
 class _Low:

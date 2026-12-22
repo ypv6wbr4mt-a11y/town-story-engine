@@ -902,7 +902,7 @@ def _key(k, color, teeth=1, emit=0.9, chain=False, gem=None):
         k.box((0.42, 0.2, 0.2), (sx * 0.28, 0, z), c, rough=0.25, emit=emit if i < 2 else 4.0)
     if chain:                                         # a neck chain: two straps up to the shoulders
         for sx in (-1, 1):
-            k.box((0.09, 0.09, 0.95), (sx * 0.3, -0.03, 2.12), color, rot=(0, sx * 38, 0), rough=0.3, emit=emit * 0.5, bevel=0.02)
+            k.box((0.09, 0.09, 0.95), (sx * 0.3, 0.0, 2.12), color, rot=(0, sx * 38, 0), rough=0.3, emit=emit * 0.5, bevel=0.02)
 
 
 GOLD = "#ffc21f"
@@ -946,23 +946,45 @@ def key_purple(k):
     _key(k, "#b03cff", emit=5.0, gem="#ffffff")
 
 
-def key_coat(k):
-    """Worn on the Locksmith's torso: long coat tails, a high collar and rows of stolen keys (origin = torso centre)."""
-    cloth = "#2a1648"
-    for sx in (-1, 1):                                # coat fronts, open in the middle, and side panels
-        k.box((0.72, 0.12, 3.5), (sx * 0.68, 0.6, -0.75), cloth, rough=0.8)
-        k.box((0.12, 1.15, 2.2), (sx * 1.09, 0.0, -1.9), cloth, rough=0.8)
-        k.box((0.5, 0.25, 0.8), (sx * 0.62, 0.45, 1.15), "#4a2a80", rot=(12, sx * 18, 0), rough=0.8)
-    k.box((2.2, 0.12, 3.5), (0, -0.6, -0.75), cloth, rough=0.8)
+COAT = "#2a1648"
+
+
+def _coat_keys(k, x0, rows):
+    """Small stolen keys sewn on the coat: two columns round x0, rows [(z, colour row)]."""
     cols = (GOLD, "#ffe08a", "#ff9b2f", GOLD)
-    for sx in (-1, 1):
-        for r in range(4):
-            for q in (-1, 1):
-                x, z = sx * 0.68 + q * 0.18, 0.55 - r * 0.78
-                c = cols[(r + (q > 0)) % 4]
-                k.torus(0.11, 0.04, (x, 0.72, z), c, rot=(90, 0, 0), seg=12, ring=6, emit=1.6)
-                k.box((0.07, 0.07, 0.4), (x, 0.72, z - 0.3), c, emit=1.6, bevel=0.01)
-                k.box((0.16, 0.07, 0.07), (x + 0.07, 0.72, z - 0.44), c, emit=1.6, bevel=0.01)
+    for z, r in rows:
+        for q in (-1, 1):
+            x, c = x0 + q * 0.18, cols[(r + (q > 0)) % 4]
+            k.torus(0.11, 0.04, (x, 0.7, z), c, rot=(90, 0, 0), seg=12, ring=6, emit=1.6)
+            k.box((0.07, 0.07, 0.4), (x, 0.7, z - 0.3), c, emit=1.6, bevel=0.01)
+            k.box((0.16, 0.07, 0.07), (x + 0.07, 0.7, z - 0.44), c, emit=1.6, bevel=0.01)
+
+
+def key_coat(k):
+    """Worn on the Locksmith's torso: coat fronts, a high collar and rows of stolen keys (origin = torso centre). The tails
+    are separate (key_coat_l / key_coat_r on the legs), so they move with the legs when he walks or kneels."""
+    for sx in (-1, 1):                                # coat fronts, open in the middle
+        k.box((0.72, 0.12, 1.98), (sx * 0.66, 0.58, 0), COAT, rough=0.8)
+        k.box((0.5, 0.25, 0.5), (sx * 0.62, 0.45, 0.98), "#4a2a80", rot=(12, sx * 18, 0), rough=0.8)
+        _coat_keys(k, sx * 0.66, [(0.55, 0), (-0.25, 1)])
+    k.box((2.04, 0.12, 1.98), (0, -0.58, 0), COAT, rough=0.8)
+
+
+def _coat_tail(k, sx):
+    k.box((0.76, 0.12, 1.6), (sx * 0.14, 0.58, 0.17), COAT, rough=0.8)
+    k.box((0.12, 1.1, 1.6), (sx * 0.57, 0, 0.17), COAT, rough=0.8)
+    k.box((1.0, 0.12, 1.6), (0, -0.58, 0.17), COAT, rough=0.8)
+    _coat_keys(k, sx * 0.16, [(0.72, 2), (0.06, 3)])
+
+
+def key_coat_l(k):
+    """The coat's left tail, worn on the Left Leg (origin = leg centre)."""
+    _coat_tail(k, -1)
+
+
+def key_coat_r(k):
+    """The coat's right tail, worn on the Right Leg."""
+    _coat_tail(k, 1)
 
 
 def key_swarm(k):
@@ -1019,7 +1041,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "coin coin_pile coin_burst coin_cart ledger ledger_open stink_bomb stink_cloud trash_can statue statue_mustache "
     "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car "
-    "key_gold key_multi key_neck1 key_neck2 key_neck3 key_neck4 key_neck_dull key_neck_purple key_purple key_coat key_swarm "
+    "key_gold key_multi key_neck1 key_neck2 key_neck3 key_neck4 key_neck_dull key_neck_purple key_purple key_coat key_coat_l key_coat_r key_swarm "
     "cage_door bracelet broken_door").split()}
 
 

@@ -344,6 +344,10 @@ class Actor:
         g = max(0.0, min(1.0, p["root.ground"]))
         if g > 0:
             z = z - g * lowest_point(eul)
+        if -0.5 < z < 0 and not getattr(self, "sink_keys", None):    # small dips (landings, startled squats) never push
+            low = z + lowest_point(eul)                               # the feet through the floor
+            if -0.4 < low < 0:
+                z -= low
         return dict(loc=(x, y, z), yaw=math.radians(p["root.yaw"]), eul=eul, pose=p)
 
     def bounds(self, t, hair=0.6):

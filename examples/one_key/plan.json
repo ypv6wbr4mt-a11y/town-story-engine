@@ -54,14 +54,14 @@
      "scale": 1.15,
      "at": [
       9.5,
-      -3.5,
+      -4.0,
       0
      ],
      "walk": [
       [
        0,
-       6.0,
-       -0.8
+       7.0,
+       -1.6
       ]
      ],
      "speed": 9,
@@ -72,15 +72,15 @@
      "style": "storm_jelly:shadow",
      "scale": 1.0,
      "at": [
-      0.5,
-      -4.0,
+      -0.5,
+      -4.5,
       0
      ],
      "walk": [
       [
        0.35,
-       2.4,
-       -1.0
+       1.2,
+       -2.4
       ]
      ],
      "speed": 9,
@@ -92,19 +92,19 @@
      "style": "magnet_giant:shadow",
      "scale": 1.05,
      "at": [
-      8.0,
-      -5.0,
+      8.6,
+      -7.0,
       0
      ],
      "walk": [
       [
        "w4",
-       5.5,
-       -1.8
+       7.4,
+       -4.6
       ]
      ],
      "speed": 9,
-     "show": "w4",
+     "show": "w4+0.2",
      "hide": "w7"
     },
     {
@@ -112,15 +112,15 @@
      "style": "glass_tiger:shadow",
      "scale": 1.4,
      "at": [
-      0.0,
-      -5.0,
+      -0.6,
+      -6.5,
       0
      ],
      "walk": [
       [
        "w6",
-       0.9,
-       -3.6
+       -0.6,
+       -3.0
       ]
      ],
      "speed": 10,
@@ -231,7 +231,7 @@
     ],
     "nia": [
      -8.0,
-     -4.6,
+     -4.9,
      0
     ]
    },
@@ -356,7 +356,7 @@
    "set": "key_city",
    "place": {
     "red": [
-     -3.5,
+     -4.4,
      1.0,
      0
     ],
@@ -366,13 +366,13 @@
      0
     ],
     "theo": [
-     3.5,
+     4.4,
      1.0,
      0
     ],
     "baker": [
-     -6.6,
-     6.6,
+     -3.4,
+     7.4,
      0
     ]
    },
@@ -381,7 +381,7 @@
      "prop": "key_gold",
      "name": "key",
      "pos": [
-      -3.5,
+      -4.4,
       3.6,
       3
      ],
@@ -389,7 +389,7 @@
      "path": [
       [
        0,
-       -2.0,
+       -2.9000000000000004,
        1.4,
        0,
        17,
@@ -397,7 +397,7 @@
       ],
       [
        0.75,
-       -2.0,
+       -2.9000000000000004,
        1.4,
        360,
        5.6,
@@ -405,7 +405,7 @@
       ],
       [
        2.7,
-       -2.0,
+       -2.9000000000000004,
        1.4,
        380,
        5.5,
@@ -453,7 +453,7 @@
      "prop": "key_gold",
      "name": "key",
      "pos": [
-      3.5,
+      4.4,
       3.6,
       3
      ],
@@ -461,7 +461,7 @@
      "path": [
       [
        0,
-       5.0,
+       5.9,
        1.4,
        0,
        21,
@@ -469,7 +469,7 @@
       ],
       [
        0.99,
-       5.0,
+       5.9,
        1.4,
        360,
        5.6,
@@ -477,7 +477,7 @@
       ],
       [
        2.7,
-       5.0,
+       5.9,
        1.4,
        380,
        5.5,
@@ -495,7 +495,7 @@
       0
      ],
      "size": [
-      8.6,
+      10.4,
       2,
       7.0
      ]
@@ -505,7 +505,7 @@
     {
      "id": "bear",
      "style": "moss_bear",
-     "scale": 1.15
+     "scale": 1.1
     }
    ],
    "wear": {
@@ -573,6 +573,11 @@
     },
     {
      "who": "baker",
+     "do": "show",
+     "at": "w7-0.06"
+    },
+    {
+     "who": "baker",
      "do": "shock",
      "at": "w7"
     },
@@ -609,8 +614,8 @@
     {
      "at": "w9",
      "pos": [
-      -6.6,
-      6.2,
+      -3.4,
+      7.0,
       4.0
      ],
      "color": [
@@ -633,7 +638,7 @@
     {
      "at": 0,
      "on": "prop:line",
-     "size": 0.42,
+     "size": 0.36,
      "height": "ground",
      "az": 0,
      "amount": 0.2
@@ -649,8 +654,8 @@
     {
      "at": "w7-0.05",
      "on": {
-      "x": -6.6,
-      "y": 6.6,
+      "x": -3.4,
+      "y": 7.4,
       "yaw": 0
      },
      "size": 0.4,
@@ -741,6 +746,7 @@
     4,
     2
    ],
+   "seed": 8,
    "shots": [
     {
      "at": 0,
@@ -829,8 +835,8 @@
      "style": "glass_tiger",
      "scale": 1.1,
      "at": [
-      -3.0,
-      -0.6,
+      -3.7,
+      -0.8,
       14
      ],
      "show": "w4+0.12"
@@ -840,8 +846,8 @@
      "style": "storm_jelly",
      "scale": 0.95,
      "at": [
-      3.9,
-      -2.0,
+      5.5,
+      -2.4,
       -10
      ],
      "hover": 0.4,
@@ -853,11 +859,10 @@
      "style": "magnet_giant",
      "scale": 1.05,
      "at": [
-      0.4,
-      -5.0,
+      2.0,
+      -9.5,
       0
      ],
-     "z": 1.2,
      "show": "w6"
     }
    ],
@@ -912,9 +917,10 @@
     ]
    ],
    "life": [
-    3,
-    2
+    2,
+    1
    ],
+   "seed": 3,
    "shots": [
     {
      "at": 0,
@@ -927,7 +933,7 @@
     {
      "at": "w4+0.1",
      "on": "kai",
-     "size": 0.3,
+     "size": 0.27,
      "height": "chest",
      "az": 0,
      "move": "pull",
@@ -946,9 +952,9 @@
      0
     ],
     "kai": [
-     -2.4,
-     -2.6,
-     -35
+     -3.2,
+     -4.2,
+     -30
     ]
    },
    "wear": {
@@ -1007,11 +1013,15 @@
    "shots": [
     {
      "at": 0,
-     "on": "nia",
+     "on": [
+      "nia",
+      "kai"
+     ],
      "size": "medium",
      "height": "chest",
-     "az": 8,
-     "amount": 0.3
+     "az": 0,
+     "amount": 0.3,
+     "world_az": true
     }
    ]
   },
@@ -1020,14 +1030,14 @@
    "set": "apartment",
    "place": {
     "kai": [
-     -1.0,
-     -3.0,
-     -60
+     -0.6,
+     -1.6,
+     0
     ],
     "nia": [
-     1.4,
-     -3.0,
-     60
+     2.6,
+     -4.6,
+     -8
     ]
    },
    "wear": {
@@ -1047,16 +1057,43 @@
    "do": [
     {
      "who": "kai",
-     "do": "hug",
-     "to": "nia",
-     "at": 0.35
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": {
+      "arms.raise": [
+       84,
+       84
+      ],
+      "head.nod": -4
+     },
+     "face": "angry",
+     "at": "w3",
+     "keep": true
     },
     {
      "who": "nia",
      "do": "face",
-     "face": "sad",
-     "at": 0.5
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
     }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3",
+     0.4
+    ]
    ],
    "life": [
     0,
@@ -1103,6 +1140,14 @@
     "locksmith": [
      {
       "item": "key_coat"
+     },
+     {
+      "item": "key_coat_l",
+      "on": "Left Leg"
+     },
+     {
+      "item": "key_coat_r",
+      "on": "Right Leg"
      }
     ],
     "red": [
@@ -1328,13 +1373,21 @@
     "kai": [
      {
       "item": "key_neck4",
-      "scale": 0.8,
+      "scale": 0.56,
       "shake": 9
      }
     ],
     "locksmith": [
      {
       "item": "key_coat"
+     },
+     {
+      "item": "key_coat_l",
+      "on": "Left Leg"
+     },
+     {
+      "item": "key_coat_r",
+      "on": "Right Leg"
      }
     ]
    },
@@ -1343,8 +1396,8 @@
      "prop": "trash_can",
      "name": "bin",
      "pos": [
-      -0.9,
-      4.0,
+      -1.9,
+      4.2,
       0
      ]
     }
@@ -1456,13 +1509,13 @@
    "set": "apartment",
    "place": {
     "locksmith": [
-     2.6,
-     0.4,
-     150
+     3.4,
+     0.6,
+     115
     ],
     "nia": [
-     2.0,
-     -1.2,
+     0.7717074175937149,
+     -0.6255929590480281,
      180
     ],
     "kai": [
@@ -1475,6 +1528,14 @@
     "locksmith": [
      {
       "item": "key_coat"
+     },
+     {
+      "item": "key_coat_l",
+      "on": "Left Leg"
+     },
+     {
+      "item": "key_coat_r",
+      "on": "Right Leg"
      }
     ],
     "nia": [
@@ -1486,7 +1547,7 @@
     "kai": [
      {
       "item": "key_neck4",
-      "scale": 0.8
+      "scale": 0.56
      }
     ]
    },
@@ -1505,11 +1566,19 @@
      "prop": "bracelet",
      "name": "bracelet",
      "pos": [
-      -3.0,
-      -5.4,
+      -2.9,
+      -6.6,
       0
      ]
     }
+   ],
+   "contacts": [
+    [
+     "locksmith",
+     "nia",
+     0,
+     "end"
+    ]
    ],
    "do": [
     {
@@ -1520,10 +1589,41 @@
     },
     {
      "who": "locksmith",
-     "do": "scoop",
-     "target": "nia",
-     "at": 0.02,
-     "face": "terror"
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "head.turn": 52
+     },
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nia",
+     "do": "fly",
+     "h": 1.5,
+     "dur": 0.35,
+     "at": 0.08
+    },
+    {
+     "who": "nia",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       172,
+       160
+      ],
+      "arms.raise": [
+       12,
+       12
+      ],
+      "lleg.swing": 30,
+      "rleg.swing": 4
+     },
+     "at": 0,
+     "keep": true
     },
     {
      "who": "locksmith",
@@ -1583,8 +1683,11 @@
    "shots": [
     {
      "at": 0,
-     "on": "locksmith",
-     "size": 0.45,
+     "on": [
+      "locksmith",
+      "nia"
+     ],
+     "size": "medium",
      "height": "chest",
      "az": 180,
      "amount": 0.2,
@@ -1620,6 +1723,14 @@
     "locksmith": [
      {
       "item": "key_coat"
+     },
+     {
+      "item": "key_coat_l",
+      "on": "Left Leg"
+     },
+     {
+      "item": "key_coat_r",
+      "on": "Right Leg"
      }
     ],
     "nia": [
@@ -1663,8 +1774,8 @@
      "walk": [
       [
        0.05,
-       4.4,
-       -1.4
+       2.2,
+       -0.4
       ]
      ],
      "speed": 14,
@@ -1696,8 +1807,8 @@
      "walk": [
       [
        "w3+0.1",
-       1.6,
-       -1.6
+       0.9,
+       -1.2
       ]
      ],
      "speed": 8,
@@ -1897,14 +2008,22 @@
     ],
     "nia": [
      -8.0,
-     -4.6,
-     -10
+     -4.9,
+     0
     ]
    },
    "wear": {
     "locksmith": [
      {
       "item": "key_coat"
+     },
+     {
+      "item": "key_coat_l",
+      "on": "Left Leg"
+     },
+     {
+      "item": "key_coat_r",
+      "on": "Right Leg"
      }
     ],
     "kai": [
@@ -2060,6 +2179,14 @@
     "locksmith": [
      {
       "item": "key_coat"
+     },
+     {
+      "item": "key_coat_l",
+      "on": "Left Leg"
+     },
+     {
+      "item": "key_coat_r",
+      "on": "Right Leg"
      }
     ]
    },
@@ -2086,9 +2213,15 @@
      "who": "kai",
      "do": "pose",
      "pose": {
-      "rarm.swing": 66,
-      "rarm.twist": 48,
-      "head.nod": 10
+      "arms.raise": [
+       13,
+       13
+      ],
+      "arms.swing": [
+       -8,
+       -8
+      ],
+      "head.nod": 12
      },
      "at": "w2",
      "keep": true
@@ -2140,7 +2273,7 @@
      "on": "kai",
      "size": "medium",
      "height": "chest",
-     "az": -30,
+     "az": 12,
      "amount": 0.25
     }
    ]
@@ -2179,24 +2312,24 @@
        2.6,
        3.4,
        60,
-       0.3,
-       -60
+       0.35,
+       -50
       ],
       [
        0.33,
        2.6,
-       3.5,
+       3.3,
        110,
-       0.9,
-       -150
+       1.2,
+       -66
       ],
       [
        0.45,
        2.6,
-       3.6,
+       3.2,
        150,
-       0.15,
-       -84
+       0.17,
+       -86
       ]
      ]
     }
@@ -2253,7 +2386,7 @@
    "place": {
     "nia": [
      -8.0,
-     -5.4,
+     -5.9,
      0
     ]
    },
@@ -2345,7 +2478,7 @@
       -8.0,
       -0.2
      ],
-     "at": "w3"
+     "at": "w3+0.08"
     },
     {
      "who": "nia",
@@ -2366,7 +2499,9 @@
      0.5
     ]
    ],
-   "contacts": [],
+   "touch_ok": {
+    "nia~cage": "the doorway is just as wide as she is: her sleeves brush it on the way out"
+   },
    "shots": [
     {
      "at": 0,
@@ -2451,14 +2586,14 @@
      "at": "w4",
      "pos": [
       -1.0,
-      1.2,
+      0.2,
       2.6
      ],
      "color": [
       "#c65cff",
       "#ffffff"
      ],
-     "size": 4,
+     "size": 2.6,
      "sfx": "none",
      "spark": 0.016,
      "dur": 0.7,
@@ -2512,9 +2647,9 @@
      0
     ],
     "locksmith": [
-     4.2,
+     5.4,
      -0.4,
-     5
+     0
     ],
     "kai": [
      -6.4,
@@ -2533,6 +2668,14 @@
     "locksmith": [
      {
       "item": "key_coat"
+     },
+     {
+      "item": "key_coat_l",
+      "on": "Left Leg"
+     },
+     {
+      "item": "key_coat_r",
+      "on": "Right Leg"
      }
     ]
    },
@@ -2541,7 +2684,7 @@
      "who": "locksmith",
      "do": "walk",
      "to": [
-      4.6,
+      5.5,
       1.2
      ],
      "at": 0
@@ -2671,8 +2814,8 @@
      "style": "moss_bear:shadow",
      "scale": 0.95,
      "at": [
-      3.4,
-      -6.5,
+      8.4,
+      -5.5,
       0
      ],
      "show": "w2"
@@ -2682,8 +2825,8 @@
      "style": "glass_tiger:shadow",
      "scale": 0.95,
      "at": [
-      0.4,
-      -5.0,
+      -1.9,
+      -5.6,
       0
      ],
      "show": "w2+0.09"
@@ -2693,8 +2836,8 @@
      "style": "magnet_giant:shadow",
      "scale": 0.95,
      "at": [
-      7.0,
-      -7.5,
+      2.2,
+      -10.0,
       0
      ],
      "show": "w2+0.18"
@@ -2762,9 +2905,15 @@
      "who": "nia",
      "do": "pose",
      "pose": {
-      "rarm.swing": 66,
-      "rarm.twist": 48,
-      "head.nod": 10
+      "arms.raise": [
+       13,
+       13
+      ],
+      "arms.swing": [
+       -8,
+       -8
+      ],
+      "head.nod": 12
      },
      "face": "teary",
      "at": 0,
@@ -2876,8 +3025,8 @@
      0
     ],
     "locksmith": [
-     4.6,
-     1.0,
+     6.0,
+     1.4,
      0
     ],
     "kai": [
@@ -2896,6 +3045,14 @@
     "locksmith": [
      {
       "item": "key_coat"
+     },
+     {
+      "item": "key_coat_l",
+      "on": "Left Leg"
+     },
+     {
+      "item": "key_coat_r",
+      "on": "Right Leg"
      }
     ]
    },
@@ -2984,7 +3141,7 @@
      "do": "walk",
      "to": [
       -8.0,
-      -4.6
+      -4.9
      ],
      "at": "w6"
     },
@@ -3048,7 +3205,7 @@
    "place": {
     "kai": [
      -8.0,
-     -4.6,
+     -4.9,
      0
     ],
     "nia": [
