@@ -79,7 +79,7 @@ beat(t, set="key_city", place=dict({k: [x, 1.0, 0] for k, x in kids.items()}, ba
      wear={"baker": [NECK1]},
      do=[{"who": k, "do": "look", "nod": -22, "at": 0} for k in kids] +
         [{"who": k, "do": "pose", "pose": REACH, "face": "joy", "at": 0.5 + 0.12 * i, "keep": True} for i, k in enumerate(kids)] +
-        [{"who": "baker", "do": "show", "at": W(t, "turns", off=-0.06)}, {"who": "baker", "do": "shock", "at": W(t, "turns")}, {"who": "baker", "do": "turkey", "id": "bear", "at": W(t, "into")}],
+        [{"who": "baker", "do": "show", "at": W(t, "turns", off=-0.03)}, {"who": "baker", "do": "shock", "at": W(t, "turns")}, {"who": "baker", "do": "turkey", "id": "bear", "at": W(t, "into")}],
      sfx=[["whoosh", 0, 0.5], ["sparkle", 0.6, 0.6], ["sparkle", W(t, "key"), 0.4], ["thud", W(t, "one"), 0.6]],
      fireworks=[{"at": W(t, "into"), "pos": [-3.4, 7.0, 4.0], "color": ["#9dff6a", "#ffd23f"], "size": 5, "sfx": "none"}],
      life=[2, 2], seed=5,

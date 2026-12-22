@@ -59,3 +59,6 @@ Video (22 Dec 2026): the user asked for a metropolitan city with skyscrapers (se
 graphics card.
 The user then asked to go through every clip and fix anything going through objects, the ground or walls, in every session from
 now on: 115 overlaps found and fixed (kneeling, cage floor, keys, coat tails, creatures), `tools/clip_check.py` added to `check`.
+Ending, as the user asked: the cage fades slowly into the dark (`fade_out`), then a **green** key gently lights up (`fade_in`).
+Found in the last look-through: someone who appears at a cut must `show` at or after the cut, never before it, or they flash up
+for one picture (the chef's arm did).
