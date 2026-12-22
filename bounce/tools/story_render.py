@@ -30,6 +30,7 @@ ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--quality", default=None)
 ap.add_argument("--upscale", default=None, help="WxH: scale the drawn frames up (e.g. drawn at 720x1280 -> 1080x1920) "
                 "before the captions go on, so the words stay sharp; for slow computers")
+ap.add_argument("--blur", default=None, help="motion blur shutter; 0 = none (twice as fast on slow computers)")
 ap.add_argument("--segs", default=None)
 ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
@@ -67,6 +68,8 @@ if not args.only_post:
             return True
         cmd = [sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps", str(FPS),
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]
+        if args.blur is not None:
+            cmd += ["--blur", args.blur]
         if args.quality:
             cmd += ["--quality", args.quality]
         env = dict(os.environ, SEG=str(i))

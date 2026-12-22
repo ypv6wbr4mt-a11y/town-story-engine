@@ -548,7 +548,8 @@
     "verb:fall",
     "verb:drop",
     "verb:fall_back",
-    "verb:sink"
+    "verb:sink",
+    "prop:falling"
    ]
   },
   {
@@ -790,7 +791,8 @@
    "need": [
     "verb:fly",
     "verb:land",
-    "creature:firefly"
+    "creature:firefly",
+    "fx:flying"
    ]
   },
   {
@@ -1166,6 +1168,148 @@
    ],
    "need": [
     "cast:mayor"
+   ]
+  },
+  {
+   "words": [
+    "fire"
+   ],
+   "need": [
+    "fx:fire"
+   ]
+  },
+  {
+   "words": [
+    "water"
+   ],
+   "need": [
+    "fx:water"
+   ]
+  },
+  {
+   "words": [
+    "wind"
+   ],
+   "need": [
+    "fx:wind"
+   ]
+  },
+  {
+   "words": [
+    "earth"
+   ],
+   "need": [
+    "fx:earth"
+   ]
+  },
+  {
+   "words": [
+    "lightning"
+   ],
+   "need": [
+    "fx:lightning"
+   ]
+  },
+  {
+   "words": [
+    "element",
+    "elements"
+   ],
+   "need": [
+    "fx"
+   ]
+  },
+  {
+   "words": [
+    "stone"
+   ],
+   "need": [
+    "prop:stone"
+   ]
+  },
+  {
+   "words": [
+    "tower"
+   ],
+   "need": [
+    "prop:tower"
+   ]
+  },
+  {
+   "words": [
+    "pipe",
+    "pipes"
+   ],
+   "need": [
+    "set:stone_cavern"
+   ]
+  },
+  {
+   "words": [
+    "chair"
+   ],
+   "need": [
+    "set:stone_cavern",
+    "set:map_room",
+    "set:dining_room"
+   ]
+  },
+  {
+   "words": [
+    "guards",
+    "guard"
+   ],
+   "need": [
+    "wear:mask"
+   ]
+  },
+  {
+   "words": [
+    "suki"
+   ],
+   "need": [
+    "cast:suki"
+   ]
+  },
+  {
+   "words": [
+    "kai"
+   ],
+   "need": [
+    "cast:kai"
+   ]
+  },
+  {
+   "words": [
+    "goro"
+   ],
+   "need": [
+    "cast:mayor"
+   ]
+  },
+  {
+   "words": [
+    "cell"
+   ],
+   "need": [
+    "set:element_cell"
+   ]
+  },
+  {
+   "words": [
+    "flame"
+   ],
+   "need": [
+    "fx:dark"
+   ]
+  },
+  {
+   "words": [
+    "cracked",
+    "crack"
+   ],
+   "need": [
+    "model:stone"
    ]
   }
  ]

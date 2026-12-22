@@ -129,7 +129,8 @@ def frames_of(t0, t1):
 def _at(b, v, T0):
     """'wN[+-x]' or seconds-from-beat-start -> segment-local seconds."""
     if isinstance(v, (int, float)):
-        return max(0.0, b["_t0"] - T0 + v)
+        r = max(0.0, b["_t0"] - T0 + v)
+        return 0.0 if v == 0 and r < 0.03 else r      # frame rounding: 0 means the very first frame
     m = re.match(r"w(\d+)\s*([+-]\s*[\d.]+)?$", str(v).strip())
     if not m:
         return max(0.0, b["_t0"] - T0)
@@ -526,6 +527,33 @@ def add_timers(S, b, at, actors, dur, plan):
                             yaw=tx.get("yaw", 0.0), emit=tx.get("emit", 6.0), vis=vis, panel=tx.get("panel")))
 
 
+# ------------------------------------------------------------------ element powers (render/elements.py, 2026-12-22)
+
+FX_SFX = {"fire": "whoosh", "water": "whoosh", "wind": "whoosh", "earth": "hit_soft", "lightning": "ui_glitch", "dark": "whoosh"}
+
+
+def add_fx(S, b, at, dur):
+    """beat "fx" and "wear": see render/elements.py for the format. "sfx": name | false, "gain"."""
+    S.fx = []
+    for e in b.get("fx", []):
+        e = dict(e)
+        t0 = at(e.pop("at", 0.0))
+        t1 = at(e.pop("until")) if "until" in e else dur
+        if e.get("path"):
+            e["path"] = [[at(k[0])] + list(k[1:]) for k in e["path"]]
+            t0, t1 = max(t0, e["path"][0][0]), min(t1, e.pop("end", None) or (e["path"][-1][0] if not e.get("stay") else dur))
+        snd = e.pop("sfx", None)
+        gain = e.pop("gain", 0.35)
+        if snd is None and e["mode"] in ("stream", "pillar", "aura"):
+            snd = FX_SFX.get(e.get("el", "fire"))
+        if snd is None and e["mode"] in ("burst", "debris"):
+            snd = "metal_heavy" if e["mode"] == "burst" else "hit_soft"
+        if snd:
+            S.effect(t0, "sfx", name=snd, gain=gain)
+        S.fx.append(dict(e, t0=t0, t1=t1))
+    S.wear = [dict(w, show=at(w["show"]) if "show" in w else 0.0) for w in b.get("wear", [])]
+
+
 # ------------------------------------------------------------------ build one beat
 
 def build_beat(plan, i):
@@ -619,7 +647,7 @@ def build_beat(plan, i):
         elif verb == "hop":
             J.hop(a, t, scene=S)
         elif verb == "pose":
-            A.pose(a, t, d["pose"], face=d.get("face"))
+            A.pose(a, t - 0.6 if d.get("pre") else t, d["pose"], face=d.get("face"))   # "pre": already posed at the cut
             reactions.append((t, a))
         elif verb == "look":
             A.look(a, t, turn=d.get("turn", 0.0), nod=d.get("nod", 0.0))
@@ -707,7 +735,7 @@ def build_beat(plan, i):
             else:
                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False
-            done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
+            done = SI.sit(a, t - 1.2 if d.get("pre") else t, seat=st_, scene=S, face=d.get("face"))
             if on.startswith("swing"):
                 done = U.hold_ropes(a, done)
             SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
@@ -961,6 +989,7 @@ def build_beat(plan, i):
     for ev in b.get("sfx", []):                      # [name, at, gain] or [name, at, gain, seconds] (cut short, faded)
         S.effect(at(ev[1]), "sfx", name=ev[0], gain=ev[2], dur=ev[3] if len(ev) > 3 else None)
     add_timers(S, b, at, actors, dur, plan)
+    add_fx(S, b, at, dur)
     # shots
     group = list(actors.values())
     if b.get("shots"):

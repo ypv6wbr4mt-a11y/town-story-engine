@@ -176,7 +176,7 @@ def _shot_problems(S, t, cam, subj, others):
             out.append("INSIDE: the camera is inside %s" % name)
         else:
             u = _seg_box(p, head, lo, hi)
-            if u is not None and 0.02 < u < 0.9:
+            if u is not None and 0.02 < u < 0.9 and not name.startswith("bars"):      # prison bars: you see through them
                 out.append("BLOCK: %s is between the lens and %s" % (name, subj.name))
     return out
 
