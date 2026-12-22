@@ -692,6 +692,7 @@ class Scene:
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
                     held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
                     timers={a.name: a.timers for a in self.actors if getattr(a, "timers", None)},
+                    no_hole=[a.name for a in self.actors if getattr(a, "no_hole", False)],
                     worn={a.name: a.worn for a in self.actors if getattr(a, "worn", None)},
                     texts=getattr(self, "texts", []))
 

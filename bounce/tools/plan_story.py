@@ -189,6 +189,7 @@ def backwards(a, s, e, dist):
 
 def kneel(a, s, e=None, depth=1.0, dur=0.22):
     """One knee down: the whole body drops `depth` studs, one leg forward, one back (R6 legs have no knees)."""
+    a.no_hole = True
     @a.layer
     def fn(actor, t):
         u = max(0.0, min(1.0, (t - s) / dur))
@@ -853,7 +854,7 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="whoosh", gain=0.4)
             reactions.append((t, a))
         elif verb == "kneel":                        # down on one knee (or crouching to hide); "until" = stands up again
-            kneel(a, t, at(d["until"]) if "until" in d else None, d.get("depth", 1.0))
+            kneel(a, t - (1.0 if d.get("already") else 0.0), at(d["until"]) if "until" in d else None, d.get("depth", 1.0))
             S.effect(t + 0.1, "sfx", name=d.get("sfx", "hit_soft"), gain=0.5)
             reactions.append((t, a))
         elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob

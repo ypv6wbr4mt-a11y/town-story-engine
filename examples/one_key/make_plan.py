@@ -44,7 +44,7 @@ beat(t, set="key_tower", place={"kai": [4.5, 3.0, 0]},
      turkeys=[{"id": "s1", "style": "moss_bear:shadow", "scale": 1.15, "at": [9.5, -3.5, 0], "walk": [[0, 6.0, -0.8]], "speed": 9, "hide": W(t, "either")},
               {"id": "s2", "style": "storm_jelly:shadow", "scale": 1.0, "at": [0.5, -4.0, 0], "walk": [[0.35, 2.4, -1.0]], "speed": 9, "show": 0.3, "hide": W(t, "hero")},
               {"id": "s3", "style": "magnet_giant:shadow", "scale": 1.05, "at": [8.0, -5.0, 0], "walk": [[W(t, "either"), 5.5, -1.8]], "speed": 9, "show": W(t, "either"), "hide": W(t, "or")},
-              {"id": "s4", "style": "glass_tiger:shadow", "scale": 1.4, "at": [0.0, -5.0, 0], "walk": [[W(t, "hero"), 1.8, -0.5]], "speed": 10, "show": W(t, "hero")},
+              {"id": "s4", "style": "glass_tiger:shadow", "scale": 1.4, "at": [0.0, -5.0, 0], "walk": [[W(t, "hero"), 0.9, -3.6]], "speed": 10, "show": W(t, "hero")},
               {"id": "s5", "style": "paper_moth:shadow", "scale": 1.3, "at": [9.0, -3.5, 0], "hover": 0.4, "z": 1.5, "walk": [[W(t, "or"), 7.4, -0.8]], "speed": 7, "show": W(t, "or")}],
      do=[{"who": "kai", "do": "face", "face": "worried", "at": 0},
          {"who": "kai", "do": "shock", "at": W(t, "either")},
@@ -68,7 +68,7 @@ t = "At ten, everyone gets a key that turns them into one alien."
 kids = {"red": -3.5, "zoe": 0.0, "theo": 3.5}
 REACH = {"rarm.swing": 165, "larm.swing": 20, "head.nod": -16}
 fall = [dict(prop="key_gold", name="key", pos=[x, 3.6, 3], scale=1.1,
-             path=[[0, x, 3.4, 0, 17 + 2 * i, 0], [0.75 + 0.12 * i, x, 3.4, 420, 3.6, 0], [2.7, x, 3.4, 520, 3.4, 0]]) for i, x in enumerate(kids.values())]
+             path=[[0, x + 1.5, 1.4, 0, 17 + 2 * i, 0], [0.75 + 0.12 * i, x + 1.5, 1.4, 360, 5.6, 0], [2.7, x + 1.5, 1.4, 380, 5.5, 0]]) for i, x in enumerate(kids.values())]
 beat(t, set="key_city", place=dict({k: [x, 1.0, 0] for k, x in kids.items()}, baker=[-6.6, 6.6, 0]),
      props=fall,
      frames=[{"name": "line", "pos": [0, 1.0, 0], "size": [8.6, 2, 7.0]}],
@@ -129,16 +129,15 @@ run = {"red": [-6, 2.5, -12, 12], "zoe": [6, 3.0, 12, 12]}
 beat(t, set="key_city", look="purple_storm", place=dict({"locksmith": [0.0, -4.0, 0]}, **{k: [v[0], v[1], 0] for k, v in run.items()}),
      wear={"locksmith": COAT, "red": [dict(NECK1, hide=W(t, "steal"))], "zoe": [dict(NECK1, hide=W(t, "steal"))]},
      flying={"locksmith": 14},
-     props=[{"prop": "key_swarm", "name": "stolen keys", "pos": [-9, 4, 3], "show": W(t, "steal"), "path": [[W(t, "steal"), -10, 5, 0, 1.0, 0], [W(t, "town"), -1.6, -2.5, 80, 4.5, 0]]},
-            {"prop": "key_swarm", "name": "stolen keys 2", "pos": [9, 4, 3], "show": W(t, "steal", off=0.15), "path": [[W(t, "steal", off=0.15), 10, 4, 0, 2.0, 0], [W(t, "town", off=0.1), 1.6, -2.5, -80, 4.5, 0]]}],
+     props=[{"prop": "key_swarm", "name": "stolen keys", "pos": [-9, 4, 3], "show": W(t, "steal"), "path": [[W(t, "steal"), -10, 5, 0, 1.0, 0], [W(t, "town"), -4.2, -4.5, 80, 1.6, 0]]},
+            {"prop": "key_swarm", "name": "stolen keys 2", "pos": [9, 4, 3], "show": W(t, "steal", off=0.15), "path": [[W(t, "steal", off=0.15), 10, 4, 0, 2.0, 0], [W(t, "town", off=0.1), 4.2, -4.5, -80, 2.2, 0]]}],
      do=[{"who": "locksmith", "do": "face", "face": "smug", "at": 0}, {"who": "locksmith", "do": "land", "at": 0.05, "dur": 0.4},
          {"who": "locksmith", "do": "kneel", "at": 0.35, "until": 0.7, "sfx": "metal_heavy"},
          {"who": "locksmith", "do": "pose", "pose": {"arms.swing": (60, 60), "arms.raise": (58, 58), "head.nod": -6}, "face": "grin", "at": W(t, "steal", off=-0.1), "keep": True}] +
         [{"who": k, "do": "run", "to": [v[2], v[3]], "at": 0.35} for k, v in run.items()] + [{"who": k, "do": "face", "face": "terror", "at": 0} for k in run],
      sfx=[["whoosh", 0, 0.7], ["thud", 0.4, 1.0], ["coins", W(t, "steal"), 0.5], ["whoosh", W(t, "every"), 0.6], ["coins", W(t, "town"), 0.4]],
-     fireworks=[{"at": 0.42, "pos": [0, -3.0, 0.8], "color": ["#c65cff", "#ffd23f"], "size": 7, "sfx": "none"}],
      life=[0, 3],
-     shots=[shot(0, "locksmith", 0.36, "ground", 0, amount=0.2, kick=0.42, pose_at=0.75), shot(W(t, "steal", off=-0.1), "locksmith", "medium", "chest", -14, move="pull", amount=0.25)])
+     shots=[shot(0, "locksmith", 0.36, "ground", 0, amount=0.2, kick=0.42, pose_at=0.75), shot(W(t, "steal", off=-0.1), "locksmith", 0.4, "chest", 0, move="pull", amount=0.25)])
 
 # 8 hiding behind the bin; he drops in right behind
 t = "Wherever I hid, he found me."
@@ -191,7 +190,7 @@ beat(t, set="key_tower", place={"locksmith": [6.5, -3.0, 35], "nia": [-8.0, -5.4
 t = "'Give me the key, or you'll never see her again.'"
 beat(t, set="key_tower", not_shown={"give": "he only demands it here; Kai gives it up two lines later"}, place={"locksmith": [2.6, -1.6, 10], "kai": [6.6, 1.4, 95], "nia": [-8.0, -4.6, -10]},
      wear={"locksmith": COAT, "kai": [NECK4], "nia": [DULL]}, frames=[CAGE], props=[door((0, SHUT))],
-     do=[{"who": "locksmith", "do": "kneel", "at": -0.5, "until": W(t, "or", off=0.1), "sfx": "cloth"},
+     do=[{"who": "locksmith", "do": "kneel", "at": 0, "already": True, "until": W(t, "or", off=0.1), "sfx": "cloth"},
          {"who": "locksmith", "do": "pose", "pose": MENACE, "face": "angry", "at": 0.02, "keep": True},
          {"who": "locksmith", "do": "face", "face": "smug", "at": W(t, "key")},
          {"who": "nia", "do": "pose", "pose": BARS, "face": "cry", "at": 0, "keep": True}, {"who": "kai", "do": "face", "face": "shock", "at": 0}],
