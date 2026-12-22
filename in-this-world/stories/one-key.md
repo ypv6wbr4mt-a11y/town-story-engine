@@ -50,3 +50,6 @@ Voice at the usual 1.3x with no added gaps; music `one_key_story_music_v4.mp3` m
 Version 5 (22 Dec 2026): v4 was too fast. Fresh takes at a natural pace (ElevenLabs speed 1.03, stability 0.4, style 0.3, no tempo
 speed-up; Nia 0.97), short pauses at scene changes, exactly 60 s. Music `one_key_story_music_v5.mp3`, MUSIC_DB=20. Full mix:
 `one_key_story_audio_v5.mp3`. Waiting for the user's OK to render.
+
+Version 6 (22 Dec 2026): the user did not like v5. Back to the v4 take, slowed slightly (1.18x instead of 1.3x), nothing else changed:
+no added gaps, MUSIC_DB=20, music `one_key_story_music_v6.mp3`. Full mix: `one_key_story_audio_v6.mp3`. Waiting for the OK to render.
