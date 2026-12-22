@@ -42,3 +42,7 @@ The sung song and `one_key_story_score.mp3` are not used. Still waiting for the 
 
 Version 3 (22 Dec 2026): the user said no looping. Two choices sent, waiting for a pick: `one_key_story_music_v3_keeps_going.mp3`
 (same calm opening, new music carries on, no drums) or `..._plays_once.mp3` (stops at 16 s, voices carry on). v2 (looped) is out.
+
+Version 4 (22 Dec 2026): the user picked "keeps going", then asked for quieter music, no gaps and a faster narrator.
+Voice at the usual 1.3x with no added gaps; music `one_key_story_music_v4.mp3` mixed with MUSIC_DB=20 (was 13). Shorter than the first
+60-70 s target because of this. Full mix: `one_key_story_audio_v4.mp3`. Waiting for the user's OK to render.
