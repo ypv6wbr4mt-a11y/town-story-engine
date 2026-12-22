@@ -10,7 +10,7 @@ SOFT = "soft" in sys.argv[4:]          # the gentle version: no chorus to line u
 tm = json.load(open(clip + "/timings.json")); BAR = 240 / 104; UNDER = 12
 k = [i for i, w in enumerate(tm["words"]) if w == "Stone."][-1]
 delay = 16 * BAR - tm["times"][k][1] - .08
-delay = BAR if SOFT else delay
+delay = 0.0 if SOFT else delay                  # gentle version: he talks from the very first moment
 end = delay + tm["duration"]
 n = len(m) if SOFT else int((20 * BAR + 2.6) * sr); m = m[:n].copy()
 voice = np.zeros(n); i = int(delay * sr); voice[i:i + len(v)] = v[:n - i]
