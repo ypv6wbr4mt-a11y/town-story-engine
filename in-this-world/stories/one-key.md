@@ -35,3 +35,7 @@ ENDING: Nia: "You got every alien, Kai. I got one. And you never even asked whic
 She stands beside the Locksmith. The cage door shuts, with Kai inside.
 "In this town, you're either a hero or a villain. I spent so long protecting her, I never asked which one she was."
 Cut to black. In the dark, a new key starts to glow.
+
+Music choice (22 Dec 2026): the user picked the no-singing theme, first 16 s only (`assets/music/one_key_theme_16s.mp3`).
+Under the video use `one_key_story_music_v2.mp3` (that opening repeated on the beat, silent after the key drops) as audio/music.wav.
+The sung song and `one_key_story_score.mp3` are not used. Still waiting for the user's OK to render.
