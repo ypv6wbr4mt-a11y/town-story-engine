@@ -1,0 +1,106 @@
+{
+ "beats": [
+  {
+   "text": "In this town, everyone has an element."
+  },
+  {
+   "text": "Fire, water, wind, earth or lightning."
+  },
+  {
+   "text": "But you're only allowed one."
+  },
+  {
+   "text": "When you turn ten, you touch the Stone, and it shows your element."
+  },
+  {
+   "text": "If it shows two, Mayor Goro says you're cursed."
+  },
+  {
+   "text": "And you're never seen again."
+  },
+  {
+   "text": "I got fire."
+  },
+  {
+   "text": "But when I touched it, the Stone cracked."
+  },
+  {
+   "text": "I never told anyone."
+  },
+  {
+   "text": "Then a tower fell on my sister, Suki."
+  },
+  {
+   "text": "I saved her with lightning."
+  },
+  {
+   "text": "And the whole town saw."
+  },
+  {
+   "text": "They thought I had two elements."
+  },
+  {
+   "text": "I had all five."
+  },
+  {
+   "text": "I hid under the Stone."
+  },
+  {
+   "text": "That's where I found the pipes."
+  },
+  {
+   "text": "And Mayor Goro."
+  },
+  {
+   "text": "The Stone never showed us our element."
+  },
+  {
+   "text": "We're all born with five."
+  },
+  {
+   "text": "It steals the other four."
+  },
+  {
+   "text": "And I've been collecting them for 100 years."
+  },
+  {
+   "text": "I couldn't beat him."
+  },
+  {
+   "text": "So I broke the Stone."
+  },
+  {
+   "text": "Now, in this town, everyone has every element."
+  },
+  {
+   "text": "But there was never supposed to be a sixth."
+  }
+ ],
+ "vo_gaps": {
+  "1": 0.45,
+  "2": 0.7,
+  "3": 0.7,
+  "4": 0.45,
+  "5": 0.6,
+  "6": 0.9,
+  "7": 0.45,
+  "8": 0.45,
+  "9": 0.8,
+  "10": 0.45,
+  "11": 0.6,
+  "12": 0.8,
+  "13": 0.8,
+  "14": 1.0,
+  "15": 0.45,
+  "16": 0.8,
+  "17": 1.0,
+  "18": 0.45,
+  "19": 0.7,
+  "20": 0.9,
+  "21": 1.0,
+  "22": 0.8,
+  "23": 1.1,
+  "24": 1.2
+ },
+ "vo_tail": 0.5
+}
