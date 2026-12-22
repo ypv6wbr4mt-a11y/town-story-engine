@@ -124,4 +124,5 @@ def give(giver, taker, t, item, hold_from=None, hold_to=None):
     giver.move(t - 0.4, 0.3, reach, ease="smooth")
     taker.move(t - 0.2, 0.25, reach, ease="smooth")
     giver.move(t + 0.3, 0.35, {"rarm.swing": 0.0, "rarm.raise": 0.0}, ease="smooth")
+    taker.move(t + 0.45, 0.35, {"rarm.swing": 25.0, "rarm.raise": 0.0}, ease="smooth")   # taker lowers the gift
     return t + 0.65

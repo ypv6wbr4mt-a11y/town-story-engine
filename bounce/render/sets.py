@@ -89,6 +89,21 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["neon"] = dict(          # neon city at night (time_is_money): blue-purple sky, coloured neon carries the light
+    exposure=0.15, sat=1.12, contrast=0.06, lift=(0.01, 0.0, 0.02),
+    bloom=0.85, bloom_threshold=0.75, bloom_size=0.65,
+    haze=dict(color="#2b1f5e", start=45.0, scale=140.0, max=0.75),
+    dof=((18.0, 1.0), (10.0, 4.5), (5.5, 8.0)),
+    sun=dict(energy=1.3, elev=48.0, az=30.0, color="#b9b4ff", angle=3.0),
+    ambient=dict(color="#7a6fe0", strength=0.62), night=True, lights=1.0,
+    sky=[(0.0, "#4a2a7a"), (0.05, "#33236e"), (0.22, "#1d1a55"), (0.55, "#110f3a"), (1.0, "#080822")])
+LOOKS["neon_room"] = dict(     # inside at night: dim warm lamp, neon spill through the window, faces still readable
+    exposure=0.2, sat=1.1, contrast=0.05, lift=(0.01, 0.0, 0.02),
+    bloom=0.75, bloom_threshold=0.78, bloom_size=0.6, haze=None,
+    dof=((16.0, 1.0), (10.0, 4.0), (5.5, 7.0)),
+    sun=dict(energy=0.0, elev=40.0, az=30.0, color="#b9b4ff", angle=4.0, shadow=False),
+    ambient=dict(color="#8579e6", strength=0.75), night=True, lights=1.0,
+    sky=[(0.0, "#4a2a7a"), (0.05, "#33236e"), (0.22, "#1d1a55"), (0.55, "#110f3a"), (1.0, "#080822")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -553,7 +568,7 @@ def sky(scene, kind, lk):
     L(py, comb.inputs["Y"])
     dome = comb.outputs[0]
     if kind == "night":
-        col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
+        col = ramp(z, lk.get("sky") or [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
         # big sparse grey 4-point stars + a few small dots
         rot = nt.nodes.new("ShaderNodeVectorRotate")
         rot.rotation_type = "Z_AXIS"
@@ -1393,6 +1408,65 @@ def build_effects(data):
                     ob.scale = (s, s, s * 0.8)
                     ob.keyframe_insert("location", frame=f)
                     ob.keyframe_insert("scale", frame=f)
+        elif kind == "fireworks":         # a burst of glowing sparks in the sky: {"pos", "color", "size", "n", "dur"}
+            n, size = e.get("n", 40), e.get("size", 12.0)
+            dur = max(6, int(round(e.get("dur", 1.5) * fps)))
+            cols = e.get("color")
+            cols = cols if isinstance(cols, list) else [cols or "#ff4fd8"]
+            fmats = [emit_mat("firework_%s" % c, c, 14.0) for c in cols]
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1)
+            src = bpy.context.object
+            me = src.data
+            bpy.data.objects.remove(src)
+            g = e.get("gravity", 0.35) * size
+            for i in range(n):
+                ob = _link(bpy.data.objects.new("firework", me.copy()))
+                ob.data.materials.append(fmats[i % len(fmats)])
+                ob.visible_shadow = False
+                # even spread over a sphere (golden spiral) with a little jitter
+                zz = 1 - 2 * (i + 0.5) / n
+                rr = math.sqrt(max(0.0, 1 - zz * zz))
+                th = i * 2.399963 + rng.uniform(-0.1, 0.1)
+                v = Vector((rr * math.cos(th), rr * math.sin(th), zz)) * size * rng.uniform(0.85, 1.1)
+                p0 = Vector(e["pos"])
+                rad = e.get("spark", 0.06) * size
+                _key_life(ob, f0, f0 + dur)
+                for f in range(f0, f0 + dur + 1, 2):
+                    u = (f - f0) / dur
+                    ob.location = p0 + v * _ease_out(min(1.0, u * 1.4)) - Vector((0, 0, g * u * u))
+                    s_ = rad * (1.0 if u < 0.55 else max(0.0, 1 - (u - 0.55) / 0.45))
+                    ob.scale = (s_, s_, s_)
+                    ob.keyframe_insert("location", frame=f)
+                    ob.keyframe_insert("scale", frame=f)
+        elif kind == "confetti":          # paper bits fluttering down: {"area": [x0, y0, x1, y1], "z", "n", "dur", "colors"}
+            x0, y0, x1, y1 = e["area"]
+            n, top = e.get("n", 120), e.get("z", 14.0)
+            dur = max(8, int(round(e.get("dur", 3.0) * fps)))
+            cols = e.get("colors") or ["#ff4fd8", "#22e5ff", "#b56cff", "#ffd23f", "#7cff6b", "#ffffff"]
+            cmats = [emit_mat("confetti_%s" % c, c, 2.5) for c in cols]
+            bpy.ops.mesh.primitive_plane_add(size=1)
+            src = bpy.context.object
+            me = src.data
+            bpy.data.objects.remove(src)
+            for i in range(n):
+                ob = _link(bpy.data.objects.new("confetti", me.copy()))
+                ob.data.materials.append(cmats[i % len(cmats)])
+                ob.visible_shadow = False
+                ob.scale = (0.32, 0.18, 1.0)
+                start = f0 + rng.randint(0, max(1, dur // 3))
+                life = int(dur * rng.uniform(0.7, 1.0))
+                px, py = rng.uniform(x0, x1), rng.uniform(y0, y1)
+                z0 = top + rng.uniform(-2.0, 3.0)
+                sway, ph = rng.uniform(0.4, 1.1), rng.uniform(0, 6.28)
+                spin = Vector((rng.uniform(4, 9), rng.uniform(3, 8), rng.uniform(1, 4)))
+                _key_life(ob, start, start + life)
+                for f in range(start, start + life + 1, 2):
+                    u = (f - start) / life
+                    tt = (f - start) / fps
+                    ob.location = (px + sway * math.sin(ph + tt * 3.1), py + sway * math.cos(ph + tt * 2.3), z0 - (z0 - 0.05) * u)
+                    ob.rotation_euler = (spin.x * tt + ph, spin.y * tt, spin.z * tt)
+                    ob.keyframe_insert("location", frame=f)
+                    ob.keyframe_insert("rotation_euler", frame=f)
         elif kind == "sparkle":
             n = e.get("n", 1)
             area = e.get("area", 0.0)
