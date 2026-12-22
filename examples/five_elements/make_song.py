@@ -30,9 +30,10 @@ L = [
 CH = "Bb C Am Dm Dm Bb F C Gm Dm Bb A Gm Am Bb A Bb C Am Dm Bb C A Dm Bb C Am Dm Bb C A Dm Dm Gm Bb Dm".split()
 SOFT = "soft" in sys.argv[2:]
 if SOFT:                                    # bars 0-7 as in the full song, then the same two parts flow on, and a last chord
-    CH = CH[:8] * 2 + CH[:4] + ["Dm"]; L = [L[0], L[1], (12, L[0][1]), (14, L[1][1])]
+    NB = 8 * int((sys.argv[sys.argv.index("soft") + 1:] or [2])[0]) + 4             # "soft 4" = four times round
+    CH = CH[:8] * (NB // 8) + CH[:4] + ["Dm"]; L = [(b, L[k][1]) for q in range(0, NB - 4, 8) for b, k in ((q + 4, 0), (q + 6, 1))]
 ROOT = dict(A=45, F=41, G=43, C=48, D=50, B=46); hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-N = int(((21 if SOFT else 36) * BAR + 3) * SR)
+N = int(((NB + 1 if SOFT else 36) * BAR + 3) * SR)
 
 def filt(x, f, kind, o=2): return sosfilt(butter(o, f, kind, fs=SR, output="sos"), x)
 def saw(f, n, det=0): p = (np.arange(n) * f * 2 ** (det / 1200) / SR + rng.random()) % 1; return 2 * p - 1
@@ -72,7 +73,7 @@ def band():
         r = ROOT[c[0]]; tri = [0, 3 if c.endswith("m") else 4, 7]; r += (-2 if c == "Bb" and ROOT["B"] == 48 else 0); t0 = b * BAR
         lo = r - 12 if r >= 46 else r                                       # bass root
         sec = "intro" if b < 4 else "v1" if b < 8 else "v2" if b < 12 else "pre" if b < 16 else "chorus" if b < 32 else "outro"
-        if SOFT: sec = "outro" if b == 20 else "intro" if b % 8 < 4 else "v1"
+        if SOFT: sec = "outro" if b == NB else "intro" if b % 8 < 4 else "v1"
         full = sec == "chorus"; v = {"intro": .7, "v1": .75, "v2": .85, "pre": .95, "chorus": .8, "outro": .6}[sec]
         up = [r + 12 + k for k in tri] + [r + 24]
         for e in range(4 if sec == "outro" else 8):                          # rolling piano
@@ -100,7 +101,7 @@ def band():
         if b == 15 and not SOFT: [add(T["taiko"], tk, t0 + e * B / 2, .4 + .08 * e) for e in range(8)]; [add(T["sn"], sn, t0 + (2 + e / 4) * B, .1 * e + .1) for e in range(8)]
         if b in (0, 32): add(T["taiko"], tk, t0, .8)
     hook = [(74, .5), (76, .5), (77, 1.5), (74, .5), (72, 1), (72, 1), (76, 1), (72, 2), (72, .5), (72, .5), (76, 1.5), (72, .5), (69, .5), (72, .5), (74, 4)]
-    for start in ((0, 8, 16) if SOFT else (0,)):
+    for start in (range(0, NB, 8) if SOFT else (0,)):
         tt = start * BAR
         for m, d in hook: add(T["flute"], flute(m, d * B * .98), tt); tt += d * B
     for m, a, d in () if SOFT else ((81, 23, 1), (84, 23.25, 1), (86, 23.5, 2), (81, 31, 1), (84, 31.25, 1), (86, 31.5, 2), (74, 33.25, 1), (72, 33.5, 2)): add(T["flute"], flute(m, d * B), a * BAR, .7)
