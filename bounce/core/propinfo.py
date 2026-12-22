@@ -103,6 +103,7 @@ PROPS = {
     "key_gold":     dict(size=(1.0, 0.25, 2.0), hand=True),
     "key_multi":    dict(size=(1.0, 0.25, 2.0), hand=True),
     "key_purple":   dict(size=(1.0, 0.25, 2.0), hand=True),
+    "key_green":    dict(size=(1.0, 0.25, 2.0), hand=True),
     "key_swarm":    dict(size=(7.0, 2.5, 5.5)),
     "cage_door":    dict(size=(4.2, 0.3, 7.6)),
     "bracelet":     dict(size=(1.9, 1.9, 0.4)),

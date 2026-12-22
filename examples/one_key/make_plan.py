@@ -298,7 +298,7 @@ beat(t, set="key_tower", place={"kai": [-8.0, -4.9, 0], "nia": [-2.0, 3.4, 60]},
 
 # 22 cut to black: a new key starts to glow
 beat("", set="key_void", after=0.12, dur=1.4, place={},
-     props=[dict(prop="key_purple", name="new key", pos=[0, 0, 1.0], scale=1.0, show=0.45, path=[[0, 0, 0, -50, 1.0, 0], [1.5, 0, 0, 20, 1.5, 0]])],
+     props=[dict(prop="key_green", name="new key", pos=[0, 0, 1.0], scale=1.0, show=0.45, path=[[0, 0, 0, -50, 1.0, 0], [1.5, 0, 0, 20, 1.5, 0]])],
      frames=[{"name": "dark", "pos": [0, 0, 0.6], "size": [2.4, 1, 3.2]}],
      do=[{"do": "sfx", "name": "rise", "gain": 0.4, "at": 0.35}, {"do": "sfx", "name": "sparkle", "gain": 0.6, "at": 0.5}], life=[0, 0],
      shots=[shot(0, "prop:dark", 0.4, "chest", 0, amount=0.3)])

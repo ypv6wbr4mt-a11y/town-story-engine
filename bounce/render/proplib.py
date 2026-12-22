@@ -949,6 +949,11 @@ def key_purple(k):
 COAT = "#2a1648"
 
 
+def key_green(k):
+    """The unknown new key of the last shot (the user's pick: green)."""
+    _key(k, "#0fd60a", emit=2.2, gem="#e9ffd9")
+
+
 def _coat_keys(k, x0, rows):
     """Small stolen keys sewn on the coat: two columns round x0, rows [(z, colour row)]."""
     cols = (GOLD, "#ffe08a", "#ff9b2f", GOLD)
@@ -1041,7 +1046,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "coin coin_pile coin_burst coin_cart ledger ledger_open stink_bomb stink_cloud trash_can statue statue_mustache "
     "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car "
-    "key_gold key_multi key_neck1 key_neck2 key_neck3 key_neck4 key_neck_dull key_neck_purple key_purple key_coat key_coat_l key_coat_r key_swarm "
+    "key_gold key_multi key_neck1 key_neck2 key_neck3 key_neck4 key_neck_dull key_neck_purple key_purple key_green key_coat key_coat_l key_coat_r key_swarm "
     "cage_door bracelet broken_door").split()}
 
 
