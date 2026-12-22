@@ -1,0 +1,9 @@
+{
+  "use": "outside the Time Bank: glass skyscraper with a neon TIME BANK sign, its doors, the plaza in front, at night",
+  "look": "neon",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-10, -19, 10, 8],
+  "lanes": [[-60, 10.0, 60, 10.0], [-60, -14.0, -16, -14.0]],
+  "spots": [[-16, -6, 40], [16, -8, -40], [-18, 6, 110]]
+}

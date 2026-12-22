@@ -76,6 +76,12 @@ def _evidence(b):
             ev.add("creature:bug")
     if b.get("bus") is not None:
         ev.add("bus")
+    if b.get("timers"):                                  # glowing wrist timers (time_is_money)
+        ev.add("timer")
+    for fr in b.get("frames", []):                       # an invisible framing box names what it frames
+        ev.add("prop:" + fr["name"].lower())
+    for who in b.get("place", {}):
+        ev.add("cast:" + who)
     life = b.get("life", [0, 0])
     if b.get("followers") or (life and sum(life) >= 6):
         ev.add("crowd")
