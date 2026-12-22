@@ -294,11 +294,12 @@ beat(t, set="key_tower", place={"kai": [-8.0, -4.9, 0], "nia": [-2.0, 3.4, 60]},
      do=[{"who": "kai", "do": "pose", "pose": BARS, "face": "sad", "at": 0, "keep": True}, {"who": "kai", "do": "face", "face": "teary", "at": W(t, "never")},
          {"who": "kai", "do": "look", "nod": 20, "at": W(t, "which")}, {"who": "nia", "do": "face", "face": "smug", "at": 0},
          {"who": "nia", "do": "walk", "to": [4.0, 6.0], "at": W(t, "long")}],
-     shots=[shot(0, "kai", "close", "chest", 0, amount=0.2), shot(W(t, "i", 2, off=-0.08), "prop:cage", 0.6, "chest", 0, move="pull", amount=0.35)])
+     shots=[shot(0, "kai", "close", "chest", 0, amount=0.2), shot(W(t, "i", 2, off=-0.08), "prop:cage", 0.6, "chest", 0, move="pull", amount=0.35)],
+     fade_out=1.0)
 
 # 22 cut to black: a new key starts to glow
-beat("", set="key_void", after=0.12, dur=1.4, place={},
-     props=[dict(prop="key_green", name="new key", pos=[0, 0, 1.0], scale=1.0, show=0.45, path=[[0, 0, 0, -50, 1.0, 0], [1.5, 0, 0, 20, 1.5, 0]])],
+beat("", set="key_void", after=0.12, dur=1.4, fade_in=[0.15, 0.6], place={},
+     props=[dict(prop="key_green", name="new key", pos=[0, 0, 1.0], scale=1.0, show=0.1, path=[[0, 0, 0, -50, 1.0, 0], [1.5, 0, 0, 20, 1.5, 0]])],
      frames=[{"name": "dark", "pos": [0, 0, 0.6], "size": [2.4, 1, 3.2]}],
      do=[{"do": "sfx", "name": "rise", "gain": 0.4, "at": 0.35}, {"do": "sfx", "name": "sparkle", "gain": 0.6, "at": 0.5}], life=[0, 0],
      shots=[shot(0, "prop:dark", 0.4, "chest", 0, amount=0.3)])

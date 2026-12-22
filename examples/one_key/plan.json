@@ -3323,13 +3323,18 @@
      "move": "pull",
      "amount": 0.35
     }
-   ]
+   ],
+   "fade_out": 1.0
   },
   {
    "text": "",
    "set": "key_void",
    "after": 0.12,
    "dur": 1.4,
+   "fade_in": [
+    0.15,
+    0.6
+   ],
    "place": {},
    "props": [
     {
@@ -3341,7 +3346,7 @@
       1.0
      ],
      "scale": 1.0,
-     "show": 0.45,
+     "show": 0.1,
      "path": [
       [
        0,
