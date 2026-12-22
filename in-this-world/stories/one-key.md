@@ -39,3 +39,6 @@ Cut to black. In the dark, a new key starts to glow.
 Music choice (22 Dec 2026): the user picked the no-singing theme, first 16 s only (`assets/music/one_key_theme_16s.mp3`).
 Under the video use `one_key_story_music_v2.mp3` (that opening repeated on the beat, silent after the key drops) as audio/music.wav.
 The sung song and `one_key_story_score.mp3` are not used. Still waiting for the user's OK to render.
+
+Version 3 (22 Dec 2026): the user said no looping. Two choices sent, waiting for a pick: `one_key_story_music_v3_keeps_going.mp3`
+(same calm opening, new music carries on, no drums) or `..._plays_once.mp3` (stops at 16 s, voices carry on). v2 (looped) is out.
