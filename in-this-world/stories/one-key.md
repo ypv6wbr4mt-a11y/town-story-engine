@@ -62,3 +62,4 @@ now on: 115 overlaps found and fixed (kneeling, cage floor, keys, coat tails, cr
 Ending, as the user asked: the cage fades slowly into the dark (`fade_out`), then a **green** key gently lights up (`fade_in`).
 Found in the last look-through: someone who appears at a cut must `show` at or after the cut, never before it, or they flash up
 for one picture (the chef's arm did).
+The finished video was sent to the user on 22 Dec 2026 (36.5 s, 1080x1920).
