@@ -76,6 +76,9 @@ if not args.only_post:
         r = subprocess.run(cmd, env=env, capture_output=True, text=True)
         ok = "done ->" in r.stdout
         print("segment %d %s %s" % (i, story.SEGMENTS[i][0], "ok" if ok else "FAILED"), flush=True)
+        for ln in r.stdout.splitlines():
+            if ln.startswith("drawing stopped"):
+                print("   ", ln, flush=True)
         if ok:
             open(marker, "w").write(tag)
         if not ok:

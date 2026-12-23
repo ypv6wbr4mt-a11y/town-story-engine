@@ -77,7 +77,12 @@ def main():
         return
 
     fdir = os.path.join(out, "frames")
-    if os.path.isdir(fdir) and not args.frames:
+    resume = bool(os.environ.get("RENDER_RESUME")) and not args.frames       # keep the frames an interrupted run already drew
+    if resume:
+        have = sorted(glob.glob(os.path.join(fdir, "*.png")), key=os.path.getmtime)
+        if have:
+            os.remove(have[-1])                      # the newest may be half written
+    elif os.path.isdir(fdir) and not args.frames:
         for f in glob.glob(os.path.join(fdir, "*.png")):
             os.remove(f)
     cmd = [blender_exe(), "-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake, fdir,
@@ -88,8 +93,23 @@ def main():
         cmd += ["--quality", args.quality]
     if args.look:
         cmd += ["--look", args.look]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if "RENDERED" not in r.stdout:
+    n, last = len(data["frames"]), None
+    while True:
+        c = cmd
+        if not args.frames and int(os.environ.get("FRAME_STEP", "1")) == 1:
+            todo = [f for f in range(1, n + 1) if not os.path.exists(os.path.join(fdir, "%04d.png" % f))]
+            if not todo or todo[0] == last:          # all there, or no progress since the last try
+                break
+            last = todo[0]
+            c = cmd + ["--frames", "%d-%d" % (last, n)]
+        r = subprocess.run(c, capture_output=True, text=True)
+        if "RENDERED" in r.stdout or c is cmd:
+            break
+        if "PART DONE" not in r.stdout:
+            print("drawing stopped (exit %s) after frame %d: going on from the next missing frame" % (r.returncode, len(glob.glob(os.path.join(fdir, "*.png")))), flush=True)
+    if last is None and args.frames is None and int(os.environ.get("FRAME_STEP", "1")) == 1:
+        pass                                         # everything was already drawn
+    elif "RENDERED" not in r.stdout:
         print(r.stdout[-4000:])
         print(r.stderr[-4000:])
         sys.exit("render failed")

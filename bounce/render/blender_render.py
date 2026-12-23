@@ -879,5 +879,16 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
+MAX_MB = int(os.environ.get("RENDER_MAX_MB", "3900"))   # Linux: software drawing leaks memory every frame; stop cleanly at this
+if MAX_MB and os.path.exists("/proc/self/status"):       # size and let run.py start a fresh process at the next frame
+
+
+    def _mem_guard(sc_, *_):
+        mb = int(next(l for l in open("/proc/self/status") if l.startswith("VmRSS")).split()[1]) / 1024
+        maps = sum(1 for _ in open("/proc/self/maps"))       # Linux allows 65530 memory maps; software drawing leaks ~1700 a frame
+        if (mb > MAX_MB or maps > 60000) and sc_.frame_current < sc_.frame_end:
+            print("PART DONE at frame", sc_.frame_current, "%d MB" % mb, flush=True)
+            os._exit(0)
+    bpy.app.handlers.render_write.append(_mem_guard)
 bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)
