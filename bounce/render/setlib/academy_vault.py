@@ -2,7 +2,7 @@
 
 x -26..26, y -34..32, 28 high: dark blue stone, gold columns, tall glowing niches (blue on screen left, red on screen right,
 both on the back wall). A round gold seal on the floor at (0, -4) radius 10. The heart is the PLAN PROP "twin_crystal" at
-(0, -25, 0). Front wall (y 32): the round doorway back to the laboratory, full of light."""
+(0, -25, 0). Front wall (y 32): the round doorway back to the laboratory, a dark tunnel with rings of light."""
 import math
 
 import academy_kit as A
@@ -54,7 +54,10 @@ def build(rng, lk):
     for i in range(40):
         a0, a1 = 2 * math.pi * i / 40, 2 * math.pi * (i + 1) / 40
         A.poly(F, [(q * math.cos(a), Y1 - 1.0, cz + q * math.sin(a)) for q, a in ((R - .2, a0), (R + 2.2, a0), (R + 2.2, a1), (R - .2, a1))], g)
-    A.poly(F, [(-9, Y1 + 1, 0), (9, Y1 + 1, 0), (9, Y1 + 1, 19), (-9, Y1 + 1, 19)], A.glow("#7f9dff", .9, "vdoor"))
+    # a long dark tunnel: rings of light, smaller and smaller
+    for k, (r, c, lum) in enumerate(((13, "#141d52", .8), (7.0, "#3f62e0", .9), (6.7, "#121a4a", .8), (5.0, "#4f7af0", .95), (4.75, "#101743", .8), (3.3, "#6b98ff", 1.0), (3.1, "#0e1439", .8))):
+        y = Y1 + 1 - .02 * k
+        A.poly(F, [(r * math.cos(i * math.pi / 24), y, 9.5 + r * math.sin(i * math.pi / 24)) for i in range(48)], A.glow(c, lum, "vdoor%d" % k))
     cutaway(F.build(), (0, Y1, 0), (0, -1, 0), margin=1.4)
     T = Batch("vt_ceil")
     T.box((0, -1, H + .5), (56, 70, 1), st[3])

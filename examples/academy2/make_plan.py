@@ -251,7 +251,7 @@ beat(t, HALL, {"principal": [0, -9, 0]}, [fly(0, [0, 5.0, 6.0, 4.6, 0, -9, 7.0, 
 beat("", "key_void", {}, [fly(0, [0, 0, 16, 5.4, 0, 0, 5.4, 50], [2.2, 0, 13.8, 5.4, 0, 0, 5.4, 50])], dur=2.2, after=.85, look="black",
      props=[dict(prop="portrait_eyes", name="eyes", pos=[0, 0, 7.6], scale=1.9, show=.35)], texts=[dict(text="PART 3?", pos=[0, 0, 4.4], size=1.75, color="#ffd24a", emit=1.6, show=.35)], sfx=[["ac_boom", .35, 1.0]])
 
-for i in (1, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14):          # the usual caption height lands on a face here
+for i in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14):          # the usual caption height lands on a face here
     beats[i]["caption"] = "low"
 plan = dict(cast={k: "ac_" + k for k in "hero principal skye finn nia gabe".split()}, extras=KIDS, vo_gaps=gaps, vo_tail=3.05, beats=beats)
 json.dump(plan, open(CLIP, "w", encoding="utf8"), indent=1, ensure_ascii=False)
