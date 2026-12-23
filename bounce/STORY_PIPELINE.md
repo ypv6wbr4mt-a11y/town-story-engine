@@ -406,6 +406,7 @@ the review of earlier videos.
 | INSIDE | the camera is inside a body or prop | move the camera |
 | EDGE / TINY | head out of frame or at the edge / subject under 12 % of the frame height | tighter size, recentre |
 | CLIP | extras, crowd members or creatures pass through someone | spread the crowd (`gap`, `row`), move the creature |
+| THROUGH | a body part, held or worn item, creature or prop goes through the ground, a wall, an object or someone else (`tools/clip_check.py`, the real built scene) | move them apart, change the pose or the `seed` of the passers-by; meant to touch: beat `"touch_ok": {"nia~cage": "why"}` |
 
 Name props in `plan.json` (`"name": "lamp"`) so the check can see them; a named plain box is reported as a
 placeholder. `preview` also runs `tools/frame_qc.py`, which flags frames that are almost one flat colour (the camera

@@ -1018,6 +1018,155 @@ def goro_throne(k):
         k.cyl(0.35, 2.0, (s * 1.9, -1.5, 9.6), g, r2=0.02, sides=6, rough=0.3)
     for i, c in enumerate(GEMS):
         k.sphere(0.36, (-1.4 + 0.7 * i, -1.0, 8.7), c, emit=1.4)
+# ------------------------------------------------------------------ one key (2026-12-22): keys, the cage door, the bracelet
+
+def _key(k, color, teeth=1, emit=0.9, chain=False, gem=None):
+    """A chunky cartoon key hanging bow-up: ring at the top (z 1.5), teeth at the bottom right. More teeth = more forms."""
+    k.torus(0.36, 0.12, (0, 0, 1.5), color, rot=(90, 0, 0), rough=0.25, emit=emit)
+    if gem:
+        k.sphere(0.2, (0, 0.02, 1.5), gem, scale=(1, 0.6, 1), emit=5.0)
+    k.box((0.34, 0.24, 0.2), (0, 0, 1.08), color, rough=0.25, emit=emit)
+    k.box((0.2, 0.2, 1.1), (0, 0, 0.55), color, rough=0.25, emit=emit)
+    spots = [(1, 0.12), (1, 0.46), (-1, 0.12), (-1, 0.46), (1, 0.8), (-1, 0.8)]
+    for i, (sx, z) in enumerate(spots[:teeth + 1 if teeth == 1 else teeth + 1]):
+        c = color if i < 2 else ("#7df9ff", "#ff7ae0", "#9dff6a", "#ffd23f")[(i - 2) % 4]
+        k.box((0.42, 0.2, 0.2), (sx * 0.28, 0, z), c, rough=0.25, emit=emit if i < 2 else 4.0)
+    if chain:                                         # a neck chain: two straps up to the shoulders
+        for sx in (-1, 1):
+            k.box((0.09, 0.09, 0.95), (sx * 0.3, 0.0, 2.12), color, rot=(0, sx * 38, 0), rough=0.3, emit=emit * 0.5, bevel=0.02)
+
+
+GOLD = "#ffc21f"
+
+
+def key_gold(k):
+    _key(k, GOLD)
+
+
+def key_multi(k):
+    """Kai's key after it kept growing: six teeth in different alien colours."""
+    _key(k, GOLD, teeth=5, gem="#7df9ff")
+
+
+def key_neck1(k):
+    _key(k, GOLD, chain=True)
+
+
+def key_neck2(k):
+    _key(k, GOLD, teeth=2, chain=True)
+
+
+def key_neck3(k):
+    _key(k, GOLD, teeth=3, chain=True, gem="#7df9ff")
+
+
+def key_neck4(k):
+    _key(k, GOLD, teeth=5, chain=True, gem="#7df9ff")
+
+
+def key_neck_dull(k):
+    """Nia's 'broken' key: grey, no glow."""
+    _key(k, "#77758a", emit=0.0, chain=True)
+
+
+def key_neck_purple(k):
+    _key(k, "#b03cff", emit=5.0, chain=True, gem="#ffffff")
+
+
+def key_purple(k):
+    _key(k, "#b03cff", emit=5.0, gem="#ffffff")
+
+
+COAT = "#2a1648"
+
+
+def key_green(k):
+    """The unknown new key of the last shot (the user's pick: green)."""
+    _key(k, "#0fd60a", emit=2.2, gem="#e9ffd9")
+
+
+def _coat_keys(k, x0, rows):
+    """Small stolen keys sewn on the coat: two columns round x0, rows [(z, colour row)]."""
+    cols = (GOLD, "#ffe08a", "#ff9b2f", GOLD)
+    for z, r in rows:
+        for q in (-1, 1):
+            x, c = x0 + q * 0.18, cols[(r + (q > 0)) % 4]
+            k.torus(0.11, 0.04, (x, 0.7, z), c, rot=(90, 0, 0), seg=12, ring=6, emit=1.6)
+            k.box((0.07, 0.07, 0.4), (x, 0.7, z - 0.3), c, emit=1.6, bevel=0.01)
+            k.box((0.16, 0.07, 0.07), (x + 0.07, 0.7, z - 0.44), c, emit=1.6, bevel=0.01)
+
+
+def key_coat(k):
+    """Worn on the Locksmith's torso: coat fronts, a high collar and rows of stolen keys (origin = torso centre). The tails
+    are separate (key_coat_l / key_coat_r on the legs), so they move with the legs when he walks or kneels."""
+    for sx in (-1, 1):                                # coat fronts, open in the middle
+        k.box((0.72, 0.12, 1.98), (sx * 0.66, 0.58, 0), COAT, rough=0.8)
+        k.box((0.5, 0.25, 0.5), (sx * 0.62, 0.45, 0.98), "#4a2a80", rot=(12, sx * 18, 0), rough=0.8)
+        _coat_keys(k, sx * 0.66, [(0.55, 0), (-0.25, 1)])
+    k.box((2.04, 0.12, 1.98), (0, -0.58, 0), COAT, rough=0.8)
+
+
+def _coat_tail(k, sx):
+    k.box((0.76, 0.12, 1.6), (sx * 0.14, 0.58, 0.17), COAT, rough=0.8)
+    k.box((0.12, 1.1, 1.6), (sx * 0.57, 0, 0.17), COAT, rough=0.8)
+    k.box((1.0, 0.12, 1.6), (0, -0.58, 0.17), COAT, rough=0.8)
+    _coat_keys(k, sx * 0.16, [(0.72, 2), (0.06, 3)])
+
+
+def key_coat_l(k):
+    """The coat's left tail, worn on the Left Leg (origin = leg centre)."""
+    _coat_tail(k, -1)
+
+
+def key_coat_r(k):
+    """The coat's right tail, worn on the Right Leg."""
+    _coat_tail(k, 1)
+
+
+def key_swarm(k):
+    """A stream of stolen keys flying through the air (moves on a plan path)."""
+    rng = random.Random(4)
+    for i in range(9):
+        x, y, z = rng.uniform(-3, 3), rng.uniform(-1, 1), rng.uniform(0, 4)
+        a = rng.uniform(-60, 60)
+        k.torus(0.3, 0.1, (x, y, z), GOLD, rot=(90, 0, 0), seg=14, ring=6, emit=1.5)
+        ra = math.radians(a)
+        k.box((0.17, 0.17, 1.0), (x + math.sin(ra) * 0.75, y, z + math.cos(ra) * 0.75), GOLD, rot=(0, a, 0), emit=1.5)
+        k.box((0.4, 0.16, 0.17), (x + math.sin(ra) * 1.15 + 0.15, y, z + math.cos(ra) * 1.15), GOLD, rot=(0, a, 0), emit=1.5)
+
+
+def cage_door(k):
+    """The cage's barred door, hinged at x = 0 (spans x 0..4, 7.6 tall). Swing it with a path yaw (0 shut, 100 open)."""
+    steel = "#8f8aa8"
+    for z in (0.35, 2.5, 7.4):
+        k.box((4.0, 0.3, 0.3), (2.0, 0, z), steel, rough=0.3)
+    for x in (0.1, 1.2, 2.8, 3.9):                    # a wide middle gap: the face behind the door stays readable
+        k.box((0.22, 0.22, 7.2), (x, 0, 3.9), steel, rough=0.3)
+    k.box((0.7, 0.5, 0.9), (3.45, 0.1, 2.5), GOLD, rough=0.25, emit=0.6)                 # the lock plate
+    k.box((0.14, 0.1, 0.36), (3.45, 0.38, 2.45), "#111111", bevel=0.02)
+
+
+def bracelet(k):
+    """Nia's beaded bracelet lying on the floor (big enough to read)."""
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        k.sphere(0.2, (0.72 * math.cos(a), 0.72 * math.sin(a), 0.2), ("#ff5fb8", "#b45cff", "#ffd23f")[i % 3], emit=0.7, rough=0.3)
+    k.box((0.42, 0.42, 0.12), (0, 0.9, 0.22), "#ffd23f", rot=(0, 0, 45), emit=1.2)
+
+
+def broken_door(k):
+    """A smashed apartment doorway (front +y): splintered frame, dark hall with a purple glow, the door hanging off one
+    hinge and leaning, bits of wood on the floor."""
+    k.box((4.4, 0.2, 7.6), (0, -0.3, 3.8), "#0b0714", rough=0.9, bevel=0)
+    k.box((3.2, 0.06, 6.6), (0, -0.16, 3.4), "#6a2bd0", emit=1.6, bevel=0)
+    for sx in (-1, 1):
+        k.box((0.45, 0.6, 7.8), (sx * 2.1, 0, 3.9), "#d9c7a8", rot=(0, sx * 1.5, 0), rough=0.7)
+    k.box((4.8, 0.6, 0.5), (0, 0, 7.8), "#d9c7a8", rot=(0, 4, 0), rough=0.7)
+    k.box((3.5, 0.3, 6.8), (1.3, 0.9, 3.3), "#7a4a2e", rot=(-12, 24, 12), rough=0.6)     # the door, off its hinges
+    for (dx, z) in ((-0.2, 4.9), (0.9, 2.2)):
+        k.box((2.0, 0.12, 1.7), (1.3 + dx * 0.8, 1.15 - (z - 3.3) * 0.2, z), "#5e371f", rot=(-12, 24, 12), rough=0.6)
+    for (x, y, a) in ((-1.6, 1.6, 20), (-0.4, 2.3, -35), (2.6, 2.6, 60), (-2.4, 2.8, 80)):
+        k.box((1.1, 0.22, 0.16), (x, y, 0.1), "#a8713f", rot=(0, 0, a), rough=0.7)
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
@@ -1028,7 +1177,9 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "coin coin_pile coin_burst coin_cart ledger ledger_open stink_bomb stink_cloud trash_can statue statue_mustache "
     "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car "
-    "stone stone_red stone_green stone_two stone_cracked stone_broken stone_root stone_root_cracked watch_tower cell_bars watering_can goro_throne").split()}
+    "stone stone_red stone_green stone_two stone_cracked stone_broken stone_root stone_root_cracked watch_tower cell_bars watering_can goro_throne "
+    "key_gold key_multi key_neck1 key_neck2 key_neck3 key_neck4 key_neck_dull key_neck_purple key_purple key_green key_coat key_coat_l key_coat_r key_swarm "
+    "cage_door bracelet broken_door").split()}
 
 
 def build(name, parent=None):

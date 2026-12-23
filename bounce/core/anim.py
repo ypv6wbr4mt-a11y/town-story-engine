@@ -344,6 +344,10 @@ class Actor:
         g = max(0.0, min(1.0, p["root.ground"]))
         if g > 0:
             z = z - g * lowest_point(eul)
+        if -0.5 < z < 0 and not getattr(self, "sink_keys", None):    # small dips (landings, startled squats) never push
+            low = z + lowest_point(eul)                               # the feet through the floor
+            if -0.4 < low < 0:
+                z -= low
         return dict(loc=(x, y, z), yaw=math.radians(p["root.yaw"]), eul=eul, pose=p)
 
     def bounds(self, t, hair=0.6):
@@ -372,6 +376,8 @@ class Actor:
         for tt, n in self.face_keys:
             if tt <= t:
                 cur = n
+        if cur is None and self.face_keys and self.face_keys[0][0] - t < 0.05:
+            cur = self.face_keys[0][1]           # a face set "at 0" must not leave one frame of the default smile
         return cur
 
     def visible_at(self, t):
@@ -690,6 +696,8 @@ class Scene:
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
                     held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
                     timers={a.name: a.timers for a in self.actors if getattr(a, "timers", None)},
+                    no_hole=[a.name for a in self.actors if getattr(a, "no_hole", False)],
+                    worn={a.name: a.worn for a in self.actors if getattr(a, "worn", None)},
                     texts=getattr(self, "texts", []), fx=self._bake_fx(fps), wear=getattr(self, "wear", []))
 
     def anchor(self, ref, t):

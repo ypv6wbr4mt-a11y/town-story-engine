@@ -1311,6 +1311,84 @@
    "need": [
     "model:stone"
    ]
+  },
+  {
+   "words": [
+    "key",
+    "keys"
+   ],
+   "need": [
+    "prop:key",
+    "wear:key",
+    "held:key_gold",
+    "held:key_multi",
+    "prop:key_gold"
+   ]
+  },
+  {
+   "words": [
+    "alien",
+    "aliens"
+   ],
+   "need": [
+    "creature:alien"
+   ]
+  },
+  {
+   "words": [
+    "cage"
+   ],
+   "need": [
+    "set:key_tower"
+   ]
+  },
+  {
+   "words": [
+    "locksmith"
+   ],
+   "need": [
+    "cast:locksmith"
+   ]
+  },
+  {
+   "words": [
+    "hid",
+    "hide",
+    "hiding"
+   ],
+   "need": [
+    "verb:kneel"
+   ]
+  },
+  {
+   "words": [
+    "took",
+    "take"
+   ],
+   "need": [
+    "verb:scoop",
+    "verb:pose"
+   ]
+  },
+  {
+   "words": [
+    "town",
+    "city"
+   ],
+   "need": [
+    "set:key_city",
+    "set:neon_street",
+    "set:key_tower",
+    "set:main_street"
+   ]
+  },
+  {
+   "words": [
+    "locked"
+   ],
+   "need": [
+    "prop:cage_door"
+   ]
   }
  ]
 }

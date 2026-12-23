@@ -122,6 +122,25 @@ if args.upscale:
     from multiprocessing import Pool
     with Pool(max(1, os.cpu_count() or 1)) as pool:
         pool.map(_upscale, [(d, args.upscale) for _, d in pairs])
+# smooth scene changes: plan beat "fade_out": 0.9 (its last 0.9 s sinks to black), "fade_in": [0.4, 0.6] (black until
+# 0.4 s into the beat, then up over 0.6 s; a plain number = from the beat's start). The words stay bright.
+from PIL import Image as _Im  # noqa: E402
+for i, bt in enumerate(json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))["beats"]):
+    if not (bt.get("fade_out") or bt.get("fade_in")):
+        continue
+    f0, f1 = story.frames_of(*story.SEGMENTS[i][1:3])
+    fi = bt.get("fade_in") or 0
+    a_, d_ = fi if isinstance(fi, list) else (0.0, fi)
+    for f in range(f0, f1):
+        u = 1.0
+        if d_:
+            u = min(u, max(0.0, ((f - f0) / FPS - a_) / d_))
+        if bt.get("fade_out"):
+            u = min(u, (f1 - 1 - f) / (bt["fade_out"] * FPS))
+        p_ = os.path.join(fdir, "%04d.png" % (f + 1))
+        if u < 1.0 and os.path.exists(p_):
+            u = u * u * (3 - 2 * u)
+            _Im.open(p_).convert("RGB").point(lambda v, u=u: int(v * u + 0.5)).save(p_, compress_level=1)
 sfx.sort(key=lambda e: e[0])
 json.dump(sfx, open(os.path.join(clip, "sfx.json"), "w"))
 json.dump(amb, open(os.path.join(clip, "amb.json"), "w"))
@@ -134,11 +153,15 @@ if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
 caps = []
+fade_ends = [story.SEGMENTS[i][2] for i, bt in enumerate(json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))["beats"])
+             if bt.get("fade_out")]
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
     t1 = min(t1, max(times[k][1] + 0.6, t0 + 0.35))    # long silent stretches (plan "vo_gaps"): no caption hangs
-    text = w.strip('".,!?;:¿¡').lower()
+    t1 = min([t1] + [e for e in fade_ends if e > t0])      # a word never hangs over the dark after a fade
+    text = w.strip("\".,!?;:¿¡'‘’“”").lower()
+    text = {"i": "I", "i'm": "I'm", "i'll": "I'll", "i've": "I've", "i'd": "I'd"}.get(text.replace("’", "'"), text)
     if text:
         caps.append([t0, t1, text, "word"])
 data = dict(fps=FPS, captions=caps, effects=[])

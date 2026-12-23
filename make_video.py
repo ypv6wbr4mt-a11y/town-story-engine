@@ -184,6 +184,8 @@ def cmd_check(a):
         for m in msgs:
             print("    - " + m)
         bad += len(msgs)
+    import clip_check                         # user rule 2026-12-22: nothing goes through the ground, walls or each other
+    bad += clip_check.run(d, jobs=min(4, os.cpu_count() or 2))
     print("\n%d problem(s)" % bad)
 
 

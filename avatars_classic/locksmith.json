@@ -1,0 +1,19 @@
+{
+  "name": "locksmith",
+  "role": "the Locksmith (One Key)",
+  "height": 1.3,
+  "body_colors": {
+    "head": "#B7AECB",
+    "torso": "#B7AECB",
+    "left_arm": "#B7AECB",
+    "right_arm": "#B7AECB",
+    "left_leg": "#B7AECB",
+    "right_leg": "#B7AECB"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    90827338006970
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959
+}

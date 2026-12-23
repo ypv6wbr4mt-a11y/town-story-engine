@@ -50,9 +50,12 @@ def glow_streak(x, y, w, l, color, alpha=0.32, z=0.03):
         o.visible_shadow = False
 
 
+BODY = "#161a2e"             # tower walls (key_city uses lighter blue glass so the skyscrapers read by day)
+
+
 def tower(B, W, x, y, w, d, h, rng, faces=("+y",), body=None, lit=0.55, floor=2.8, col=2.4, crown=None):
     """Skyscraper body into batch B, windows into batch W (dict of materials chosen per window)."""
-    body = body or m("nk_body", "#161a2e", 0.55)
+    body = body or m("nk_body", BODY, 0.55)
     B.box((x, y, h / 2), (w, d, h), body)
     B.box((x, y, h + 0.4), (w + 0.6, d + 0.6, 0.8), m("nk_cap", "#0d1020", 0.5))
     wins = [em("nk_win_warm", "#ffcf7a", 2.2), em("nk_win_cool", "#9fd8ff", 2.0), em("nk_win_pink", "#ff8ad8", 2.0),

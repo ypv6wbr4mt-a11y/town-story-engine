@@ -1,0 +1,14 @@
+{
+  "use": "pure black: one glowing thing in the dark",
+  "look": "black",
+  "surface": "tile",
+  "ambience": null,
+  "stage": [
+    -6,
+    -6,
+    6,
+    6
+  ],
+  "lanes": [],
+  "spots": []
+}

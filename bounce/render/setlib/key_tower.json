@@ -1,0 +1,14 @@
+{
+  "use": "the Locksmith's penthouse at the top of a skyscraper: glass walls, city skyline, hanging keys, the cage",
+  "look": "key_tower",
+  "surface": "tile",
+  "ambience": null,
+  "stage": [
+    -12,
+    -10,
+    12,
+    10
+  ],
+  "lanes": [],
+  "spots": []
+}

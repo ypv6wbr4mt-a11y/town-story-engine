@@ -86,6 +86,12 @@ the hook moves. Fix what's wrong in plan.json, then check + preview again. One o
 
 You can offer the preview to the user too: `bounce/clips/<name>/out.mp4` (small, quick quality).
 
+**Go through each clip (the user's standing rule):** run `python bounce/tools/clip_sheets.py bounce/clips/<name>` and look
+at every sheet in `bounce/clips/<name>/clip_sheets/` (every 4th picture of every clip, big enough to judge). Look for:
+people, hands, feet, hair or things going through the ground, walls, objects or each other; feet floating; a hand or
+object over a face; someone half cut off; odd blobs of light. Fix them all, then look again. Do it once more on the
+finished video before sending it.
+
 ## 7. Final
 
 Tell the user: "Now drawing the full-quality video. This is the slow part: roughly 5-30 minutes depending on the

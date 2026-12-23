@@ -55,6 +55,10 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - **The picture shows what the line says:** every object, place and action a line names is on screen. `check`
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
+- **Go through every clip, every time (user rule, all sessions):** nobody and nothing goes through the ground, walls,
+  objects or each other, and nothing looks off. `check` finds things going through things (THROUGH): fix every one.
+  Before the final render AND after it, run `python bounce/tools/clip_sheets.py bounce/clips/<name>`, look at every
+  sheet it makes, and fix what looks wrong before sending the video.
 - If the user gives their own script, use it word for word unless they ask for changes.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 

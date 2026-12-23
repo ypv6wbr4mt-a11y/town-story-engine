@@ -110,6 +110,8 @@ cam.rotation_mode = "QUATERNION"
 
 # ------------------------------------------------------------------ set
 SET = bsets.build(SET_NAME, scene, LOOK)
+bpy.context.view_layer.update()
+SET_OBJS = {o.name for o in scene.objects}      # the place itself (no props, no people): what feet stand on
 for p in data.get("props", []):
     bsets.prop(p, data["fps"])
 bsets.finish(LOOK)
@@ -171,6 +173,31 @@ for aname, items in (data.get("held") or {}).items():
         continue
     for kind, t0, t1 in items:
         HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
+
+# worn items (plan "wear", one key): a prop fixed to the torso (a key on the chest, a coat), shown in its window.
+# "shake": degrees of trembling. Neck keys hang on the chest; "at": [x, y, z] (torso space, front +y) overrides.
+for aname, items in (data.get("worn") or {}).items():
+    if aname not in rigs or rigs[aname]["parts"].get("Torso") is None:
+        continue
+    import proplib
+    for it in items:
+        root = proplib.build(it["item"], parent=rigs[aname]["parts"][it.get("on", "Torso")])     # "on": "Left Leg" (coat tails)
+        sc = it.get("scale", 1.0)
+        neck = not it["item"].startswith("key_coat")
+        root.location = it.get("at") or ((0, 0.74, 0.88 - 2.42 * sc) if neck else (0, 0, 0))
+        base_ = Vector(root.location)
+        root.scale = (sc, sc, sc)
+        if it.get("shake"):
+            for f_ in range(1, len(frames) + 1):
+                k_ = it["shake"]
+                e_ = Euler((math.radians(0.35 * k_ * (1 + math.sin(f_ * 2.1))), math.radians(k_ * math.sin(f_ * 2.7)),
+                            math.radians(0.12 * k_ * math.sin(f_ * 1.9 + 1))))
+                root.rotation_euler = e_
+                top_ = Vector((0, 0, 2.42 * sc))       # it hangs from the neck: the bottom swings out, never into the chest
+                root.location = base_ + top_ - e_.to_matrix() @ top_
+                root.keyframe_insert("location", frame=f_)
+                root.keyframe_insert("rotation_euler", frame=f_)
+        HELD.setdefault(aname, []).append(([root] + list(root.children_recursive), it["t0"], it["t1"]))
 
 # glowing wrist timers (plan "timers", time_is_money): a band round the LEFT wrist + a face with the digits on the
 # front of the arm; the digits swap per baked key, everything keyed on hide_render (constant).
@@ -527,7 +554,7 @@ def _make_hole(aname):
 
 
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.25 for fr in frames):
+    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.25 for fr in frames) and aname not in (data.get("no_hole") or []):      # kneeling is not a pit
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -675,6 +702,50 @@ cam.data.dof.use_dof = use_dof
 if DOF > 0:
     cam.data.dof.aperture_fstop = DOF
 
+# ------------------------------------------------------------------ raised floors: feet stand ON curbs, rugs and platforms
+def _floor_under(x, y, dg):
+    """Top of the floor (0..0.65) under a pair of feet at (x, y): the place only, not props or people."""
+    best = 0.0
+    for dx, dy in ((0, 0), (0.7, 0.3), (-0.7, 0.3), (0.7, -0.3), (-0.7, -0.3)):
+        z = 0.7
+        for _k in range(6):
+            ok, loc, n_, _i, ob, _m = scene.ray_cast(dg, (x + dx, y + dy, z), (0, 0, -1), distance=z + 0.05)
+            if not ok:
+                break
+            if ob is not None and ob.name in SET_OBJS and n_[2] > 0.5:
+                best = max(best, loc[2])
+                break
+            z = loc[2] - 0.01
+    return best
+
+
+def _raise_feet():
+    dg = bpy.context.evaluated_depsgraph_get()
+    memo = {}
+    for name in rigs:
+        zs = [fr["actors"].get(name) for fr in frames]
+        if name in HOLES or not any(z and abs(z["loc"][2]) < 0.6 for z in zs):
+            continue
+        off, last = [], None
+        for st in zs:
+            if st and st["loc"][2] < 0.9:
+                k = (round(st["loc"][0] * 8), round(st["loc"][1] * 8))
+                if k not in memo:
+                    memo[k] = _floor_under(k[0] / 8, k[1] / 8, dg)
+                last = memo[k]
+            off.append(last)
+        first = next((o for o in off if o is not None), 0.0)
+        off = [first if o is None else o for o in off]
+        if max(off) < 0.03:
+            continue
+        for i, st in enumerate(zs):
+            if st:                                     # never below the step, eased over the two frames around it
+                w = off[max(0, i - 1): i + 2]
+                st["loc"] = [st["loc"][0], st["loc"][1], st["loc"][2] + max(off[i], sum(w) / len(w))]
+
+
+_raise_feet()
+
 # ------------------------------------------------------------------ keyframes (one per frame for everything)
 dof_log = []
 for i, fr in enumerate(frames):
@@ -792,6 +863,12 @@ for ob in list(bpy.data.objects) + [cam.data]:
                                 continue
                             for kp in fc.keyframe_points:
                                 kp.interpolation = "LINEAR"
+
+if os.environ.get("CLIP_CHECK"):                 # tools/clip_check.py: look for things going through things, draw nothing
+    import clip_scan
+    clip_scan.scan(scene, cam, rigs, HELD, data, os.environ["CLIP_CHECK"], int(os.environ.get("CLIP_STEP", "2")))
+    print("RENDERED none (clip check)")
+    sys.exit(0)
 
 os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
