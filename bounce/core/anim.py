@@ -698,7 +698,8 @@ class Scene:
                     timers={a.name: a.timers for a in self.actors if getattr(a, "timers", None)},
                     no_hole=[a.name for a in self.actors if getattr(a, "no_hole", False)],
                     worn={a.name: a.worn for a in self.actors if getattr(a, "worn", None)},
-                    texts=getattr(self, "texts", []), fx=self._bake_fx(fps), wear=getattr(self, "wear", []))
+                    texts=getattr(self, "texts", []), fx=self._bake_fx(fps), wear=getattr(self, "wear", []),
+                    lightshow=getattr(self, "lightshow", []))
 
     def anchor(self, ref, t):
         """World point of "<who>.r" | ".l" (fists) | ".chest" | ".head" | ".feet" at t, or a fixed [x, y, z]."""

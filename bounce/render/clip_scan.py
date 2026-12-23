@@ -80,6 +80,7 @@ def scan(scene, cam, rigs, held, data, out, step=2):
             top = _root_item(objs)
             items.setdefault(name, []).append((top, ms, t0, t1))
     world = [o for o in scene.objects if o.type == "MESH" and o.name not in owned
+             and not o.name.startswith(("fx", "aa_seal", "ac_seal"))      # element powers are light, not solid things
              and not any(s in o.name.lower() for s in SKIP)]
     anim_ = set()
     for o in world:

@@ -1,0 +1,19 @@
+{
+  "name": "ac_hero",
+  "role": "the mysterious new student with two powers (In This Academy)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#EBBE9B",
+    "torso": "#EBBE9B",
+    "left_arm": "#EBBE9B",
+    "right_arm": "#EBBE9B",
+    "left_leg": "#EBBE9B",
+    "right_leg": "#EBBE9B"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    11111488248
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959
+}

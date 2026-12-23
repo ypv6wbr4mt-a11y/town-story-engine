@@ -1,0 +1,4 @@
+{"use": "the academy's grand marble hall: chandeliers, grand staircase, stained glass, balconies, assemblies, the power test",
+ "look": "academy_hall", "surface": "tile", "ambience": null, "stage": [-14, -28, 14, 38], "regions": [[[-4, -33, 4, -13], "carpet"]],
+ "lanes": [[-15.5, 40, -15.5, -30, 1], [15.5, -30, 15.5, 40, 1]],
+ "spots": [[-12.5, -10, 40], [-10.4, -13.5, 25], [-14.2, -6, 60], [12.5, -10, -40], [10.4, -13.5, -25], [14.2, -6, -60], [-8, -17, 15], [8, -17, -15], [-13.5, -1, 80], [13.5, -1, -80], [-5.6, -18.5, 8], [5.6, -18.5, -8]]}

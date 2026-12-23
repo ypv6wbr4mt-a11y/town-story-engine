@@ -1,0 +1,15 @@
+{
+ "use": "luxury library with thousands of books, the secret bookcase door and stairs down",
+ "look": "academy_library",
+ "surface": "wood",
+ "ambience": null,
+ "stage": [
+  -10,
+  -22,
+  10,
+  20
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

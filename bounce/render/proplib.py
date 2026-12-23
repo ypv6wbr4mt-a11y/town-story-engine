@@ -1169,6 +1169,151 @@ def broken_door(k):
         k.box((1.1, 0.22, 0.16), (x, y, 0.1), "#a8713f", rot=(0, 0, a), rough=0.7)
 
 
+# ------------------------------------------------------------------ in this academy (2026-12-23)
+
+def ac_chandelier(k):
+    import academy_kit
+    academy_kit.chandelier(k, True)
+
+
+def ac_chandelier_off(k):
+    import academy_kit
+    academy_kit.chandelier(k, False)
+
+
+def power_machine(k):
+    """The power-testing machine (front +y): gold arch with a crystal core (props pm_core_*), two coil pylons, dials, and a hand
+    pedestal at y +3.4 (top z 3.4). About 11 wide, 11 high."""
+    d, g, st = "#1b1d30", "#f0b93a", "#e9e4f5"
+    k.cyl(5.6, .05, (0, 0, .025), st, sides=28, rough=.2)
+    k.cyl(5.65, .03, (0, 0, .02), g, sides=28, rough=.3, emit=.15)
+    k.cyl(5.2, .05, (0, 0, .045), d, sides=28, rough=.3)
+    k.torus(3.5, .5, (0, 0, 6.0), d, rot=(90, 0, 0), seg=36, rough=.3)
+    k.torus(3.5, .2, (0, .42, 6.0), g, rot=(90, 0, 0), seg=36, emit=.25, rough=.25)
+    k.torus(4.05, .13, (0, 0, 6.0), g, rot=(90, 0, 0), seg=36, emit=.25, rough=.25)
+    for i in range(12):
+        a = math.radians(30 * i)
+        k.box((.5, .5, .5), (3.5 * math.cos(a), .5, 6 + 3.5 * math.sin(a)), g, rot=(0, -math.degrees(a), 0), rough=.25, emit=.2)
+    k.box((3.2, 2.2, 2.6), (0, 0, 1.3), d, rough=.3)
+    k.box((2.6, .2, .9), (0, 1.15, 1.75), "#0a2036", emit=.2)
+    for i in range(5):
+        k.box((.3, .1, .2 + .12 * i), (-.9 + .45 * i, 1.28, 1.5 + .06 * i), ("#38a8ff", "#38a8ff", "#ffffff", "#ff4a2c", "#ff4a2c")[i], emit=1.6)
+    for s in (-1, 1):
+        x = s * 5.0
+        k.cyl(.85, 1.5, (x, 0, .75), d, sides=12, rough=.3)
+        k.cyl(.42, 7.6, (x, 0, 4.9), st, sides=12, rough=.2)
+        for i in range(5):
+            k.torus(.72, .16, (x, 0, 2.6 + 1.15 * i), g, seg=18, ring=6, emit=.25, rough=.25)
+        k.sphere(.85, (x, 0, 9.3), "#38a8ff" if s > 0 else "#ff4a2c", emit=1.2)
+        k.torus(.95, .1, (x, 0, 9.3), g, rot=(90, 0, 0), seg=18, ring=6)
+        k.cyl(.55, .3, (x, .8, 4.6), "#fffaf0", rot=(-90, 0, 0), sides=16, emit=.4)
+        k.box((.08, .1, .4), (x + .08, 1.0, 4.7), "#c0202a", rot=(0, 35 * s, 0))
+    k.cyl(.9, .7, (0, 3.4, .35), g, sides=14, rough=.3)
+    k.cyl(.45, 2.2, (0, 3.4, 1.7), d, sides=12, r2=.35, rough=.3)
+    k.cyl(.5, .5, (0, 3.4, 3.0), g, sides=14, r2=.95, rough=.3)
+
+
+def _core(k, cols, r=1.75, e=1.3, spikes=0):
+    n = len(cols)
+    for i, c in enumerate(cols):
+        x = 0 if n == 1 else (.62 if i == 0 else -.62) * r * .5
+        k.sphere(r, (x, .1, 6.0), c, scale=(1 if n == 1 else .72, .8, 1), emit=e)
+        k.sphere(.5, (x * .9, 3.4, 3.55), c, scale=(1 if n == 1 else .7, 1, .8), emit=e)
+    for i in range(spikes):
+        a = 2 * math.pi * i / spikes
+        k.cyl(.02, 1.7, (2.4 * math.cos(a), .2, 6 + 2.4 * math.sin(a)), cols[0 if math.cos(a) > 0 else -1], r2=.35, rot=(0, 90 - math.degrees(a) + 180, 0), sides=5, emit=e)
+
+
+def pm_core_idle(k):
+    _core(k, ["#e6f6ff"], 1.5, .8)
+
+
+def pm_core_blue(k):
+    _core(k, ["#2f9bff"])
+
+
+def pm_core_two(k):
+    _core(k, ["#2f9bff", "#ff4326"])
+
+
+def pm_core_crazy(k):
+    _core(k, ["#63b6ff", "#ff6a48"], 2.1, 1.7, 12)
+
+
+def pm_ring(k):
+    """A spinning gyroscope ring round the core (turn it with a path yaw / pitch): origin = its centre."""
+    k.torus(2.75, .13, (0, 0, 0), "#ffd970", rot=(90, 0, 0), seg=36, ring=8, emit=.7, rough=.25)
+    for a in (0, 90, 180, 270):
+        k.sphere(.26, (2.75 * math.cos(math.radians(a)), 0, 2.75 * math.sin(math.radians(a))), "#ffffff", emit=1.4)
+
+
+def secret_shelf(k):
+    """The bookcase that is a door (8.6 wide, 13 high, back at y 0, front +y 1.6)."""
+    rng = random.Random(77)
+    w, d, g = "#5a2f1c", "#33190f", "#f0b93a"
+    cols = ("#8c2f2a", "#2e5a4a", "#2f3f7a", "#b98a34", "#5b2a63", "#7a4526", "#d9c9a3", "#1f2a3a")
+    k.box((8.4, .3, 12.8), (0, .15, 6.5), d)
+    for s in (-1, 1):
+        k.box((.45, 1.6, 12.9), (s * 4.0, .8, 6.5), w)
+        k.box((.18, .14, 12.9), (s * 4.0, 1.66, 6.5), g, rough=.3)
+    for i in range(7):
+        k.box((8.0, 1.6, .24), (0, .8, .2 + 2.1 * i), w)
+        if i == 6:
+            break
+        a = -3.7
+        while a < 3.4:
+            t, h = rng.uniform(.4, .75), rng.uniform(1.2, 1.75)
+            k.box((t * .92, 1.1, h), (a + t / 2, .85, .35 + 2.1 * i + h / 2), rng.choice(cols), rough=.7, bevel=.03)
+            a += t
+
+
+def portrait_eyes(k):
+    """Two glowing eyes in two colours for the old photographs (front +y)."""
+    for s, c in ((1, "#38a8ff"), (-1, "#ff4326")):
+        k.box((.42, .1, .55), (s * .5, 0, 0), c, emit=1.7)
+        k.box((.16, .1, .26), (s * .5, .05, .02), "#ffffff", emit=1.5)
+
+
+def time_clock(k):
+    """A magic clock face of light, 9 wide, centre at the origin, facing +y."""
+    c = "#ffcf45"
+    k.torus(4.4, .14, (0, 0, 0), c, rot=(90, 0, 0), seg=48, ring=6, emit=1.5)
+    k.torus(3.5, .06, (0, 0, 0), c, rot=(90, 0, 0), seg=48, ring=6, emit=1.5)
+    for i in range(12):
+        a = math.radians(30 * i)
+        L = 1.0 if i % 3 == 0 else .55
+        k.box((.2 if i % 3 else .32, .12, L), ((4.0 - L / 4) * math.sin(a), 0, (4.0 - L / 4) * math.cos(a)), "#fff1bd", rot=(0, math.degrees(a), 0), emit=1.5)
+
+
+def _hand(k, L, w):
+    k.box((w, .1, L), (0, 0, L / 2 - .3), "#ffffff", emit=1.7)
+    k.box((w * 2.4, .1, w * 2.4), (0, 0, L - .4), "#ffcf45", rot=(0, 45, 0), emit=1.6)
+    k.sphere(.28, (0, 0, 0), "#ffcf45", emit=1.6)
+
+
+def clock_hand_long(k):
+    _hand(k, 3.4, .2)
+
+
+def clock_hand_short(k):
+    _hand(k, 2.3, .28)
+
+
+def student_group(k):
+    """Twelve far-away students walking together (move it with a path; front +y)."""
+    import academy_kit
+    import sets as S
+    r, B = random.Random(31), S.Batch("group")
+    for i in range(12):
+        academy_kit.mini(B, (i % 4 - 1.5) * 3.2 + r.uniform(-.7, .7), (i // 4 - 1) * 4 + r.uniform(-1, 1), 0, r.uniform(-12, 12), r)
+    for o in B.build():
+        o.parent = k.root
+
+
+def floor_glow(k):
+    k.torus(3.0, .1, (0, 0, .1), "#ffcf45", seg=36, ring=6, emit=1.5)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike bike_old "
@@ -1179,7 +1324,9 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car "
     "stone stone_red stone_green stone_two stone_cracked stone_broken stone_root stone_root_cracked watch_tower cell_bars watering_can goro_throne "
     "key_gold key_multi key_neck1 key_neck2 key_neck3 key_neck4 key_neck_dull key_neck_purple key_purple key_green key_coat key_coat_l key_coat_r key_swarm "
-    "cage_door bracelet broken_door").split()}
+    "cage_door bracelet broken_door "
+    "ac_chandelier ac_chandelier_off power_machine pm_core_idle pm_core_blue pm_core_two pm_core_crazy pm_ring secret_shelf portrait_eyes time_clock "
+    "clock_hand_long clock_hand_short student_group floor_glow").split()}
 
 
 def build(name, parent=None):

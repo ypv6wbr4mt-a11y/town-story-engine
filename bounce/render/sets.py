@@ -128,6 +128,25 @@ LOOKS["key_tower"] = dict(LOOKS["neon_room"],
     sky=[(0.0, "#c05cf0"), (0.06, "#7c34d0"), (0.22, "#4a1c9c"), (0.55, "#260c62"), (1.0, "#120532")])
 LOOKS["black"] = dict(LOOKS["neon_room"], stars=False, exposure=0.0, ambient=dict(color="#000000", strength=0.0),
     sky=[(0.0, "#000000"), (0.5, "#000000"), (1.0, "#000000")])
+LOOKS["academy_sunset"] = dict(  # the academy at golden hour: honey light, violet shadows, clear faces
+    exposure=0.08, sat=1.12, contrast=0.06, lift=(0.012, 0.004, 0.0),
+    bloom=0.5, bloom_threshold=0.88, bloom_size=0.6,
+    haze=dict(color="#ffc79a", start=120.0, scale=420.0, max=0.6),
+    dof=((18.0, 0.0), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=3.6, elev=27.0, az=-42.0, color="#ffc584", angle=2.0),
+    ambient=dict(color="#b3a2ea", strength=0.72), lights=1.0,
+    sky=[(0.0, "#ffd894"), (0.07, "#ffb277"), (0.2, "#f18a8e"), (0.5, "#8d6fc6"), (1.0, "#3d3f9e")],
+    clouds=[(0.5, "#e79a9c"), (0.75, "#ffe0b4")])
+LOOKS["academy_hall"] = dict(LOOKS["hall"], exposure=0.10, sat=1.1, contrast=0.07, lift=(0.012, 0.005, 0.0), bloom=0.5, bloom_threshold=0.9,
+    bloom_size=0.6, dof=((22.0, 0.0), (11.0, 2.5), (5.5, 6.0)), ambient=dict(color="#f0e0e2", strength=0.56))
+LOOKS["academy_alarm"] = dict(LOOKS["academy_hall"], exposure=0.05, bloom=0.7, bloom_threshold=0.8, lights=0.28,      # power cut + red alarm
+    ambient=dict(color="#8a6a9e", strength=0.42))
+LOOKS["academy_empty"] = dict(LOOKS["academy_alarm"], nobody=True)      # everyone has left the building
+LOOKS["academy_arena"] = dict(LOOKS["neon_room"], stars=True, exposure=0.32, ambient=dict(color="#b3bcf6", strength=0.95),
+    dof=((22.0, 0.0), (11.0, 2.5), (5.5, 6.0)),
+    sky=[(0.0, "#ff9d6e"), (0.08, "#b85a9c"), (0.25, "#4a3a9a"), (0.6, "#1d1f66"), (1.0, "#0d1040")])
+LOOKS["academy_library"] = dict(LOOKS["room"], exposure=0.32, bloom=0.5, ambient=dict(color="#ecd3c4", strength=0.62))
+LOOKS["academy_lab"] = dict(LOOKS["cavern"], exposure=0.42, ambient=dict(color="#a2a8ee", strength=1.0))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -1310,6 +1329,10 @@ def prop(p, fps=24):
         else:
             r = _models().place(p["id"], (x, y, z), yaw=p.get("yaw", 0), scale=p.get("scale", 1.0),
                                 shadows=p.get("shadows", True))
+        if p.get("spin"):                     # turns in the picture plane, degrees per second (clock hands)
+            for i in range(int(12 * fps)):
+                r.rotation_euler = (0, math.radians(p["spin"] * i / fps), math.radians(p.get("yaw", 0)))
+                r.keyframe_insert("rotation_euler", frame=i + 1)
         for key in p.get("path", []):         # animated prop: keys (t, x, y, yaw[, z, pitch]), linear between
             t, px, py, pyaw = key[:4]
             pz = key[4] if len(key) > 4 else z

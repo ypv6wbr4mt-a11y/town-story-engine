@@ -1,0 +1,15 @@
+{
+ "use": "secret underground laboratory: final test vault, old photographs, ancient books, glowing symbols, chained doors",
+ "look": "academy_lab",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -12,
+  -28,
+  14,
+  18
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

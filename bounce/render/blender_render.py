@@ -273,6 +273,9 @@ for aname, tm in (data.get("timers") or {}).items():
         _timer_kit(aname, rigs[aname], tm, data["fps"])
 
 import elements  # noqa: E402  (element powers: plan "fx" and "wear")
+if data.get("lightshow"):
+    import lightshow
+    lightshow.build(data["lightshow"], data["fps"], len(frames))      # before the effects add their own lights
 elements.build(data.get("fx"), data["fps"], len(frames))
 elements.wear(data.get("wear"), rigs, data["fps"], len(frames))
 

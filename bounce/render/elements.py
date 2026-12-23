@@ -20,7 +20,8 @@ from mathutils import Vector
 
 import sets as S
 
-ELS = {"fire": "#ff7a1a", "water": "#2f9bff", "wind": "#b9ffe6", "earth": "#b98a4e", "lightning": "#ffe23d", "dark": "#7a2cff"}
+ELS = {"fire": "#ff7a1a", "water": "#2f9bff", "wind": "#b9ffe6", "earth": "#b98a4e", "lightning": "#ffe23d", "dark": "#7a2cff", "blue": "#2f9bff", "red": "#ff4326", "time": "#ffd24a"}
+BOLT = {"lightning": ("#ffe23d", "#fffbd0"), "blue": ("#2f8dff", "#dff1ff"), "red": ("#ff3a1f", "#ffe0d4"), "time": ("#ffc93a", "#fff4cc")}   # crackling energy, any colour
 FIVE = ("fire", "water", "wind", "earth", "lightning")
 _M, _ME = {}, {}
 
@@ -243,27 +244,27 @@ def aura(track, f0, fps, size, el, h, rng):
             for p, r, a, s, dz in parts:
                 th = a + t * 3.2
                 p.put(f0 + i, (x + math.cos(th) * r * g, y + math.sin(th) * r * g, z + (dz + .12 * math.sin(t * 5 + a)) * g), s * g, (th, th * .7, a))
-    elif el == "lightning":
-        core = P("ball", _em("#fffbd0", 1.4))
+    elif el in BOLT:
+        core = P("ball", _em(BOLT[el][1], 1.4))
         for i, c in enumerate(track):
             core.put(f0 + i, c, .34 * size * _grow(i, n, fps) * (1 + .35 * math.sin(i * 2.4)))
         core.off(f0 + n)
         for i in range(0, n, 2):
             for b in range(4):
                 v = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized() * rng.uniform(.8, 1.55) * size
-                o = _bolt(track[i], Vector(track[i]) + v, .05 * size, rng, _em("#ffe23d" if b % 2 else "#fffbd0", 1.4), .16, 1)
+                o = _bolt(track[i], Vector(track[i]) + v, .05 * size, rng, _em(BOLT[el][0 if b % 2 else 1], 1.4), .16, 1)
                 _blink(o, f0 + i, f0 + min(n, i + 2))
     for q in parts:
         q[0].off(f0 + n)
-    k = dict(water=90, wind=50, earth=50, lightning=170)[el]
-    _light(ELS[el], [(f0 + i, (x, y + .7 * size, z), k * size * size * _grow(i, n, fps) * (1 if el != "lightning" else rng.uniform(.5, 1.5))) for i, (x, y, z) in enumerate(track)])
+    k = dict(water=90, wind=50, earth=50).get(el, 170)
+    _light(ELS[el], [(f0 + i, (x, y + .7 * size, z), k * size * size * _grow(i, n, fps) * (1 if el not in BOLT else rng.uniform(.5, 1.5))) for i, (x, y, z) in enumerate(track)])
 
 
 def stream(src, dst, f0, fps, size, el, rng, arc=0.0, hot=False):
     n = len(src)
-    if el == "lightning":
+    if el in BOLT:
         for i in range(0, n, 2):
-            for th, c, j in ((.17, "#ffe23d", .05), (.09, "#ffffff", .06), (.07, "#ffe23d", .1)):
+            for th, c, j in ((.17, BOLT[el][0], .05), (.09, "#ffffff", .06), (.07, BOLT[el][0], .1)):
                 _blink(_bolt(src[i], dst[i], th * size, rng, _em(c, 1.5), j, 2), f0 + i, f0 + min(n, i + 2))
         _light(ELS[el], [(f0 + i, dst[i], 500 * size * rng.uniform(.5, 1.4)) for i in range(n)])
         return
@@ -302,11 +303,11 @@ def pillar(track, f0, fps, size, el, h, rng):
     if el in FLAME:
         return flame(track, f0, fps, size, el, h / max(.2, size), rng)
     parts = []
-    if el == "lightning":
+    if el in BOLT:
         for i in range(0, n, 2):
             x, y, z = track[i]
             for b in range(3):
-                _blink(_bolt((x + rng.uniform(-1, 1) * size, y, z + h), (x + rng.uniform(-.4, .4) * size, y, z), (.16, .09, .07)[b] * size ** .5, rng, _em(("#ffe23d", "#ffffff", "#ffe23d")[b], 1.5), .07, 2), f0 + i, f0 + min(n, i + 2))
+                _blink(_bolt((x + rng.uniform(-1, 1) * size, y, z + h), (x + rng.uniform(-.4, .4) * size, y, z), (.16, .09, .07)[b] * size ** .5, rng, _em((BOLT[el][0], "#ffffff", BOLT[el][0])[b], 1.5), .07, 2), f0 + i, f0 + min(n, i + 2))
     elif el == "wind":
         parts = [(P("arc", _em(rng.choice(("#ffffff", "#b9ffe6", "#8ff0d0")), 1.1, .75)), k / 16, rng.uniform(0, 6.28)) for k in range(16)]
     elif el == "water":
@@ -460,3 +461,7 @@ def wear(items, rigs, fps, nframes):
                     for o in obs:
                         o.hide_render = not on
                         o.keyframe_insert("hide_render", frame=f)
+        elif w["kind"] == "eyes2":                       # two glowing eyes in two different colours (blue + red)
+            for s_, el in ((-1, "red"), (1, "blue")):
+                bx(s_ * W * .152, H * .02, W * .2, H * .22, ELS[el], .03, .1, emit=1.6, bevel=.045)
+                bx(s_ * W * .152, H * .03, W * .075, H * .1, "#ffffff", .1, .06, emit=1.5, bevel=.02)

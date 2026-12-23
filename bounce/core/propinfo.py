@@ -121,6 +121,22 @@ PROPS = {
     "cage_door":    dict(size=(4.2, 0.3, 7.6)),
     "bracelet":     dict(size=(1.9, 1.9, 0.4)),
     "broken_door":  dict(size=(4.8, 1.6, 7.8)),
+    # in this academy (2026-12-23)
+    "ac_chandelier": dict(size=(7.4, 7.4, 7.5)),
+    "ac_chandelier_off": dict(size=(7.4, 7.4, 7.5)),
+    "power_machine": dict(size=(11.5, 8.0, 10.2)),
+    "pm_core_idle": dict(size=(3.5, 3.0, 7.7)),
+    "pm_core_blue": dict(size=(3.5, 3.0, 7.7)),
+    "pm_core_two":  dict(size=(3.5, 3.0, 7.7)),
+    "pm_core_crazy": dict(size=(5.0, 3.0, 8.5)),
+    "pm_ring":      dict(size=(5.8, 0.5, 5.8)),
+    "secret_shelf": dict(size=(8.6, 1.7, 13.0)),
+    "portrait_eyes": dict(size=(1.6, 0.2, 0.6)),
+    "time_clock":   dict(size=(9.0, 0.3, 9.0)),
+    "clock_hand_long": dict(size=(0.6, 0.2, 3.4)),
+    "clock_hand_short": dict(size=(0.7, 0.2, 2.3)),
+    "student_group": dict(size=(13.0, 12.0, 5.5)),
+    "floor_glow":   dict(size=(6.0, 6.0, 0.3)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

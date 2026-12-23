@@ -493,6 +493,44 @@ def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amou
                 follow, lead, start, fg)
 
 
+def path_cam(S, t, keys, subjects=(), handheld_amp=0.0):
+    """Free camera flight (drone, crane, dolly): keys [[t, x, y, z, tx, ty, tz(, fov, roll)], ...] in scene seconds, one smooth
+    curve through all of them (Catmull-Rom, eased at both ends only when "ease" is wanted by placing the keys)."""
+    ks = [list(k) + [50.0, 0.0][len(k) - 7:] if len(k) < 9 else list(k) for k in keys]
+    k0 = ks[0]
+    cam = S.cut(t, tx=k0[4], ty=k0[5], tz=k0[6], dist=max(0.1, math.dist(k0[1:4], k0[4:7])), fov=k0[7])
+    n = len(ks)
+
+    def at(tt):
+        if n == 1 or tt <= ks[0][0]:
+            return ks[0][1:]
+        if tt >= ks[-1][0]:
+            return ks[-1][1:]
+        i = next(j for j in range(n - 1) if tt <= ks[j + 1][0])
+        p1, p2 = ks[i], ks[i + 1]
+        h = max(1e-6, p2[0] - p1[0])
+        u = (tt - p1[0]) / h
+        out = []
+        for c in range(1, 9):
+            m1 = (p2[c] - ks[i - 1][c]) / (p2[0] - ks[i - 1][0]) if i > 0 else (p2[c] - p1[c]) / h
+            m2 = (ks[i + 2][c] - p1[c]) / (ks[i + 2][0] - p1[0]) if i + 2 < n else (p2[c] - p1[c]) / h
+            a, b = u * u * (3 - 2 * u), u * (1 - u) ** 2 * h
+            out.append(p1[c] * (1 - a) + p2[c] * a + m1 * b - m2 * h * u * u * (1 - u))
+        return out
+
+    def sample(tt):
+        v = at(tt)
+        if handheld_amp:
+            v = list(v)
+            v[0] += handheld_amp * math.sin(tt * 31.0)
+            v[2] += handheld_amp * math.sin(tt * 43.0 + 1.0)
+        return dict(pos=(v[0], v[1], max(0.35, v[2])), target=tuple(v[3:6]), roll=v[7], fov=v[6], sx=0.0, sy=0.0)
+    cam.sample = sample
+    subs = [s for s in subjects if _is_actor(s)]
+    cam.info = dict(t=t, kind="path", subjects=subs, frame={}, fg=None)
+    return cam
+
+
 def ots(S, t, subject, over, side="right", size=0.30, fov=55.0, height=None, move="push", amount=None,
         drift=None, **kw):
     """Over-the-shoulder (V3 S6/S10, V3 S9): the camera sits behind `over`'s shoulder at shoulder height and

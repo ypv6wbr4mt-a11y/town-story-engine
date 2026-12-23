@@ -789,7 +789,7 @@
     "landed"
    ],
    "need": [
-    "verb:fly",
+    "verb:fly", "verb:glide",
     "verb:land",
     "creature:firefly",
     "fx:flying"

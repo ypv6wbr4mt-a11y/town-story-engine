@@ -17,6 +17,7 @@ plan.json
      "do": [{"who": "leo", "do": "run", "to": [-0.5, 0.5], "at": "w0"},
             {"who": "leo", "do": "face", "face": "love", "at": "w5"},
             {"who": "leo", "do": "fall", "at": "w9"}],                          fall: the IMPACT lands at that word
+     "shots": [{"at": 0, "cam": [[0, x,y,z, tx,ty,tz, fov], ["w4", ...]]}]  a free camera flight (drone), or
      "shots": [{"at": "w0", "on": "leo", "size": "medium", "height": "chest", "az": 45, "follow": true}],  optional
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
      "seed": 18,                optional: the extras' random seed (default: the beat number)
@@ -25,6 +26,8 @@ plan.json
      "fireworks": [{"at": "w2", "pos": [0, -80, 60], "color": ["#ff4fd8", "#ffd23f"], "size": 12}],  sky bursts
      "confetti": [{"at": "w0", "area": [-6, -4, 6, 4], "z": 14, "n": 120, "dur": 3}],  paper bits falling
      "wear": {"kai": [{"item": "key_neck1", "hide": "w4", "shake": 12}]},       worn on the chest / torso
+     "lightshow": [{"kind": "flicker"|"alarm"|"off", "at", "until", "pos": [[x,y,z],..]}],   the set's lamps flicker / red alarm
+     "spots": [[x, y, yaw]..], "lanes": [..], "life_gait": "scurry"                 this beat's own places for the extras
      "look": "hall_night"}      optional look override
   ]
 }
@@ -890,6 +893,17 @@ def build_beat(plan, i):
         elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
             fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
             S.effect(t, "sfx", name="whoosh", gain=0.5)
+        elif verb == "glide":                        # {"path": [[t, x, y, z], ...]}: flies like a superhero, arms ahead, facing
+            ks = [(at(k[0]), *map(float, k[1:4])) for k in d["path"]]      # where it goes ("face_to": yaw to keep instead)
+            S.effect(max(0.0, ks[0][0]), "sfx", name="whoosh", gain=d.get("gain", 0.4))
+            for q in ks:
+                for c_, v_ in zip(("root.x", "root.y", "root.z"), q[1:]):
+                    a.ch[c_].key(q[0], v_, "linear")
+            for q0, q1 in zip(ks, ks[1:]):
+                yw = d.get("face_to", math.degrees(math.atan2(-(q1[1] - q0[1]), q1[2] - q0[2])))
+                a.ch["root.yaw"].key(q0[0], yw, "linear")
+            A.pose(a, 0.0, d.get("pose") or {"torso.pitch": d.get("lean", 38), "head.nod": -d.get("lean", 38) * .8, "rarm.swing": 165, "larm.swing": d.get("larm", 165),
+                                             "lleg.swing": -22, "rleg.swing": -34}, dur=0.01, face=d.get("face", "joy"))
         elif verb == "land":
             fly_to(a, t, 0.0, d.get("dur", 0.45))
         elif verb == "hide":
@@ -918,7 +932,7 @@ def build_beat(plan, i):
         else:
             U.alive_layer(a, 0.0, dur)               # busy characters never freeze between actions
     # held reaction poses relax back to rest after ~1.6 s unless something else moves the arms first
-    UPPER = ("pose", "point", "wave", "shock", "selfie", "photo", "hold", "eat", "give", "sit", "lie", "sleep",
+    UPPER = ("pose", "glide", "point", "wave", "shock", "selfie", "photo", "hold", "eat", "give", "sit", "lie", "sleep",
              "ride", "loop", "fall", "drop", "fall_back")
     evs = [(at(d.get("at", 0.0)), d) for d in b.get("do", []) if d.get("do") in UPPER and "who" in d]
     for t_, d in evs:
@@ -964,6 +978,8 @@ def build_beat(plan, i):
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
                       yaw=pr.get("yaw", 0), scale=pr.get("scale", 1.0),
                       size=tuple(v * pr.get("scale", 1.0) for v in propinfo.size(pr["prop"])))
+            if pr.get("spin"):
+                lp["spin"] = float(pr["spin"])
             if pr.get("path"):          # moving prop: [[t, x, y, yaw(, z, pitch, scale)], ...], t = seconds or "wN"
                 lp["path"] = [tuple([at(k[0]) if isinstance(k[0], str) else at(k[0])] + [float(v) for v in k[1:]])
                               for k in pr["path"]]
@@ -981,7 +997,9 @@ def build_beat(plan, i):
                                  src.value("root.y", t_) + c_ * ah - s_ * sd, yw + pr.get("yaw", 0), pz))
                 lp["path"] = keys
                 lp["pos"] = keys[0][1:3] + (pz,)
-            if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
+            if pr.get("vis"):                # blinking prop: "vis": [["w0", true], ["w2", false], ...]
+                lp["vis"] = sorted([[0.0, True]] * (at(pr["vis"][0][0]) > 0) + [[at(v[0]), bool(v[1])] for v in pr["vis"]])
+            elif pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                 sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                 lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
                 if pr.get("hide") is not None:
@@ -1000,17 +1018,21 @@ def build_beat(plan, i):
         xs = [a.value("root.x", 0) for a in actors.values()] or [0]
         ys = [a.value("root.y", 0) for a in actors.values()] or [0]
         ko = (min(xs) - 8, min(ys) - 4, max(xs) + 8, max(ys) + 4)
-        avoid = tuple(set(cast.values()))           # extras never look like a story character
+        avoid = tuple({cast[r] for r in b.get("place", {}) if r in cast} | {cast[r] for r in ("hero", "principal") if r in cast}) \
+            if plan.p.get("extras") else tuple(set(cast.values()))           # extras never look like a story character (own extras list: nobody in this beat)
         if life[0]:
-            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + b.get("seed", i), keep_out=ko, avoid=avoid)
+            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + b.get("seed", i), keep_out=ko, avoid=avoid,
+                          avatars=plan.p.get("extras"), gait=b.get("life_gait", "walk"), speed=b.get("life_speed", 4.6), lanes=b.get("lanes"))
         if life[1]:
-            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + b.get("seed", i), avoid=avoid)
+            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + b.get("seed", i), avoid=avoid, avatars=plan.p.get("extras"),
+                         spots=b.get("spots"))
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     for ev in b.get("sfx", []):                      # [name, at, gain] or [name, at, gain, seconds] (cut short, faded)
         S.effect(at(ev[1]), "sfx", name=ev[0], gain=ev[2], dur=ev[3] if len(ev) > 3 else None)
     add_timers(S, b, at, actors, dur, plan)
     add_fx(S, b, at, dur)
+    S.lightshow = [dict(e, at=at(e.get("at", 0.0)), until=at(e["until"]) if "until" in e else dur) for e in b.get("lightshow", [])]
     for who_, items in (b["wear"].items() if isinstance(b.get("wear"), dict) else []):  # {"kai": [{"item": "key_neck1", "show", "hide", "shake": 12, "scale"}]}
         if who_ in actors:                             # worn on the chest / torso (render: worn items)
             actors[who_].worn = [dict({k: v for k, v in it.items() if k not in ("show", "hide")},
@@ -1021,6 +1043,11 @@ def build_beat(plan, i):
     if b.get("shots"):
         for sh in b["shots"]:
             on = sh.get("on")
+            if sh.get("cam"):                        # free flight: {"at", "cam": [[t, x, y, z, tx, ty, tz, fov, roll], ...], "on"}
+                t = at(sh.get("at", 0.0))
+                C.path_cam(S, 0.0 if t < 0.06 else t, [[at(k[0])] + [float(v) for v in k[1:]] for k in sh["cam"]],
+                           [actors[n] for n in (on if isinstance(on, list) else [on] if on else []) if n in actors], sh.get("shake", 0.0))
+                continue
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
                 px.visible = [(0.0, False)]
