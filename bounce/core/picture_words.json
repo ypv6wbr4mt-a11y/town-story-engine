@@ -204,7 +204,8 @@
     "set:maze_deadend",
     "set:maze_exit",
     "prop:door_leaf",
-    "prop:vault_door"
+    "prop:vault_door",
+    "prop:final_door"
    ]
   },
   {
@@ -382,7 +383,8 @@
     "set:school_hall_night",
     "set:maze_hall",
     "set:maze_deadend",
-    "set:main_street"
+    "set:main_street",
+    "set:academy_hall"
    ]
   },
   {
@@ -789,7 +791,8 @@
     "landed"
    ],
    "need": [
-    "verb:fly", "verb:glide",
+    "verb:fly",
+    "verb:glide",
     "verb:land",
     "creature:firefly",
     "fx:flying"
@@ -894,12 +897,16 @@
    "words": [
     "photo",
     "photos",
-    "picture"
+    "picture",
+    "photograph",
+    "photographs"
    ],
    "need": [
     "verb:photo",
     "prop:shelf_photo",
-    "held:camera"
+    "held:camera",
+    "prop:portrait_principal",
+    "prop:photograph"
    ]
   },
   {
@@ -965,7 +972,8 @@
    "need": [
     "prop:statue_broken",
     "prop:statue",
-    "prop:statue_mustache"
+    "prop:statue_mustache",
+    "wear:stone"
    ]
   },
   {
@@ -1224,7 +1232,8 @@
     "stone"
    ],
    "need": [
-    "prop:stone"
+    "prop:stone",
+    "wear:stone"
    ]
   },
   {

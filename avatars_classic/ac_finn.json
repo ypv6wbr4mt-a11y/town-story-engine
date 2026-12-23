@@ -1,0 +1,19 @@
+{
+  "name": "ac_finn",
+  "role": "student of 1968, turned to stone (In This Academy, part 2)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#F5CDB0",
+    "torso": "#F5CDB0",
+    "left_arm": "#F5CDB0",
+    "right_arm": "#F5CDB0",
+    "left_leg": "#F5CDB0",
+    "right_leg": "#F5CDB0"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    63690008
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959
+}

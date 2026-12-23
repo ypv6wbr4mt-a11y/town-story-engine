@@ -19,6 +19,7 @@ All your story ideas, scripts, prompts and past sessions live here.
 | In This Town, Time Is Money | `stories/time-is-money.md` | the `time-is-money` branch |
 | In This Town, Everyone Has an Element | `stories/five-elements.md` | the `claude/magical-babbage-g6wq8g` branch |
 | In This Academy, Every Student Has a Secret Power | `stories/academy.md` | the `claude/festive-cori-dhwlza` branch |
+| In This Academy, Part 2: The Final Test | `stories/academy-part-2.md` | the `claude/festive-cori-dhwlza` branch |
 
 A "branch" is a saved version of the whole project. The drawings and plans for each video stay on their branch.
 

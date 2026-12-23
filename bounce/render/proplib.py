@@ -1310,6 +1310,67 @@ def student_group(k):
         o.parent = k.root
 
 
+def final_door(k):
+    """The round FINAL TEST vault door (radius 8.4, origin = its centre, front +y): roll it aside with a path roll (8th value)."""
+    d, g, b, r = "#22263e", "#f0b93a", "#38a8ff", "#ff4a2c"
+    k.cyl(8.3, .8, (0, 0, 0), d, rot=(90, 0, 0), sides=40, rough=.3)
+    k.torus(7.7, .62, (0, .25, 0), g, rot=(90, 0, 0), seg=40, ring=8, emit=.2, rough=.28)
+    k.torus(4.8, .2, (0, .42, 0), b, rot=(90, 0, 0), seg=36, ring=6, emit=1.6)
+    k.torus(2.4, .2, (0, .42, 0), r, rot=(90, 0, 0), seg=30, ring=6, emit=1.6)
+    k.cyl(1.5, .5, (0, .5, 0), g, rot=(90, 0, 0), sides=24, emit=.2, rough=.28)
+    for i in range(12):
+        a = math.radians(30 * i)
+        k.box((.8, .5, .8), (7.7 * math.cos(a), .75, 7.7 * math.sin(a)), d, rot=(0, -30 * i, 0), rough=.3)
+        a += .26
+        k.box((1.5, .1, .3), (6.0 * math.cos(a), .45, 6.0 * math.sin(a)), b if i % 2 else r, rot=(0, -math.degrees(a), 0), emit=1.6)
+    for s, c in ((1, b), (-1, r)):
+        k.box((.24, .1, 5.2), (0, .46, s * 4.2), c, emit=1.6)
+
+
+def portrait_principal(k):
+    """The photograph of 1921 with the principal in it (covers one lab photograph; origin = frame centre, back at y 0, front +y)."""
+    g, sep, sk, hr = "#f0b93a", "#e0bd84", "#a9714b", "#1d1512"
+    k.box((6.4, .3, 8.0), (0, .15, 0), g, emit=.18, rough=.3)
+    k.box((5.3, .1, 6.9), (0, .32, 0), sep, emit=.3)
+    k.box((3.7, .25, 2.4), (0, .42, -2.25), "#17181f")
+    k.box((1.0, .1, 1.5), (0, .56, -1.7), "#f4ead6", emit=.1)
+    k.box((.36, .1, 1.6), (0, .62, -1.85), g, emit=.2)
+    k.box((2.2, .4, 2.4), (0, .5, .35), sk, emit=.25, bevel=.25)
+    k.box((2.3, .5, .62), (0, .52, 1.55), hr, bevel=.12)
+    for s in (-1, 1):
+        k.box((.22, .5, .7), (s * 1.08, .5, 1.05), hr)
+        k.box((.5, .06, .36), (s * .5, .73, .62), "#fffaf0", emit=.3)
+        k.box((.2, .08, .26), (s * .5, .76, .57), "#111111")
+        k.box((.68, .08, .13), (s * .5, .74, .98), hr, rot=(0, -s * 14, 0))
+        k.box((.72, .12, .26), (s * .36, .76, -.02), "#b9bcc4", rot=(0, s * 16, 0), bevel=.08)
+    k.box((.8, .06, .1), (0, .73, -.42), "#2a1512")
+
+
+def ac_plinth(k):
+    """A marble pedestal with gold trim for a statue: top at z 2.0, 5.6 wide."""
+    m, g = "#f3e9d6", "#f0b93a"
+    k.box((6.2, 5.2, .5), (0, 0, .25), m, rough=.2)
+    k.box((5.4, 4.4, 1.2), (0, 0, 1.05), m, rough=.2)
+    k.box((5.9, 4.9, .4), (0, 0, 1.8), m, rough=.2)
+    for z, w in ((.55, 5.7), (1.56, 5.7)):
+        k.box((w, w - 1.0, .14), (0, 0, z), g, emit=.2, rough=.28)
+    k.box((2.8, .12, .75), (0, 2.24, 1.05), g, emit=.2, rough=.28)
+
+
+def twin_crystal(k):
+    """The heart of the secret chamber: a floating crystal, half blue and half red (centre z 9), over a gold bowl."""
+    g, d = "#f0b93a", "#22263e"
+    k.cyl(3.6, .8, (0, 0, .4), d, sides=8, rough=.3)
+    k.cyl(3.0, .5, (0, 0, 1.0), g, sides=8, emit=.2, rough=.28)
+    k.cyl(1.0, 1.8, (0, 0, 2.1), d, sides=8, r2=1.6, rough=.3)
+    k.cyl(1.7, .5, (0, 0, 3.2), g, sides=8, r2=2.4, emit=.2, rough=.28)
+    for s, c in ((1, "#2f9bff"), (-1, "#ff4326")):
+        k.cyl(.02, 3.4, (s * .75, 0, 6.2), c, r2=1.5, sides=6, emit=1.25)
+        k.cyl(1.5, 5.0, (s * .75, 0, 10.4), c, r2=.02, sides=6, emit=1.25)
+        for i in range(3):
+            k.cyl(.3, 1.2, (s * (2.9 + .5 * i), .4 * i, 6.5 + 2.2 * i), c, r2=.02, sides=5, emit=1.4)
+
+
 def floor_glow(k):
     k.torus(3.0, .1, (0, 0, .1), "#ffcf45", seg=36, ring=6, emit=1.5)
 
@@ -1326,7 +1387,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "key_gold key_multi key_neck1 key_neck2 key_neck3 key_neck4 key_neck_dull key_neck_purple key_purple key_green key_coat key_coat_l key_coat_r key_swarm "
     "cage_door bracelet broken_door "
     "ac_chandelier ac_chandelier_off power_machine pm_core_idle pm_core_blue pm_core_two pm_core_crazy pm_ring secret_shelf portrait_eyes time_clock "
-    "clock_hand_long clock_hand_short student_group floor_glow").split()}
+    "clock_hand_long clock_hand_short student_group floor_glow final_door portrait_principal ac_plinth twin_crystal").split()}
 
 
 def build(name, parent=None):

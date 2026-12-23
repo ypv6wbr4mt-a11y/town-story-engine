@@ -1,0 +1,19 @@
+{
+  "name": "ac_nia",
+  "role": "student of 1989, turned to stone (In This Academy, part 2)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#8D5A3B",
+    "torso": "#8D5A3B",
+    "left_arm": "#8D5A3B",
+    "right_arm": "#8D5A3B",
+    "left_leg": "#8D5A3B",
+    "right_leg": "#8D5A3B"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    112754742554681
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959
+}

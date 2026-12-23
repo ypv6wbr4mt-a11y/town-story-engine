@@ -1,0 +1,19 @@
+{
+  "name": "ac_gabe",
+  "role": "student of 2011, turned to stone (In This Academy, part 2)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#E0AC86",
+    "torso": "#E0AC86",
+    "left_arm": "#E0AC86",
+    "right_arm": "#E0AC86",
+    "left_leg": "#E0AC86",
+    "right_leg": "#E0AC86"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    14921100234
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959
+}

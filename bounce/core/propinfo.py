@@ -137,6 +137,10 @@ PROPS = {
     "clock_hand_short": dict(size=(0.7, 0.2, 2.3)),
     "student_group": dict(size=(13.0, 12.0, 5.5)),
     "floor_glow":   dict(size=(6.0, 6.0, 0.3)),
+    "final_door":   dict(size=(16.6, 1.4, 16.6)),
+    "portrait_principal": dict(size=(6.4, 0.8, 8.0)),
+    "ac_plinth":    dict(size=(6.2, 5.2, 2.0)),
+    "twin_crystal": dict(size=(7.2, 7.2, 13.0)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

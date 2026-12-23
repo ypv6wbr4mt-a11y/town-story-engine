@@ -571,7 +571,7 @@ def add_fx(S, b, at, dur):
         if snd:
             S.effect(t0, "sfx", name=snd, gain=gain)
         S.fx.append(dict(e, t0=t0, t1=t1))
-    S.wear = [dict(w, show=at(w["show"]) if "show" in w else 0.0) for w in (b.get("wear", []) if not isinstance(b.get("wear"), dict) else [])]
+    S.wear = [dict(w, show=at(w["show"]) if "show" in w else 0.0, **({"hide": at(w["hide"])} if "hide" in w else {})) for w in (b.get("wear", []) if not isinstance(b.get("wear"), dict) else [])]
 
 
 # ------------------------------------------------------------------ build one beat

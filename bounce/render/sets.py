@@ -147,6 +147,10 @@ LOOKS["academy_arena"] = dict(LOOKS["neon_room"], stars=True, exposure=0.32, amb
     sky=[(0.0, "#ff9d6e"), (0.08, "#b85a9c"), (0.25, "#4a3a9a"), (0.6, "#1d1f66"), (1.0, "#0d1040")])
 LOOKS["academy_library"] = dict(LOOKS["room"], exposure=0.32, bloom=0.5, ambient=dict(color="#ecd3c4", strength=0.62))
 LOOKS["academy_lab"] = dict(LOOKS["cavern"], exposure=0.42, ambient=dict(color="#a2a8ee", strength=1.0))
+LOOKS["academy_lab_open"] = dict(LOOKS["academy_lab"], open=True)       # the FINAL TEST door is a plan prop (final_door), light behind
+LOOKS["academy_vault"] = dict(LOOKS["academy_lab"], exposure=0.40, bloom=0.75)
+LOOKS["academy_night"] = dict(LOOKS["academy_hall"], exposure=0.12, bloom=0.7, bloom_threshold=0.82, lights=0.16, nobody=True, win="#5f86e8",
+    ambient=dict(color="#7486d8", strength=0.55))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -1338,7 +1342,7 @@ def prop(p, fps=24):
             pz = key[4] if len(key) > 4 else z
             pitch = key[5] if len(key) > 5 else 0.0
             r.location = (px, py, pz)
-            r.rotation_euler = (math.radians(pitch), 0, math.radians(pyaw))
+            r.rotation_euler = (math.radians(pitch), math.radians(key[7]) if len(key) > 7 else 0, math.radians(pyaw))     # 8th value: roll
             f = int(round(t * fps)) + 1
             r.keyframe_insert("location", frame=f)
             r.keyframe_insert("rotation_euler", frame=f)

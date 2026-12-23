@@ -2,6 +2,10 @@
 
 Newest first. Open a link to see the whole conversation.
 
+## 8. In This Academy, Part 2 (23 Dec 2026)
+- You said "make part 2". Claude wrote the story, built the stone chamber, the rolling vault door, the 1921 photo and four
+  new students, and taught the engine to turn people to stone and back.
+
 ## 7. In This Academy (23 Dec 2026)
 - You sent the full prompt (six scenes, exact narration). Built the academy: castle, great hall, arena, library, secret lab,
   14 students in uniform, the hero and the principal.

@@ -32,8 +32,8 @@ def build(rng, lk):
         for z, h in ((.8, 1.6), (14.4, .8), (H - 1, 2.0)):
             B.box((s * (X - .1), -6, z), (.8, 106, h), g if h < 1.5 else mb)
         for y in range(-51, 46, 13):
-            A.arch_window(B, y, 7.2, 2.4, 11.6, s * X, "y", -s, glass=A.glow("#ffd9a0", 1.25, "hwin"), bars=3)
-            A.arch_window(B, y, 7.2, 17.5, 15.5, s * X, "y", -s, glass=A.glow("#ffcf8e", 1.25, "hwin2"), bars=3)
+            A.arch_window(B, y, 7.2, 2.4, 11.6, s * X, "y", -s, glass=A.glow(lk.get("win", "#ffd9a0"), 1.25 if not lk.get("win") else .8, "hwin"), bars=3)
+            A.arch_window(B, y, 7.2, 17.5, 15.5, s * X, "y", -s, glass=A.glow(lk.get("win", "#ffcf8e"), 1.25 if not lk.get("win") else .8, "hwin2"), bars=3)
         cutaway(B.build(), (s * X, 0, 0), (-s, 0, 0), margin=1.2)
         # balcony with students, columns, banners
         C = Batch("ah_balc%d" % s)
@@ -60,14 +60,14 @@ def build(rng, lk):
     for z, h in ((.8, 1.6), (H - 1, 2.0)):
         B.box((0, Y0 + .1, z), (62, .8, h), mb)
     for x in (-23, 23):
-        A.arch_window(B, x, 8, 17, 16, Y0, "x", 1, glass=A.glow("#ffcf8e", 1.25, "hwin2"))
+        A.arch_window(B, x, 8, 17, 16, Y0, "x", 1, glass=A.glow(lk.get("win", "#ffcf8e"), 1.25 if not lk.get("win") else .8, "hwin2"))
     # the wheel window: stained glass in gold
     cz, R = 24.5, 9.0
     cols = ("#ffb63d", "#ff6d4a", "#4aa8ff", "#7a5cff", "#ffe08a", "#38c6d9")
     for ring, (r0, r1, n) in enumerate(((1.6, 4.6, 12), (5.0, R, 24))):
         for i in range(n):
             a0, a1 = 2 * math.pi * (i + .06) / n, 2 * math.pi * (i + .94) / n
-            A.poly(B, [(r * math.cos(a), Y0 + .3, cz + r * math.sin(a)) for r, a in ((r0, a0), (r1, a0), (r1, a1), (r0, a1))], A.glow(cols[(i + ring * 2) % 6], 1.2, "glass"))
+            A.poly(B, [(r * math.cos(a), Y0 + .3, cz + r * math.sin(a)) for r, a in ((r0, a0), (r1, a0), (r1, a1), (r0, a1))], A.glow(cols[(i + ring * 2) % 6], .45 if lk.get("win") else 1.2, "glass"))
     A.poly(B, [(1.4 * math.cos(2 * math.pi * i / 16), Y0 + .35, cz + 1.4 * math.sin(2 * math.pi * i / 16)) for i in range(16)], A.glow("#ffffff", 1.3, "glass"))
     for i in range(40):
         a = 2 * math.pi * i / 40
@@ -99,9 +99,9 @@ def build(rng, lk):
     St.build()
     W = Batch("ah_front")
     W.box((0, Y1 + .5, H / 2), (62, 1, H), wall)
-    A.arch_window(W, 0, 14, .5, 24, Y1, "x", -1, glass=A.glow("#ffcf8e", 1.2, "hwin2"), bars=4)
+    A.arch_window(W, 0, 14, .5, 24, Y1, "x", -1, glass=A.glow(lk.get("win", "#ffcf8e"), 1.2 if not lk.get("win") else .8, "hwin2"), bars=4)
     for x in (-21, 21):
-        A.arch_window(W, x, 8, 3, 26, Y1, "x", -1, glass=A.glow("#ffcf8e", 1.2, "hwin2"))
+        A.arch_window(W, x, 8, 3, 26, Y1, "x", -1, glass=A.glow(lk.get("win", "#ffcf8e"), 1.2 if not lk.get("win") else .8, "hwin2"))
     cutaway(W.build(), (0, Y1, 0), (0, -1, 0), margin=1.2)
     T = Batch("ah_ceil")
     T.box((0, -6, H + .5), (64, 108, 1), A.M("ceil", "#efe2c8", .7))

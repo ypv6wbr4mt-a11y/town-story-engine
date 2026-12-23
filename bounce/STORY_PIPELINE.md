@@ -374,6 +374,12 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 - `glide`: fly along a path, `"path": [[t, x, y, z], ...]`. Beat `lightshow`: `flicker`, `off`, `alarm`. Prop `vis` / `spin`.
 - Plan `extras`: your own list of background people (nobody twice until all are used); beat `spots`, `life_faces`.
 - `wear` kind `eyes2`: one blue and one red glowing eye. Props `power_machine` + `pm_core_*` + `pm_ring`, `ac_chandelier`.
+- Part 2 (`examples/academy2/make_plan.py`): set `academy_vault` (stone chamber; crystal = prop `twin_crystal` at 0,-25),
+  looks `academy_lab_open` (round door gone: add prop `final_door` and roll it aside) and `academy_night` (dark, empty hall).
+- `wear` kind `stone`: turns to stone at `show` (feet to head) and wakes at `hide`. No `show` = stone from the start. The body
+  is frozen in the picture, but `check` still sees the actor moving: end a run where it freezes. Use face `scream` or `shock`
+  (`terror` looks angry). `eyes2` takes `"only": "red"`.
+- Prop paths take an 8th value, roll in degrees: `[t, x, y, yaw, z, pitch, scale, roll]`. `portrait_principal`: pos = its middle.
 - Magic effects (`fx*`) are light: the "goes through" check ignores them.
 
 ## 4. Render

@@ -50,6 +50,9 @@ FACES = os.path.join(ROOT, "assets", "generated", "faces")
 
 data = json.load(open(bake_path))
 frames = data["frames"]
+if any(w.get("kind") == "stone" for w in data.get("wear") or []):
+    import elements
+    elements.freeze(data["wear"], frames, data["fps"])
 # per-joint euler order (limbs "XZY" = Roblox CFrame.Angles(raise, twist, swing)); old bakes: all "XYZ"
 JOINT_ORDER = data.get("joint_order", {})
 SET_NAME = data.get("set", "baseplate")

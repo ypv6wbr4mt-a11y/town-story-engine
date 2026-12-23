@@ -47,19 +47,43 @@ def build(rng, lk):
                 B.box(c, (w * .985, d + .4, 1.96) if axis == "x" else (d + .4, w * .985, 1.96), rng.choice(st))
                 u += w
     B = Batch("lb_back")
-    blocks(B, Y0, "x", 1, -24, 24)
-    n, cz = 40, 9.5
+    n, cz, op = 40, 9.5, lk.get("open")
+    if op:                                                                                   # the door has rolled away: a round hole,
+        blocks(B, Y0, "x", 1, -24, -14)                                                      # a tunnel of light, stone figures inside
+        blocks(B, Y0, "x", 1, 15.5, 24)
+        for ix in range(-13, 13):
+            for iz in range(0, 22):
+                if math.hypot(ix * 1.2 + .6, iz + .5 - cz) > 7.7:
+                    B.box((ix * 1.2 + .6, Y0 + .3, iz + .5), (1.19, 1.4, .98), st[(ix // 3 + iz // 2) % 4])
+        tun = A.M("lab_tun", "#39426f", .8, .1)
+        for i in range(16):
+            a0, a1 = 2 * math.pi * i / 16, 2 * math.pi * (i + 1) / 16
+            p = [(7.9 * math.cos(a), cz + 7.9 * math.sin(a)) for a in (a0, a1)]
+            A.poly(B, [(p[0][0], Y0 + .8, p[0][1]), (p[1][0], Y0 + .8, p[1][1]), (p[1][0], Y0 - 22, p[1][1]), (p[0][0], Y0 - 22, p[0][1])], tun)
+        A.poly(B, [(9, Y0 - 21.8, 0), (-9, Y0 - 21.8, 0), (-9, Y0 - 21.8, 19), (9, Y0 - 21.8, 19)], A.glow("#9cc2ff", 1.35, "labdeep"))
+        B.box((0, Y0 - 11, 1.9), (9, 22, .6), st[0])
+        rock = A.M("lab_rock", "#3b4266", .95)
+        for x, y, h in ((-3.6, -5, 0), (3.6, -6, .9), (-1.2, -11, .1), (1.7, -14, 1.2)):       # four stone students in the light
+            for c, s_ in (((x, Y0 + y, 5.3), (2, 1, 2)), ((x - 1.5, Y0 + y, 5.3 + h), (1, 1, 2)), ((x + 1.5, Y0 + y, 5.3), (1, 1, 2)), ((x, Y0 + y, 3.2), (2, 1, 2.2)), ((x, Y0 + y, 6.95), (1.25, 1.2, 1.25))):
+                B.box(c, s_, rock)
+        for i in range(n):
+            a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+            A.poly(B, [(q * math.cos(a), Y0 + 1.25, cz + q * math.sin(a)) for q, a in ((7.3, a0), (9.3, a0), (9.3, a1), (7.3, a1))], g)
+        S.point((0, Y0 + 3, 9), "#7fa8ff", 3200, 3.0).data.use_shadow = False
+        S.point((0, Y0 - 10, 13), "#9fc0ff", 2600, 3.0).data.use_shadow = False
+    else:
+        blocks(B, Y0, "x", 1, -24, 24)
     PB = lambda a, z, d=0.0: (a, Y0 + 1.0 + d, z)
-    for r0, r1, d, m in ((0, 7.0, .7, steel), (7.0, 8.4, 1.1, g), (4.6, 5.0, .85, blue), (2.2, 2.6, .9, red), (0, 1.5, 1.2, g)):
+    for r0, r1, d, m in (() if op else ((0, 7.0, .7, steel), (7.0, 8.4, 1.1, g), (4.6, 5.0, .85, blue), (2.2, 2.6, .9, red), (0, 1.5, 1.2, g))):
         for i in range(n):
             a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
             A.poly(B, [PB(q * math.cos(a), cz + q * math.sin(a), d) for q, a in ((r0, a0), (r1, a0), (r1, a1), (r0, a1))][(1 if r0 == 0 else 0):], m)
-    for i in range(12):
+    for i in range(0 if op else 12):
         a = 2 * math.pi * i / 12
         B.box((7.7 * math.cos(a), Y0 + 2.2, cz + 7.7 * math.sin(a)), (.8, .5, .8), steel)
         a += .26
         A.poly(B, [PB(q * math.cos(a + w), cz + q * math.sin(a + w), .8) for q, w in ((5.2, -.03), (6.8, -.03), (6.8, .03), (5.2, .03))], blue if i % 2 else red)
-    for zz, m in ((1, blue), (-1, red)):                                                     # light leaking along the seam
+    for zz, m in () if op else ((1, blue), (-1, red)):                                                     # light leaking along the seam
         A.poly(B, [PB(-.12, cz + zz * 1.6, .86), PB(.12, cz + zz * 1.6, .86), PB(.12, cz + zz * 6.9, .86), PB(-.12, cz + zz * 6.9, .86)], m)
     for s in (-1, 1):                                                                        # the chained doors
         x = s * 16.5

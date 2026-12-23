@@ -1,0 +1,15 @@
+{
+ "use": "secret stone chamber behind the FINAL TEST door: students turned to stone, a two-colour crystal, blue and red light, villain's lair",
+ "look": "academy_vault",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -16,
+  -22,
+  16,
+  20
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

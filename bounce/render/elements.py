@@ -11,6 +11,9 @@ Plan format (beat "fx", resolved by plan_story.add_fx; anim.Scene.bake turns anc
 Anchors: [x, y, z] or "<who>.r" | ".l" (hands) | ".chest" | ".head" | ".feet". Elements: ELS below.
 Beat "wear": [{"who": "guard1", "kind": "mask"}, {"who": "mayor", "kind": "beard", "show": "w2"},
               {"who": "mayor", "kind": "eyes", "show": "w1"}]   (eyes = glowing, cycling through the five colours)
+    kind "eyes2" = one blue and one red eye ("only": "blue" | "red" = just that one). Every kind takes "hide".
+    kind "stone": the person turns to stone from the feet up at "show" (no "show" = a statue from the start) and stands
+    dead still, in the pose of that moment; at "hide" they turn back, from the head down. "dur": seconds it takes (0.7).
 """
 import math
 import random
@@ -419,9 +422,101 @@ def build(fx, fps, nframes):
             debris(tr[0], f0, fps, sz, e.get("color", "#8b8f9c"), e.get("dur", 1.6), rng, nframes)
 
 
+def freeze(items, frames, fps):
+    """Stone people do not move: hold the pose of the moment they turned (called before the poses are keyed)."""
+    for w in items or []:
+        if w["kind"] != "stone":
+            continue
+        a = min(len(frames) - 1, int(round((w["show"] + .45 * w.get("dur", .7)) * fps)) if w.get("show") else 0)
+        b = int(round(w["hide"] * fps)) if "hide" in w else len(frames)
+        src = frames[a or min(8, len(frames) - 1)]["actors"][w["who"]]      # stone from the start: the pose once it has settled
+        for i in range(a, min(b, len(frames))):
+            st = frames[i]["actors"][w["who"]]
+            keep = {k: st[k] for k in ("vis",) if k in st}
+            frames[i]["actors"][w["who"]] = dict(src, **keep)
+
+
+def stone(w, rig, fps):
+    """Mix every material of a rig towards grey rock below a height that climbs (or sinks again), with a glowing edge."""
+    keys, d = [], w.get("dur", .7)
+    lo, hi = -.6, w.get("top", 9.0)
+    if w.get("show"):
+        keys += [(w["show"], lo), (w["show"] + d, hi)]
+    else:
+        keys += [(0, hi)]
+    if "hide" in w:
+        keys += [(w["hide"], hi), (w["hide"] + d, lo)]
+    done = set()
+    for ob in rig["collection"].objects:
+        if ob.type != "MESH":
+            continue
+        for m in ob.data.materials:
+            if not m or not m.use_nodes or m.name in done:
+                continue
+            done.add(m.name)
+            nt = m.node_tree
+            N, L = nt.nodes.new, nt.links.new
+            bs = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if not bs:
+                continue
+            inp = bs.inputs["Base Color"]
+
+            def mth(op, a, b, clamp=False):
+                n = N("ShaderNodeMath")
+                n.operation, n.use_clamp = op, clamp
+                for k, v in enumerate((a, b)):
+                    if isinstance(v, (int, float)):
+                        n.inputs[k].default_value = v
+                    else:
+                        L(v, n.inputs[k])
+                return n.outputs[0]
+            bw = N("ShaderNodeRGBToBW")
+            col = N("ShaderNodeRGB")
+            if inp.is_linked:
+                src = inp.links[0].from_socket
+            else:
+                col.outputs[0].default_value = inp.default_value
+                src = col.outputs[0]
+            L(src, bw.inputs[0])
+            tc, nz = N("ShaderNodeTexCoord"), N("ShaderNodeTexNoise")
+            nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 2.6, 8.0
+            L(tc.outputs["Object"], nz.inputs["Vector"])
+            tone = mth("ADD", mth("ADD", mth("MULTIPLY", mth("POWER", bw.outputs[0], .55), .42), .13), mth("MULTIPLY", mth("SUBTRACT", nz.outputs["Fac"], .5), .34), True)
+            grey = N("ShaderNodeCombineColor")
+            for k, v in enumerate((.98, 1.0, 1.06)):
+                L(mth("MULTIPLY", tone, v), grey.inputs[k])
+            geo, sep, h = N("ShaderNodeNewGeometry"), N("ShaderNodeSeparateXYZ"), N("ShaderNodeValue")
+            L(geo.outputs["Position"], sep.inputs[0])
+            edge = mth("ADD", sep.outputs["Z"], mth("MULTIPLY", nz.outputs["Fac"], .9))
+            fac = mth("MULTIPLY", mth("SUBTRACT", mth("ADD", h.outputs[0], .45), edge), 6.0, True)
+            mix = N("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            L(fac, mix.inputs[0])
+            L(src, mix.inputs[6])
+            L(grey.outputs[0], mix.inputs[7])
+            L(mix.outputs[2], inp)
+            glow = mth("SUBTRACT", 1.0, mth("ABSOLUTE", mth("MULTIPLY", mth("SUBTRACT", mth("ADD", h.outputs[0], .45), edge), 3.2), 0), True)
+            bs.inputs["Emission Color"].default_value = (.55, .85, 1.0, 1)
+            L(mth("MULTIPLY", glow, 1.6 if len(keys) > 1 else 0.0), bs.inputs["Emission Strength"])
+            for t, v in keys:
+                h.outputs[0].default_value = v
+                h.outputs[0].keyframe_insert("default_value", frame=int(round(t * fps)) + 1)
+            ac = nt.animation_data.action if nt.animation_data else None
+            try:
+                fcs = ac.fcurves
+            except AttributeError:
+                fcs = [c for la in ac.layers for st in la.strips for bg in st.channelbags for c in bg.fcurves]
+            for c in fcs:
+                for kp in c.keyframe_points:
+                    kp.interpolation = "LINEAR"
+
+
 def wear(items, rigs, fps, nframes):
     """Masks, the old man's beard and glowing eyes: small boxes parented to the head."""
     for w in items or []:
+        if w["kind"] == "stone":
+            stone(w, rigs[w["who"]], fps)
+            continue
         head = rigs[w["who"]]["parts"]["Head"]
         bb = [Vector(c) for c in head.bound_box]
         lo = Vector([min(c[i] for c in bb) for i in range(3)])
@@ -439,6 +534,9 @@ def wear(items, rigs, fps, nframes):
             o.keyframe_insert("hide_render", frame=0)
             o.hide_render = False
             o.keyframe_insert("hide_render", frame=f0)
+            if "hide" in w:
+                o.hide_render = True
+                o.keyframe_insert("hide_render", frame=int(round(w["hide"] * fps)) + 1)
             return o
         if w["kind"] == "mask":
             bx(0, 0, W * 1.0, H * .92, "#eceff4", .03, .2, bevel=.1)
@@ -463,5 +561,7 @@ def wear(items, rigs, fps, nframes):
                         o.keyframe_insert("hide_render", frame=f)
         elif w["kind"] == "eyes2":                       # two glowing eyes in two different colours (blue + red)
             for s_, el in ((-1, "red"), (1, "blue")):
+                if w.get("only", el) != el:
+                    continue
                 bx(s_ * W * .16, H * .045, W * .21, H * .24, ELS[el], .03, .1, emit=1.6, bevel=.045)
                 bx(s_ * W * .16, H * .055, W * .075, H * .1, "#ffffff", .1, .06, emit=1.5, bevel=.02)

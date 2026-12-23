@@ -16,6 +16,9 @@ import math
 ASPECT = 9 / 16.0
 
 
+CENTRED = {"portrait_principal"}          # wall pictures: pos is the middle of the picture, not its foot
+
+
 def _sub(a, b):
     return [a[k] - b[k] for k in range(3)]
 
@@ -211,7 +214,7 @@ def check(S, fps=12):
         if pr.get("kind") not in ("lib", "box") or not pr.get("said"):   # only props this beat's line names
             continue
         (x, y, z), (sx, sy, sz) = pr["pos"], pr["size"]
-        c = [x, y, z + sz / 2]
+        c = [x, y, z if pr.get("prop") in CENTRED else z + sz / 2]
         if pr.get("path"):                                 # moving prop: judged where it is during each shot
             c = None
         best = 0.0
