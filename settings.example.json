@@ -29,5 +29,9 @@
       "peak_max": -1,
       "voice_over_music": 6
     }
+  },
+  "sound": {
+    "music_db": 15,
+    "sfx_db": -1
   }
 }

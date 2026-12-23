@@ -21,7 +21,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.dirname(HERE)
 ROOT = os.path.dirname(B)
 sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT)
 import post  # noqa: E402
+import settings  # noqa: E402
+
+SOUND = settings.load()["sound"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("clip")
@@ -36,7 +40,7 @@ ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
-ap.add_argument("--music-db", default="15", help="music bed level under the voice, dB")
+ap.add_argument("--music-db", default=None, help="music bed level under the voice, dB (default: settings \"sound\")")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
 
@@ -146,7 +150,8 @@ post.captions(fdir, data)
 
 # ------------------------------------------------------------------ 4. audio + encode
 subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % tm["duration"]], cwd=clip,
-               check=True, env=dict(os.environ, MUSIC_DB=args.music_db))
+               check=True, env=dict(os.environ, MUSIC_DB=str(args.music_db or SOUND["music_db"]),
+                                    SFX_DB=os.environ.get("SFX_DB") or str(SOUND["sfx_db"])))
 post.sheet(fdir, clip, FPS, per=FPS * 3, cols=8, w=120)
 silent = os.path.join(clip, "silent.mp4")
 post.encode(fdir, silent, FPS)

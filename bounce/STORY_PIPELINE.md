@@ -382,7 +382,7 @@ Steps, in order:
 3. Apply the vivid grade.
 4. Generate foley and ambience.
 5. Add one-word captions.
-6. Mix: voice, music (`MUSIC_DB`), effects, ambience; -14 LUFS.
+6. Mix: voice, music and effects (settings "sound"), ambience; -14 LUFS.
 7. Write `out.mp4` and contact sheets.
 
 The raw segment frames stay in `segs/` without grading or captions, so the look and the captions can change without
