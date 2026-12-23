@@ -19,8 +19,11 @@ plan.json
             {"who": "leo", "do": "fall", "at": "w9"}],                          fall: the IMPACT lands at that word
      "shots": [{"at": "w0", "on": "leo", "size": "medium", "height": "chest", "az": 45, "follow": true}],  optional
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
+     "seed": 18,                optional: the extras' random seed (default: the beat number)
      "bus": "w2",               a school bus passes behind (school_front)
-     "sfx": [["sparkle", "w5", 0.5]],
+     "sfx": [["sparkle", "w5", 0.5]],   [name, at, gain(, seconds)]
+     "fireworks": [{"at": "w2", "pos": [0, -80, 60], "color": ["#ff4fd8", "#ffd23f"], "size": 12}],  sky bursts
+     "confetti": [{"at": "w0", "area": [-6, -4, 6, 4], "z": 14, "n": 120, "dur": 3}],  paper bits falling
      "look": "hall_night"}      optional look override
   ]
 }
@@ -30,7 +33,7 @@ Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+lie, sleep (on: bed; dur 0.04 = already lying at the cut), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
 """
@@ -87,9 +90,15 @@ class Plan:
             times = [[i / 2.6, (i + 1) / 2.6] for i in range(len(words))]
             dur = len(words) / 2.6 + 0.5
         k = 0
+        last_end = 0.0
         for b in beats:
             bw = _words(b["text"])
             b["_wt"] = []
+            if not bw:                           # silent beat (no narration): {"text": "", "dur": 3.0}
+                t_s = last_end + b.get("after", 0.35)
+                b["_wt"] = [t_s]
+                last_end = t_s + b.get("dur", 2.0) - b.get("after", 0.35)
+                continue
             for w in bw:
                 # tolerate small mismatches: search forward a few words for the same word
                 j = k
@@ -98,10 +107,14 @@ class Plan:
                 if j >= len(words) or _norm(words[j]) != _norm(w):
                     j = min(k, len(words) - 1)
                 b["_wt"].append(times[j][0])
+                last_end = times[j][1]
                 k = j + 1
+        for i, b in enumerate(beats):          # "lead": s = the beat starts that long before its first word
+            t0 = 0.0 if i == 0 else b["_wt"][0] - (b.get("lead", 0.0) if b["text"].strip() else 0.0)
+            b["_lead_t0"] = t0
         for i, b in enumerate(beats):
-            t0 = 0.0 if i == 0 else b["_wt"][0]
-            t1 = beats[i + 1]["_wt"][0] if i + 1 < len(beats) else dur
+            t0 = b["_lead_t0"]
+            t1 = beats[i + 1]["_lead_t0"] if i + 1 < len(beats) else dur
             b["_t0"], b["_t1"] = t0, t1
         self.duration = dur
 
@@ -446,6 +459,73 @@ def _depth_at(a, t):
     return d
 
 
+# ------------------------------------------------------------------ wrist timers + glowing texts (time_is_money)
+# beat "timers": {"mom": {"from": "00:04:12", "count": true, "show": "w3", "hide": "w9", "stop": "w8",
+#                         "keys": [["w5", "00:00:00"], ["w6", "+86400"]], "color": "#22d3ee", "size": 1.0}}
+#   a glowing timer band on the person's LEFT wrist (rendered by blender_render). "count": tick down one second per
+#   second from the last value (until "stop"); "keys" set a value ("+N"/"-N" = add/remove seconds; any other text,
+#   e.g. "3 DAYS", is shown as it is). Plan top-level "timer_bands": true gives every extra a glowing band too;
+#   a beat's "bands_off": "w4" takes them off (crowd pulls off timers).
+# beat "texts": [{"text": "23:59", "pos": [x, y, z], "size": 4, "color": "#22d3ee", "yaw": 0, "show", "hide",
+#                 "emit": 6}] glowing text in the world (a giant clock face, a billboard caption).
+
+def _tsec(v):
+    m = re.match(r"^(\d+):(\d\d):(\d\d)$", str(v).strip())
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) if m else None
+
+
+def _tfmt(sec):
+    sec = max(0, int(sec))
+    return "%02d:%02d:%02d" % (sec // 3600, (sec % 3600) // 60, sec % 60)
+
+
+def add_timers(S, b, at, actors, dur, plan):
+    for name, tm in (b.get("timers") or {}).items():
+        if name not in actors:
+            continue
+        show = at(tm["show"]) if "show" in tm else 0.0
+        hide = at(tm["hide"]) if "hide" in tm else None
+        stop = at(tm["stop"]) if "stop" in tm else (dur + 1 if tm.get("count") else 0.0)
+        sets = sorted([(at(k[0]), str(k[1])) for k in tm.get("keys", [])])
+        cur = str(tm.get("from", "00:00:00"))
+        keys = [[0.0, cur]]
+        step = 1.0 / float(tm.get("rate", 1.0))
+        ev = [(tt, 0, val) for tt, val in sets]
+        if tm.get("count"):
+            n = 1
+            while n * step <= min(stop, dur):
+                ev.append((n * step, 1, None))
+                n += 1
+        for tt, kind, val in sorted(ev, key=lambda e: (e[0], e[1])):
+            if kind == 0:
+                cur = _tfmt(_tsec(cur) + int(val)) if val[:1] in "+-" and _tsec(cur) is not None else val
+            else:
+                s_ = _tsec(cur)
+                if s_ is None or s_ <= 0:
+                    continue
+                cur = _tfmt(s_ - 1)
+            keys.append([round(tt, 3), cur])
+        vis = [[0.0, show <= 0.0]] + ([[show, True]] if show > 0 else []) + ([[hide, False]] if hide is not None else [])
+        actors[name].timers = dict(keys=keys, vis=vis, color=tm.get("color", "#22d3ee"), size=tm.get("size", 1.0))
+        if "show" in tm and show > 0:
+            S.effect(show, "sfx", name=tm.get("show_sfx", "ui_pop"), gain=0.35)
+    if plan.p.get("timer_bands"):
+        off = at(b["bands_off"]) if "bands_off" in b else None
+        for a in S.actors:
+            if getattr(a, "extra", False) and not getattr(a, "timers", None) and not a.name.startswith("_spot"):
+                vis = [[0.0, True]] + ([[off + (sum(map(ord, a.name)) % 7) * 0.06, False]] if off is not None else [])
+                a.timers = dict(keys=[[0.0, ""]], vis=vis, color=["#22d3ee", "#f472b6", "#a78bfa"][sum(map(ord, a.name)) % 3],
+                                size=1.0, band=True)
+    S.texts = []
+    for tx in b.get("texts", []):
+        show = at(tx["show"]) if "show" in tx else 0.0
+        vis = [[0.0, show <= 0.0]] + ([[show, True]] if show > 0 else [])
+        if "hide" in tx:
+            vis.append([at(tx["hide"]), False])
+        S.texts.append(dict(text=tx["text"], pos=list(tx["pos"]), size=tx.get("size", 2.0), color=tx.get("color", "#22d3ee"),
+                            yaw=tx.get("yaw", 0.0), emit=tx.get("emit", 6.0), vis=vis, panel=tx.get("panel")))
+
+
 # ------------------------------------------------------------------ build one beat
 
 def build_beat(plan, i):
@@ -474,6 +554,9 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].bug_start = float(st)
             bug_to(actors[name], 0.0, float(st), 0.0)
+    for name, n in (b.get("scars") or {}).items():      # "scars": {"me": 9} = starts the beat with that many scars
+        if name in actors:
+            actors[name].scar_keys = [(0.0, int(n))]
     for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
         if name in actors:
             actors[name].fly_start = float(h)
@@ -637,7 +720,8 @@ def build_beat(plan, i):
             else:
                 lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                 lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
-            done = U.lie(a, t, lx, ly, lz, lyaw, face="sleep" if verb == "sleep" else d.get("face"))
+            done = U.lie(a, t, lx, ly, lz, lyaw, dur=float(d.get("dur", 0.45)),
+                         face="sleep" if verb == "sleep" else d.get("face"))
             if verb == "sleep":
                 U.sleep_layer(a, done, dur)
         elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
@@ -684,6 +768,18 @@ def build_beat(plan, i):
             else:
                 S.effect(t, "sfx", name="boing" if st_ < 3 else "whoosh", gain=0.6)
                 S.effect(t, "sparkle", pos=(px, py, 5.2 if st_ < 3 else 3.5), n=2, area=0.8)
+            reactions.append((t, a))
+        elif verb in ("scar", "heal"):               # {"to": n} a new scar pops onto the body / heal: all gone
+            n_ = 0 if verb == "heal" else int(d.get("to", 1))
+            if not hasattr(a, "scar_keys"):
+                a.scar_keys = [(0.0, 0)]
+            a.scar_keys.append((t, n_))
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            if verb == "heal":
+                S.effect(t, "sparkle", pos=(px, py, 3.0), n=4, area=1.4)
+                S.effect(t, "sfx", name="sparkle", gain=0.6)
+            else:
+                S.effect(t, "sfx", name=d.get("sfx", "hit_soft_light"), gain=0.6)
             reactions.append((t, a))
         elif verb == "cure":                         # drawn cootie shot: spots/antennae/wings gone, lands
             bug_to(a, t, 0.0, 0.15)
@@ -789,6 +885,12 @@ def build_beat(plan, i):
         _contact(S, actors[na], actors[nb], at(c0), at(c1) if c1 != "end" else dur)
     for fr in b.get("frames", []):                   # invisible framing box for "prop:<name>" shots (aerials):
         S.props.append(dict(kind="frame", name=fr["name"], pos=tuple(fr["pos"]), size=tuple(fr["size"]), yaw=0))
+    for fw in b.get("fireworks", []):                # {"at": "w3", "pos": [x, y, z], "color": "#ff4fd8" | [..], "size": 12}
+        S.effect(at(fw.get("at", 0.0)), "fireworks", **{k: v for k, v in fw.items() if k != "at"})
+        if fw.get("sfx", "pop") and fw.get("sfx") != "none":
+            S.effect(at(fw.get("at", 0.0)), "sfx", name=fw.get("sfx", "ui_pop"), gain=fw.get("gain", 0.35))
+    for cf in b.get("confetti", []):                 # {"at": "w0", "area": [x0, y0, x1, y1], "z": 14, "n": 120, "dur": 3}
+        S.effect(at(cf.get("at", 0.0)), "confetti", **{k: v for k, v in cf.items() if k != "at"})
     for sg in b.get("signs", []):                    # floating sign: {"text": "3 DAYS", "over": "lily" | "pos": [x,y,z],
         show = at(sg.get("show", 0.0))               #   "show": "w0", "hide": "w5", "color": "#facc15", "size": 1.0}
         if sg.get("over") in actors:
@@ -807,7 +909,7 @@ def build_beat(plan, i):
             if pr.get("on"):
                 px, py, pz = propinfo.place_on(b.get("set", "baseplate"), pr["on"], pr.get("x"), pr.get("y"))
             else:
-                px, py, pz = (list(pr["pos"]) + [0.0])[:3]
+                px, py, pz = (list(pr.get("pos", [0.0, 0.0])) + [0.0])[:3]
             nm = pr.get("name", pr["prop"])
             said = any(w and re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
@@ -819,6 +921,17 @@ def build_beat(plan, i):
                 for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                     if len(lp["path"][k_]) == 4:
                         lp["path"][k_] = lp["path"][k_] + (pz,)
+            if pr.get("trail") in actors:   # pushed / carried along: {"trail": "banker", "ahead": 3.6} keeps the prop
+                src = actors[pr["trail"]]   # that far in front of the person, facing their way (a cart, a pram)
+                ah, sd, keys, n_ = pr.get("ahead", 3.0), pr.get("side", 0.0), [], int(dur * 12) + 1
+                for k_ in range(n_):        # "side": shift to the person's left (+) / right (-), e.g. two pushers
+                    t_ = k_ / 12.0
+                    yw = src.value("root.yaw", t_)
+                    c_, s_ = math.cos(math.radians(yw)), math.sin(math.radians(yw))
+                    keys.append((t_, src.value("root.x", t_) - s_ * ah - c_ * sd,
+                                 src.value("root.y", t_) + c_ * ah - s_ * sd, yw + pr.get("yaw", 0), pz))
+                lp["path"] = keys
+                lp["pos"] = keys[0][1:3] + (pz,)
             if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                 sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                 lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
@@ -840,13 +953,14 @@ def build_beat(plan, i):
         ko = (min(xs) - 8, min(ys) - 4, max(xs) + 8, max(ys) + 4)
         avoid = tuple(set(cast.values()))           # extras never look like a story character
         if life[0]:
-            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + i, keep_out=ko, avoid=avoid)
+            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + b.get("seed", i), keep_out=ko, avoid=avoid)
         if life[1]:
-            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
+            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + b.get("seed", i), avoid=avoid)
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
-    for name, tt, g in b.get("sfx", []):
-        S.effect(at(tt), "sfx", name=name, gain=g)
+    for ev in b.get("sfx", []):                      # [name, at, gain] or [name, at, gain, seconds] (cut short, faded)
+        S.effect(at(ev[1]), "sfx", name=ev[0], gain=ev[2], dur=ev[3] if len(ev) > 3 else None)
+    add_timers(S, b, at, actors, dur, plan)
     # shots
     group = list(actors.values())
     if b.get("shots"):

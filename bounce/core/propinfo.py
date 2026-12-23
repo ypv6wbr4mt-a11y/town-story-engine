@@ -38,6 +38,7 @@ PROPS = {
     "console":      dict(size=(3.0, 1.6, 2.6)),
     "skateboard":   dict(size=(0.9, 2.8, 0.45)),
     "bike":         dict(size=(0.7, 4.6, 3.0)),
+    "bike_old":     dict(size=(0.7, 4.6, 2.9)),
     "swing_set":    dict(size=(10.0, 4.0, 7.0)),
     "bleachers":    dict(size=(12.0, 6.0, 4.5)),
     "stairs":       dict(size=(5.0, 6.0, 3.0)),
@@ -71,6 +72,33 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # shrinking coins (2026-12-06)
+    "coin":         dict(size=(0.84, 0.12, 0.84), hand=True),
+    "ledger":       dict(size=(1.9, 0.5, 2.4), hand=True),
+    "stink_bomb":   dict(size=(0.9, 0.9, 1.15), hand=True),
+    "paintbrush":   dict(size=(0.42, 0.22, 2.3), hand=True),
+    "donut":        dict(size=(0.96, 0.96, 0.8), hand=True),
+    "donut_box":    dict(size=(2.2, 1.6, 0.6), hand=True),
+    "broom":        dict(size=(1.5, 0.45, 5.4), hand=True, grip=(0.0, -2.6, -1.7)),
+    "hammer":       dict(size=(0.9, 0.35, 1.75), hand=True),
+    "mitten":       dict(size=(0.9, 0.5, 1.1), hand=True),
+    "lunch":        dict(size=(1.4, 0.7, 1.25), hand=True),
+    "coin_pile":    dict(size=(2.6, 2.6, 1.3)),
+    "coin_burst":   dict(size=(3.6, 2.4, 3.4)),
+    "coin_cart":    dict(size=(4.4, 4.2, 6.4)),
+    "ledger_open":  dict(size=(5.0, 3.4, 0.7)),
+    "stink_cloud":  dict(size=(8.0, 5.0, 5.6)),
+    "trash_can":    dict(size=(2.0, 2.0, 2.9)),
+    "statue":       dict(size=(4.4, 4.4, 9.9)),
+    "statue_mustache": dict(size=(4.4, 4.4, 9.9)),
+    "fence":        dict(size=(8.2, 0.6, 3.4)),
+    "vault_door":   dict(size=(7.2, 1.2, 7.4)),
+    "vault_lever":  dict(size=(1.0, 0.6, 2.3)),
+    # time is money (2026-12-15)
+    "bread":        dict(size=(1.5, 0.8, 0.7), hand=True),
+    "wrist_timer":  dict(size=(1.3, 0.25, 0.8), hand=True),
+    "glass_door":   dict(size=(3.4, 0.3, 7.8)),
+    "hover_car":    dict(size=(2.6, 5.8, 2.4)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -80,6 +108,9 @@ SURFACES = {
     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
+    "bank_inside": {"bank_desk": (-7.0, -6.6, 1.0, -3.4, 2.6)},
+    "apartment": {"counter": (8.4, -6.4, 10.8, 0.4, 3.2), "bed": (-10.6, -8.0, -6.6, 1.0, 2.6)},
+    "neon_street": {"stall": (-11.8, 0.4, -8.8, 5.6, 3.15)},
 }
 
 
@@ -90,6 +121,7 @@ SEATS = {
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "apartment": {"bed": (-6.6, -2.6, -90.0, 2.5)},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 
