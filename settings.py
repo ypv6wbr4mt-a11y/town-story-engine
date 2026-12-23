@@ -18,6 +18,12 @@ DEFAULTS = {
               "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
     "render_jobs": 3,
+    # every finished video: one file per app, and what the last check accepts (bounce/tools/finish_video.py)
+    "posting": {
+        "files": {"tiktok": {"size": "1080x1920"}, "youtube": {"size": "1440x2560", "crf": 15}},
+        "checks": {"size": "1080x1920", "fps": 24, "length_off_by": 0.5, "loudness": [-17, -9], "peak_max": -1,
+                   "voice_over_music": 6},
+    },
 }
 
 

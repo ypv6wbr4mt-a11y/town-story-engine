@@ -42,7 +42,8 @@ python make_video.py new <name> --text "script..."   start a video
 python make_video.py voice <name> --target <sec>     narration (free voice by default) + word timings
 python make_video.py check <name>                    finds staging problems: fix every one
 python make_video.py preview <name>                  quick low-res render + contact sheets to look at
-python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
+python make_video.py final <name> [--fast]           full 1080x1920 + one file per app + the last checks
+                                                     (--fast = same full size, for slow computers)
 python new_character.py ...                          make a character (see CHARACTERS.md)
 ```
 
@@ -56,6 +57,12 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
+- **Every finished video gets two files and the last checks (user rule 2026-12-23):** `final` and `post` make
+  `<name>_TIKTOK.mp4` (1080x1920) and `<name>_YOUTUBE.mp4` (1440x2560) and write `finish_report.txt`. Fix every
+  PROBLEM, send BOTH files, and tell the user each file's MB so they can check it on their phone. Settings:
+  "posting" in `settings.json` / `my_settings.json`. Never draw small and stretch (`--upscale`) without saying so.
+- Remind them: don't send the video through WhatsApp as a normal video (it squashes it); download it on the phone
+  they post from, or send it as a Document.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
 ## Map

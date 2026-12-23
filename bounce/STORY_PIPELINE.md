@@ -413,8 +413,9 @@ inside a wall or counter). Then:
 
 - Look at the contact sheets (`sheet_*.jpg`). Check that every shot shows the place the line names, that extras
   never block the hero, that no camera sits inside a wall or prop, and that the bus and other moving props read.
-- Check `sfx.json` and `amb.json` exist. Run `ffprobe` on `out.mp4` and confirm 1080x1920, 24 fps, the right
-  duration and an audio stream.
+- `final` and `post` run `tools/finish_video.py` by themselves: one file per app, then size, drawn size, length, fps,
+  missing frames, audio, loudness, voice over music and empty frames -> `finish_report.txt`. 0 problems before
+  delivering. The limits are in settings "posting".
 - You cannot hear the audio: say so, and list what was placed.
 
 ## 6. Assets added for this pipeline

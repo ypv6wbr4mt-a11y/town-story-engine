@@ -111,5 +111,7 @@ _i = float(_re.findall(r'I:\s+(-?[\d.]+) LUFS', _m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af',
                 _chain + ',volume=%.2fdB,alimiter=limit=0.89:attack=1:release=60:level=disabled' % (TARGET - _i + 1.8),
                 '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
-print(json.dumps({'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[np.abs(sfx) > 1e-4])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'music': mfile or 'synth bed'}))
+report = {'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[np.abs(sfx) > 1e-4])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'music': mfile or 'synth bed'}
+json.dump(report, open('mix.json', 'w'))          # read by bounce/tools/finish_video.py
+print(json.dumps(report))
 if os.path.exists('audio/_t.wav'): os.remove('audio/_t.wav')

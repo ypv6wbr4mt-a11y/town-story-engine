@@ -95,12 +95,21 @@ length and your computer. I'll tell you when it's done."
 python make_video.py final <name>
 ```
 
+This runs `check` first (it stops if there are problems), draws, makes one file per app, then runs the last checks
+(size, length, missing pictures, sound, loudness, empty pictures) and writes `finish_report.txt`. Fix every PROBLEM.
+
+- No graphics card (cloud session)? Use `final <name> --fast`: still full size, about 3-5 hours for 70 s.
+- Stopped halfway (time limit)? Run the same command again: finished scenes are kept.
+
 Run it in the background if you can. If the computer struggles, set `"render_jobs": 1` in settings.json.
 
 ## 8. Done!
 
-- Tell them the file: `bounce/clips/<name>/out.mp4` (1080x1920, ready for YouTube Shorts / TikTok). Open the
-  folder for them if you can.
+- Give them BOTH files from `bounce/clips/<name>/`: `<name>_TIKTOK.mp4` (1080x1920) and `<name>_YOUTUBE.mp4`
+  (1440x2560, YouTube squashes it less). Send them in the chat, or open the folder for them.
+- Say each file's size in MB (it is in `finish_report.txt`): on the phone it should be about the same. Much smaller
+  means it got squashed on the way. Not through WhatsApp as a normal video: download it on that phone, or send it as
+  a Document.
 - Say what you checked (the pictures) and what you could not (you can't hear it): ask them to listen to the voice.
 - **Music (optional):** without a music file, a soft background bed is made automatically. For real music: free
   instrumental tracks from the YouTube Audio Library (studio.youtube.com -> Audio library) or pixabay.com/music.

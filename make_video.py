@@ -10,7 +10,11 @@
                                                                 (incl. extras/creatures), hook motion, cut rate,
                                                                 camera (back of head, blocked, tiny, edge, inside)
     python make_video.py preview <name>                         540x960 render + contact sheets (fast)
-    python make_video.py final <name>                           1080x1920 final -> bounce/clips/<name>/out.mp4
+    python make_video.py final <name>                           check, 1080x1920 final (out.mp4), then one file to post
+                                                                per app (<name>_TIKTOK.mp4, <name>_YOUTUBE.mp4) and a
+                                                                last check -> finish_report.txt (settings "posting").
+                                                                Stops first if check finds problems (--anyway: go on).
+                                                                --fast: same full size, fewer passes (slow computers)
     python make_video.py cast                                   list the characters you can use
     python make_video.py demo [--final]                         make the built-in test video (checks everything works)
     python make_video.py post <name>                            redo grade / captions / sound mix only
@@ -185,11 +189,41 @@ def cmd_check(a):
             print("    - " + m)
         bad += len(msgs)
     print("\n%d problem(s)" % bad)
+    return bad
 
 
 def _render(a, extra):
     d = clip_dir(a.name)
     subprocess.run([sys.executable, os.path.join(B, "tools", "story_render.py"), d] + extra, check=True)
+
+
+def _finish(a):
+    """One file per app + the last checks (settings "posting"). A problem makes the command fail, so it is noticed."""
+    sys.path.insert(0, os.path.join(B, "tools"))
+    import finish_video
+    if finish_video.finish(clip_dir(a.name)):
+        sys.exit("the video is drawn, but the last check found problems: fix them, then run  python make_video.py post "
+                 + a.name)
+
+
+def cmd_final(a):
+    if cmd_check(a) and not a.anyway:
+        sys.exit("not drawing yet: fix the problems above first (or add --anyway)")
+    q = ["--samples", "4", "--quality", "preview"] if a.fast else ["--samples", "24", "--quality", "final"]
+    _render(a, ["--res", "1080x1920", "--jobs", a.jobs] + q)
+    _finish(a)
+
+
+def cmd_post(a):
+    _render(a, ["--only-post"])
+    sys.path[:0] = [ROOT, os.path.join(B, "tools")]
+    import finish_video
+    import settings
+    d = clip_dir(a.name)
+    if finish_video.probe(os.path.join(d, "out.mp4"))["size"] == settings.load()["posting"]["checks"]["size"]:
+        _finish(a)
+    else:
+        print("this is a small preview: the files to post are made after  python make_video.py final " + a.name)
 
 
 def cmd_demo(a):
@@ -239,6 +273,8 @@ def main():
     ap.add_argument("--jobs", default=None)
     ap.add_argument("--redo", action="store_true", help="voice: make a new voice even if one exists")
     ap.add_argument("--final", action="store_true", help="demo: full quality 1080x1920")
+    ap.add_argument("--fast", action="store_true", help="final: full size with fewer passes, for slow computers")
+    ap.add_argument("--anyway", action="store_true", help="final: draw even if check finds problems")
     a = ap.parse_args()
     if a.cmd == "cast":
         return cmd_cast()
@@ -260,11 +296,11 @@ def main():
         _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
         subprocess.run([sys.executable, os.path.join(B, "tools", "frame_qc.py"), clip_dir(a.name)])
     elif a.cmd == "final":
-        _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
+        cmd_final(a)
     elif a.cmd == "dub":
         cmd_dub(a)
     elif a.cmd == "post":
-        _render(a, ["--only-post"])
+        cmd_post(a)
 
 
 if __name__ == "__main__":
