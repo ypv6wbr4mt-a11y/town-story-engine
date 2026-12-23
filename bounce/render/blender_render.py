@@ -81,6 +81,8 @@ try:
     ee.ray_tracing_options.resolution_scale = "2"
 except Exception:
     pass
+for k_, v_ in json.loads(os.environ.get("EEVEE_TWEAK", "{}")).items():     # speed tests: {"use_fast_gi": false, ...}
+    setattr(ee, k_, v_)
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "None"
 scene.view_settings.exposure = 0.0
