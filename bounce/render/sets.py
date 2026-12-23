@@ -104,6 +104,12 @@ LOOKS["neon_room"] = dict(     # inside at night: dim warm lamp, neon spill thro
     sun=dict(energy=0.0, elev=40.0, az=30.0, color="#b9b4ff", angle=4.0, shadow=False),
     ambient=dict(color="#8579e6", strength=0.75), night=True, lights=1.0,
     sky=[(0.0, "#4a2a7a"), (0.05, "#33236e"), (0.22, "#1d1a55"), (0.55, "#110f3a"), (1.0, "#080822")])
+LOOKS["cavern"] = dict(        # the secret cave under the Stone: dark blue rock, coloured pipe glow, faces readable
+    exposure=0.15, sat=1.12, contrast=0.06, lift=(0.0, 0.0, 0.015),
+    bloom=0.7, bloom_threshold=0.8, bloom_size=0.6, haze=None,
+    dof=((18.0, 0.5), (10.0, 3.5), (5.5, 6.5)),
+    sun=dict(energy=0.0, elev=50.0, az=20.0, color="#b9c4ff", angle=4.0, shadow=False),
+    ambient=dict(color="#a3a9e6", strength=0.95), night=True, lights=1.0)
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

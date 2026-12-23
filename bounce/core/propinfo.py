@@ -99,6 +99,19 @@ PROPS = {
     "wrist_timer":  dict(size=(1.3, 0.25, 0.8), hand=True),
     "glass_door":   dict(size=(3.4, 0.3, 7.8)),
     "hover_car":    dict(size=(2.6, 5.8, 2.4)),
+    # everyone has an element (2026-12-22)
+    "stone":        dict(size=(7.0, 3.4, 13.0)),
+    "stone_red":    dict(size=(7.0, 3.4, 13.0)),
+    "stone_green":  dict(size=(7.0, 3.4, 13.0)),
+    "stone_two":    dict(size=(7.0, 3.4, 13.0)),
+    "stone_cracked": dict(size=(7.0, 3.4, 13.0)),
+    "stone_broken": dict(size=(7.0, 3.4, 4.0)),
+    "stone_root":   dict(size=(5.0, 4.0, 8.0)),
+    "stone_root_cracked": dict(size=(5.0, 4.0, 8.0)),
+    "watch_tower":  dict(size=(5.4, 5.4, 20.0)),
+    "cell_bars":    dict(size=(9.0, 0.4, 9.0)),
+    "watering_can": dict(size=(0.9, 1.6, 1.1), hand=True),
+    "goro_throne":  dict(size=(6.0, 4.4, 10.0)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -123,6 +136,8 @@ SEATS = {
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
     "apartment": {"bed": (-6.6, -2.6, -90.0, 2.5)},
 }
+SEATS["stone_cavern"] = {"throne": (0.0, -13.9, 0.0, 2.7)}
+SEATS["element_cell"] = {"bunk": (-5.6, -6.2, 0.0, 1.7)}
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 
 

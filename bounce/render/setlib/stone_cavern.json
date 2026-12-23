@@ -1,0 +1,15 @@
+{
+  "use": "secret cave under the Stone, glowing pipes, villain's lair with a giant chair, tunnel",
+  "look": "cavern",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [
+    -12,
+    -11,
+    12,
+    12
+  ],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}

@@ -2,6 +2,13 @@
 
 Newest first. Open a link to see the whole conversation.
 
+## 6. Everyone Has an Element (22-23 Dec 2026)
+- Picked the voice and theme song together, then built and rendered the video.
+- New: element powers (fire, water, wind, earth, lightning, black flame), masks and beards, the village with the
+  Stone, the secret cave and the prison cell.
+- Final video: 1080x1920, 70 seconds. Saved on the `claude/magical-babbage-g6wq8g` branch.
+- https://claude.ai/code/session_01B15VstyxhVb9G69eg1pfc7
+
 ## 5. "In this world information folder" (18 Dec 2026)
 - Made this folder and gathered everything into it.
 - https://claude.ai/code/session_01B15VstqYSAdP2dt2d3Xwfs

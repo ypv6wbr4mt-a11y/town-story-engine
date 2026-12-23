@@ -1,0 +1,75 @@
+{
+  "use": "fantasy village square, old village, town square with the Stone, bakery oven, flower garden, timber houses",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [
+    -20,
+    -9,
+    20,
+    16
+  ],
+  "regions": [
+    [
+      [
+        -31,
+        -12,
+        -16,
+        -2
+      ],
+      "grass"
+    ]
+  ],
+  "lanes": [
+    [
+      -44,
+      -17.5,
+      44,
+      -17.5
+    ],
+    [
+      -70,
+      1.5,
+      -20,
+      1.5
+    ],
+    [
+      70,
+      1.5,
+      20,
+      1.5
+    ]
+  ],
+  "spots": [
+    [
+      13,
+      -17,
+      10
+    ],
+    [
+      15.5,
+      -15.5,
+      -35
+    ],
+    [
+      -12.5,
+      -17.5,
+      -10
+    ],
+    [
+      -15,
+      -16,
+      35
+    ],
+    [
+      24,
+      3,
+      60
+    ],
+    [
+      -25,
+      2.5,
+      -60
+    ]
+  ]
+}

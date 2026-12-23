@@ -245,6 +245,10 @@ for aname, tm in (data.get("timers") or {}).items():
     if aname in rigs:
         _timer_kit(aname, rigs[aname], tm, data["fps"])
 
+import elements  # noqa: E402  (element powers: plan "fx" and "wear")
+elements.build(data.get("fx"), data["fps"], len(frames))
+elements.wear(data.get("wear"), rigs, data["fps"], len(frames))
+
 # glowing world texts (plan "texts": a giant clock face, a billboard caption)
 for tx in data.get("texts") or []:
     import sets_school

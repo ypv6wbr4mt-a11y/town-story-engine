@@ -690,7 +690,56 @@ class Scene:
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
                     held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
                     timers={a.name: a.timers for a in self.actors if getattr(a, "timers", None)},
-                    texts=getattr(self, "texts", []))
+                    texts=getattr(self, "texts", []), fx=self._bake_fx(fps), wear=getattr(self, "wear", []))
+
+    def anchor(self, ref, t):
+        """World point of "<who>.r" | ".l" (fists) | ".chest" | ".head" | ".feet" at t, or a fixed [x, y, z]."""
+        if not isinstance(ref, str):
+            return tuple(ref)
+        who, _, part = ref.partition(".")
+        a = next(a for a in self.actors if a.name == who)
+        w = a.world(t)
+        if part in ("r", "l"):
+            name = "Right Arm" if part == "r" else "Left Arm"
+            T = _euler(w["eul"]["Torso"])
+            piv, half, cen = PARTS[name]
+            v = _mv(_mm(T, joint_matrix(name, w["eul"][name])), (cen[0], cen[1], cen[2] - half[2] - 0.35))
+            q = _mv(T, piv)
+            p = (v[0] + q[0], v[1] + q[1], v[2] + q[2] + TORSO_H)
+        else:
+            p = (0.0, 0.0, {"head": 4.6, "chest": 3.2}.get(part, 0.0))
+        c, s_ = math.cos(w["yaw"]), math.sin(w["yaw"])
+        x, y, z = w["loc"]
+        return (x + p[0] * c - p[1] * s_, y + p[0] * s_ + p[1] * c, z + p[2])
+
+    def _bake_fx(self, fps):
+        """Element effects (render/elements.py): anchors -> one position per frame."""
+        out, n = [], int(round(self.duration * fps))
+        for e in getattr(self, "fx", []):
+            f0, f1 = max(0, int(round(e["t0"] * fps))), min(n, int(round(e["t1"] * fps)))
+            d = {k: v for k, v in e.items() if k not in ("on", "from", "to", "path", "t0", "t1")}
+            fr = range(f0, max(f0 + 1, f1))
+            if e.get("path"):
+                ks = e["path"]
+
+                def at(t):
+                    if t <= ks[0][0]:
+                        return tuple(ks[0][1:4])
+                    for a, b in zip(ks, ks[1:]):
+                        if t <= b[0]:
+                            u = (t - a[0]) / max(1e-6, b[0] - a[0])
+                            u = u * u * (3 - 2 * u)
+                            return tuple(a[i] + (b[i] - a[i]) * u for i in (1, 2, 3))
+                    return tuple(ks[-1][1:4])
+                d["track"] = [at(i / fps) for i in fr]
+            else:
+                off = e.get("off", (0, 0, 0))
+                d["track"] = [tuple(v + o for v, o in zip(self.anchor(e.get("on", e.get("from")), i / fps), off)) for i in fr]
+                if "to" in e:
+                    d["track2"] = [self.anchor(e["to"], i / fps) for i in fr]
+            d["f0"] = f0
+            out.append(d)
+        return out
 
     def collisions(self, fps=12, shrink=0.35, min_overlap=0.25, skip_extras=True):
         """Body-overlap check: pairs of visible actors whose posed boxes (shrunk by `shrink` studs) overlap by more

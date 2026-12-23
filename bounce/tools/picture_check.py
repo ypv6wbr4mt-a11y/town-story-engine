@@ -76,6 +76,16 @@ def _evidence(b):
             ev.add("creature:bug")
     if b.get("bus") is not None:
         ev.add("bus")
+    for e in b.get("fx", []):                            # element powers (five_elements)
+        ev.update("fx:" + x for x in ([e["el"]] if e.get("el") else e.get("els", ["fire", "water", "wind", "earth", "lightning"])))
+        ev.add("fx")
+        if e["mode"] == "orb":
+            ev.add("fx:flying")
+    for p_ in b.get("props", []):                        # a building that topples (path pitch) is a fall too
+        if any(len(k) > 5 and abs(k[5]) > 20 for k in p_.get("path", [])):
+            ev.add("prop:falling")
+    for w in b.get("wear", []):
+        ev.add("wear:" + w["kind"])
     if b.get("timers"):                                  # glowing wrist timers (time_is_money)
         ev.add("timer")
     for fr in b.get("frames", []):                       # an invisible framing box names what it frames

@@ -887,6 +887,139 @@ def hover_car(k):
     k.box((2.0, 0.15, 0.3), (0, -2.82, 1.1), "#ff2d55", emit=6.0, bevel=0.05)
 
 
+GEMS = ("#ff7a1a", "#2f9bff", "#b9ffe6", "#c98a3e", "#ffe23d")
+
+
+def _stone(k, glow, crack=False, gems=GEMS, second=None):
+    """The giant Stone of the village: a rune-carved monolith on two steps with a glowing crystal heart."""
+    rock, dark = "#6f7896", "#4d5470"
+    k.cyl(4.6, 0.6, (0, 0, 0.3), "#a7adc0", sides=10, rough=0.9, bevel=0.08)
+    k.cyl(3.9, 0.6, (0, 0, 0.9), "#8f96ad", sides=10, rough=0.9, bevel=0.08)
+    k.cyl(3.0, 7.0, (0, 0, 4.6), rock, r2=2.5, sides=6, rough=0.85, bevel=0.1)
+    k.cyl(2.5, 4.2, (0, 0, 10.1), rock, r2=0.5, sides=6, rough=0.85, bevel=0.1)
+    for a in (35, 95, 145, 215, 265, 325):                                   # chunky facets so it reads as rock
+        x, y = math.cos(math.radians(a)) * 2.5, math.sin(math.radians(a)) * 2.0
+        k.box((1.5, 1.3, 3.4 + (a % 7) * 0.6), (x, y * .8, 2.6), dark if a % 2 else rock, rot=(4 * math.sin(a), 6 * math.cos(a), a), rough=0.9, bevel=0.2)
+    k.cyl(1.75, 0.9, (0, 2.6, 5.6), "#2a2f45", rot=(-90, 0, 0), sides=28)
+    k.cyl(1.4, 1.0, (0, 2.66, 5.6), glow, rot=(-90, 0, 0), sides=28, emit=1.5)
+    if second:
+        k.box((1.2, 1.1, 2.3), (-0.62, 2.66, 5.6), second, emit=1.5, bevel=0.3)
+    k.torus(1.75, 0.14, (0, 3.05, 5.6), "#e8ecff", rot=(90, 0, 0), emit=1.2)
+    for i, c in enumerate(gems):                                             # the five element gems round the heart
+        a = math.radians(90 + 72 * i)
+        k.box((0.62, 0.8, 0.62), (math.cos(a) * 2.4, 2.75 - .35 * abs(math.cos(a)), 5.6 + math.sin(a) * 2.4), c, rot=(0, 45, 0), emit=1.3, bevel=0.06)
+    for z in (1.9, 8.6, 9.6):
+        k.box((1.5 - .1 * z, 0.12, 0.16), (0, 2.6 - max(0, z - 6) * .28, z), glow, emit=1.4, bevel=0.02)
+    if crack:
+        pts = [(0.4, 11.4), (-0.5, 9.7), (0.45, 8.3), (-0.35, 7.0), (0.5, 5.6), (-0.7, 4.2), (0.1, 2.9), (-0.6, 1.4)]
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            L, ang = math.hypot(x1 - x0, z1 - z0), math.degrees(math.atan2(x1 - x0, z1 - z0))
+            yy = (3.15 if 3.6 < (z0 + z1) / 2 < 7.6 else 2.75) - max(0, (z0 + z1) / 2 - 7) * .33
+            k.box((0.5, 0.3, L + .25), ((x0 + x1) / 2, yy - .04, (z0 + z1) / 2), "#0a0b12", rot=(0, ang, 0), bevel=0.03)
+            k.box((0.13, 0.3, L + .12), ((x0 + x1) / 2, yy + .06, (z0 + z1) / 2), "#fff3c4", rot=(0, ang, 0), emit=1.6, bevel=0.02)
+        for x0, z0, x1, z1 in ((0.45, 8.3, 1.9, 7.4), (-0.35, 7.0, -1.9, 7.9), (0.5, 5.6, 2.2, 4.5), (-0.7, 4.2, -2.2, 3.2)):
+            L, ang = math.hypot(x1 - x0, z1 - z0), math.degrees(math.atan2(x1 - x0, z1 - z0))
+            k.box((0.3, 0.3, L), ((x0 + x1) / 2, 3.0, (z0 + z1) / 2), "#0a0b12", rot=(0, ang, 0), bevel=0.02)
+            k.box((0.07, 0.3, L * .9), ((x0 + x1) / 2, 3.1, (z0 + z1) / 2), "#fff3c4", rot=(0, ang, 0), emit=1.6, bevel=0.02)
+
+
+def stone(k):
+    _stone(k, "#7de8ff")
+
+
+def stone_red(k):
+    _stone(k, "#ff4a1f")
+
+
+def stone_green(k):
+    _stone(k, "#d99a45")
+
+
+def stone_two(k):
+    _stone(k, "#2f9bff", second="#ff5a1f")
+
+
+def stone_cracked(k):
+    _stone(k, "#ff4a1f", crack=True)
+
+
+def stone_broken(k):
+    """What is left after the blast: the steps and jagged stumps, no glow."""
+    k.cyl(4.6, 0.6, (0, 0, 0.3), "#a7adc0", sides=10, rough=0.9, bevel=0.08)
+    k.cyl(3.9, 0.6, (0, 0, 0.9), "#8f96ad", sides=10, rough=0.9, bevel=0.08)
+    for i, (x, y, h, r) in enumerate(((-1.6, 0, 2.6, 12), (0.2, -.5, 1.6, -8), (1.7, .2, 3.0, 16), (0.4, 1.3, .9, 30), (-2.9, 2.3, .8, 50), (3.2, 2.0, .7, 20))):
+        k.cyl(1.1, h, (x, y, 1.1 + h / 2), ("#6f7896", "#4d5470")[i % 2], r2=0.35, rot=(r * .5, r, r * 3), sides=5, rough=0.9)
+
+
+def _root(k, crack):
+    """The underside of the Stone, hanging through the cave roof: a big glowing crystal point."""
+    k.cyl(0.4, 6.0, (0, 0, 3.4), "#6fd6ff" if not crack else "#8fe0ff", r2=2.6, sides=6, rough=0.2, emit=0.75, bevel=0.05)
+    k.cyl(2.7, 2.0, (0, 0, 7.2), "#6f7896", r2=3.2, sides=6, rough=0.9)
+    for i, c in enumerate(GEMS):
+        a = math.radians(20 + 72 * i)
+        k.cyl(0.12, 2.8, (math.cos(a) * 2.0, math.sin(a) * 1.6, 5.2), c, r2=0.7, rot=(12 * math.sin(a), -12 * math.cos(a), 0), sides=5, emit=1.0)
+    if crack:
+        pts = [(0.5, 6.4), (-0.6, 5.3), (0.5, 4.2), (-0.35, 3.1), (0.3, 2.2)]
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            L, ang = math.hypot(x1 - x0, z1 - z0), math.degrees(math.atan2(x1 - x0, z1 - z0))
+            y = .55 + .33 * (z0 + z1) / 2
+            k.box((0.5, 0.3, L + .2), ((x0 + x1) / 2, y, (z0 + z1) / 2), "#080a14", rot=(0, ang, 0), bevel=0.02)
+            k.box((0.13, 0.3, L + .12), ((x0 + x1) / 2, y + .1, (z0 + z1) / 2), "#fff3c4", rot=(0, ang, 0), emit=1.6, bevel=0.02)
+
+
+def stone_root(k):
+    _root(k, False)
+
+
+def stone_root_cracked(k):
+    _root(k, True)
+
+
+def watch_tower(k):
+    """The old village watch tower (stands, then topples with a path pitch)."""
+    st, wd = "#9a95a6", "#7a4a2a"
+    k.cyl(2.5, 13.0, (0, 0, 6.5), st, r2=2.1, sides=10, rough=0.9)
+    for z in (2.2, 5.2, 8.2, 11.2):
+        k.torus(2.45 - z * .03, 0.16, (0, 0, z), "#7b7688", seg=10)
+    k.box((1.5, 0.4, 2.8), (0, 2.3, 1.5), wd, rough=0.8)
+    for z in (6.6, 9.8):
+        k.box((1.0, 0.4, 1.5), (0, 2.2, z), "#ffd98a", emit=0.9)
+    k.cyl(3.1, 0.6, (0, 0, 13.2), wd, sides=10)
+    for i in range(6):
+        a = math.radians(60 * i + 30)
+        k.box((0.35, 0.35, 3.0), (math.cos(a) * 2.5, math.sin(a) * 2.5, 15.0), wd)
+    k.cyl(0.9, 1.3, (0, 0, 15.3), "#e0a83a", r2=0.5, rough=0.3)
+    k.cyl(3.6, 3.6, (0, 0, 18.2), "#c2413a", r2=0.1, sides=10, rough=0.7)
+
+
+def cell_bars(k):
+    for i in range(9):
+        k.cyl(0.13, 8.8, (-4.0 + i, 0, 4.5), "#3b4152", sides=8, rough=0.35)
+    for z in (0.3, 4.6, 8.8):
+        k.box((9.0, 0.36, 0.36), (0, 0, z), "#2b303f", rough=0.4)
+
+
+def watering_can(k):
+    k.cyl(0.42, 0.8, (0, 0, 0.45), "#4aa3df", rough=0.35)
+    k.cyl(0.09, 1.1, (0, 0.8, 0.6), "#4aa3df", rot=(-50, 0, 0))
+    k.torus(0.35, 0.06, (0, -0.4, 0.6), "#2f7fb8", rot=(0, 90, 0))
+
+
+def goro_throne(k):
+    """Mayor Goro's giant chair: the five coloured pipes end in its back."""
+    d, g = "#2a2440", "#d9a531"
+    k.box((6.0, 4.4, 0.8), (0, 0, 0.4), "#3a3356", rough=0.5, bevel=0.1)
+    k.box((3.6, 3.0, 1.8), (0, 0.1, 1.7), d, bevel=0.1)
+    k.box((3.0, 2.6, 0.3), (0, 0.3, 2.6), "#7c2fb8", rough=0.9, bevel=0.1)
+    k.box((4.0, 0.8, 7.4), (0, -1.5, 5.2), d, bevel=0.15)
+    k.box((3.0, 0.2, 5.4), (0, -1.05, 5.6), "#7c2fb8", rough=0.9, bevel=0.1)
+    for s in (-1, 1):
+        k.box((0.7, 3.0, 1.0), (s * 2.0, 0.1, 3.4), g, rough=0.3, bevel=0.1)
+        k.cyl(0.35, 2.0, (s * 1.9, -1.5, 9.6), g, r2=0.02, sides=6, rough=0.3)
+    for i, c in enumerate(GEMS):
+        k.sphere(0.36, (-1.4 + 0.7 * i, -1.0, 8.7), c, emit=1.4)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike bike_old "
@@ -894,7 +1027,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "coin coin_pile coin_burst coin_cart ledger ledger_open stink_bomb stink_cloud trash_can statue statue_mustache "
-    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car").split()}
+    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car "
+    "stone stone_red stone_green stone_two stone_cracked stone_broken stone_root stone_root_cracked watch_tower cell_bars watering_can goro_throne").split()}
 
 
 def build(name, parent=None):

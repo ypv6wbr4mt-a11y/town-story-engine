@@ -1,0 +1,15 @@
+{
+  "use": "prison cell, dungeon, jail, bars",
+  "look": "cavern",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [
+    -8,
+    -8,
+    8,
+    12
+  ],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}
