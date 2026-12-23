@@ -44,6 +44,8 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
+# the same words lower down: for beats where the usual height lands on a face (plan beat "caption": "low")
+STYLES["word_low"] = dict(STYLES["word"], base=0.76)
 _font_cache = {}
 
 

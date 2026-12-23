@@ -188,7 +188,7 @@ beat(t, LAB, {"principal": [-4.6, -13, 34], "hero": [4.4, -11, -30]}, [fly(0, [0
 t = "and nobody with two powers had ever survived"
 ys = (-24.0, -16.0, -8.0, 0.0, 8.0)
 off = {8.0: "w2", 0.0: W(t, "two"), -8.0: W(t, "had"), -16.0: W(t, "survived"), -24.0: None}
-beat(t, LAB, {"hero": [15.5, -21.5, 40]}, [fly(0, [0, 8, 7.5, 6.6, 24, 3, 7.4, 60], [1.5, 8.2, -5, 6.8, 24, -9, 7.4, 60], [2.5, 7.5, -11, 6.0, 22, -19.5, 6.6, 60])], gap=1.0, lead=.08,
+beat(t, LAB, {"hero": [6, -30, 40]}, [fly(0, [0, 8, 7.5, 6.6, 24, 3, 7.4, 60], [1.5, 8.2, -5, 6.8, 24, -9, 7.4, 60], [2.5, 7.5, -11, 6.0, 22, -19.5, 6.6, 60])], gap=1.0, lead=.08,
      do=[face("hero", "terror"), do("hero", "look", .8, turn=-20)], props=[dict(prop="portrait_eyes", name="powers", pos=[22.02, y, 8.3], yaw=90, **({"hide": off[y]} if off[y] else {})) for y in ys],
      sfx=[["ui_glitch", o, .6] for o in off.values() if o])
 t = "the final test."
@@ -227,6 +227,8 @@ beat("", "key_void", {}, [fly(0, [0, 0, 16, 5.4, 0, 0, 5.4, 50], [2.2, 0, 13.8, 
 
 for i, fs in {2: ("happy", "neutral"), 3: ("happy", "neutral"), 6: ("neutral", "sus"), 7: ("neutral", "sus"), 8: ("shock", "worried"), 9: ("terror", "shock"), 10: ("terror", "shock", "worried"), 15: ("shock", "worried")}.items():
     beats[i]["life_faces"] = list(fs)
+for i in (1, 5, 7, 14, 15, 16, 17):          # the usual caption height lands on a face here
+    beats[i]["caption"] = "low"
 plan = dict(cast={k: "ac_" + k for k in "zoe jax mia remy ben theo tess lily milo kai nora dex hero principal rosa".split()}, extras=KIDS, vo_gaps=gaps, vo_tail=2.75, beats=beats)
 json.dump(plan, open(CLIP, "w", encoding="utf8"), indent=1, ensure_ascii=False)
 print(len(beats), "beats, gaps", gaps)

@@ -156,8 +156,11 @@ if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
 caps = []
-fade_ends = [story.SEGMENTS[i][2] for i, bt in enumerate(json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))["beats"])
-             if bt.get("fade_out")]
+pp = os.path.join(clip, "plan.json")
+beats_ = json.load(open(pp, encoding="utf8"))["beats"]
+fade_ends = [story.SEGMENTS[i][2] for i, bt in enumerate(beats_) if bt.get("fade_out")]
+fade_ends += [story.SEGMENTS[i][1] for i, bt in enumerate(beats_) if i and bt.get("look") == "black"]   # cut to black
+low = [story.SEGMENTS[i][1:3] for i, bt in enumerate(beats_) if bt.get("caption") == "low"]
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
@@ -166,7 +169,7 @@ for k, w in enumerate(words):
     text = w.strip("\".,!?;:¿¡'‘’“”").lower()
     text = {"i": "I", "i'm": "I'm", "i'll": "I'll", "i've": "I've", "i'd": "I'd"}.get(text.replace("’", "'"), text)
     if text:
-        caps.append([t0, t1, text, "word"])
+        caps.append([t0, t1, text, "word_low" if any(a <= t0 + 0.02 < b for a, b in low) else "word"])
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 
