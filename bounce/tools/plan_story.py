@@ -27,7 +27,7 @@ plan.json
      "confetti": [{"at": "w0", "area": [-6, -4, 6, 4], "z": 14, "n": 120, "dur": 3}],  paper bits falling
      "wear": {"kai": [{"item": "key_neck1", "hide": "w4", "shake": 12}]},       worn on the chest / torso
      "lightshow": [{"kind": "flicker"|"alarm"|"off", "at", "until", "pos": [[x,y,z],..]}],   the set's lamps flicker / red alarm
-     "spots": [[x, y, yaw]..], "lanes": [..], "life_gait": "scurry"                 this beat's own places for the extras
+     "spots": [[x, y, yaw]..], "lanes": [..], "life_gait": "scurry", "life_faces": ["shock"]                 this beat's own places for the extras
      "look": "hall_night"}      optional look override
   ]
 }
@@ -1024,7 +1024,7 @@ def build_beat(plan, i):
             crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + b.get("seed", i), keep_out=ko, avoid=avoid,
                           avatars=plan.p.get("extras"), gait=b.get("life_gait", "walk"), speed=b.get("life_speed", 4.6), lanes=b.get("lanes"))
         if life[1]:
-            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + b.get("seed", i), avoid=avoid, avatars=plan.p.get("extras"),
+            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + b.get("seed", i), avoid=avoid, avatars=plan.p.get("extras"), faces=b.get("life_faces"),
                          spots=b.get("spots"))
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))

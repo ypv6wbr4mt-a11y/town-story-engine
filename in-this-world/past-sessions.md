@@ -2,6 +2,13 @@
 
 Newest first. Open a link to see the whole conversation.
 
+## 7. In This Academy (23 Dec 2026)
+- You sent the full prompt (six scenes, exact narration). Built the academy: castle, great hall, arena, library, secret lab,
+  14 students in uniform, the hero and the principal.
+- The ElevenLabs key only allows voices, so the music and sound effects were made in code.
+- Saved on the `claude/festive-cori-dhwlza` branch.
+- https://claude.ai/code/session_01B15VsrS1HPweLfdz1xRrBx
+
 ## 6. Everyone Has an Element (22-23 Dec 2026)
 - Picked the voice and theme song together, then built and rendered the video.
 - New: element powers (fire, water, wind, earth, lightning, black flame), masks and beards, the village with the

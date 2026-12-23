@@ -73,15 +73,20 @@ def walkers(S, t0, t1, n=6, seed=1, lanes=None, avatars=None, gait="walk", avoid
     return out
 
 
-def groups(S, t0, t1, n=3, seed=2, spots=None, avatars=None, avoid=("red", "mia")):
+def groups(S, t0, t1, n=3, seed=2, spots=None, avatars=None, avoid=("red", "mia"), faces=None):
     """Idle extras standing at spots, breathing, looking around, now and then a gesture."""
     info = setinfo.get(S.set)
     spots = list(spots or info["spots"])
     rng = random.Random(seed)
     rng.shuffle(spots)
-    out = []
+    out, used = [], set()
     for i, (x, y, yaw) in enumerate(spots[:n]):
-        a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
+        fresh = [v for v in avatars or [] if v not in used and v not in avoid]        # own list: nobody twice until all were used
+        if avatars and not fresh:
+            used.clear()
+        av = _pick(rng, fresh or avatars, avoid)
+        used.add(av)
+        a = S.actor(_name(S), avatar=av, x=x, y=y, yaw=yaw)
         SI.hold(a, t0, t1, kind="alive")
         tt = t0 + rng.uniform(0.2, 0.8)
         while tt < t1 - 0.6:
@@ -93,7 +98,7 @@ def groups(S, t0, t1, n=3, seed=2, spots=None, avatars=None, avoid=("red", "mia"
             elif r < 0.7:
                 A.pose(a, tt, rng.choice(("shrug", "hips", "arms_crossed")))
             tt += rng.uniform(0.9, 1.8)
-        a.face(t0, rng.choice(("happy", "neutral", "joy", "smug")))
+        a.face(t0, rng.choice(tuple(faces or ("happy", "neutral", "joy", "smug"))))
         a.extra = True
         out.append(a)
     return out

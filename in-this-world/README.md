@@ -18,6 +18,7 @@ All your story ideas, scripts, prompts and past sessions live here.
 | The Case of the Shrinking Coins | `stories/shrinking-coins.md` | the `jessica-voice-and-lie-story` branch |
 | In This Town, Time Is Money | `stories/time-is-money.md` | the `time-is-money` branch |
 | In This Town, Everyone Has an Element | `stories/five-elements.md` | the `claude/magical-babbage-g6wq8g` branch |
+| In This Academy, Every Student Has a Secret Power | `stories/academy.md` | the `claude/festive-cori-dhwlza` branch |
 
 A "branch" is a saved version of the whole project. The drawings and plans for each video stay on their branch.
 

@@ -84,7 +84,7 @@ def lamps(on=True, blink=None):
     return out
 
 
-CROWD = [[-9.5, -10, 40], [-7.6, -14.5, 25], [-12.6, -7, 60], [9.5, -10, -40], [7.6, -14.5, -25], [12.6, -7, -60], [-13, -1.5, 80], [13, -1.5, -80], [-11.6, -13.5, 35], [11.6, -13.5, -35]]
+CROWD = [[-9.5, -10, 40], [-7.6, -14.5, 25], [-13.4, -6.2, 60], [9.5, -10, -40], [7.6, -14.5, -25], [13.4, -6.2, -60], [-13.4, -0.6, 80], [13.4, -0.6, -80], [-12.8, -14.2, 45], [12.8, -14.2, -45]]
 
 # 0 HOOK: a drone dives over the golden gates while flying students shoot past ----------------------------------------------
 t = "In my academy, every student is born with a special power…"
@@ -225,6 +225,8 @@ beat(t, HALL, {"principal": [2.4, 8.5, 0], "hero": [-3.6, -7, -8]}, [fly(0, [0, 
 beat("", "key_void", {}, [fly(0, [0, 0, 16, 5.4, 0, 0, 5.4, 50], [2.2, 0, 13.8, 5.4, 0, 0, 5.4, 50])], dur=2.2, after=.28, look="black",
      props=[dict(prop="portrait_eyes", name="eyes", pos=[0, 0, 7.6], scale=1.9, show=.35)], texts=[dict(text="PART 2?", pos=[0, 0, 4.4], size=1.75, color="#ffd24a", emit=1.6, show=.35)], sfx=[["ac_boom", .35, 1.0]])
 
+for i, fs in {2: ("happy", "neutral"), 3: ("happy", "neutral"), 6: ("neutral", "sus"), 7: ("neutral", "sus"), 8: ("shock", "worried"), 9: ("terror", "shock"), 10: ("terror", "shock", "worried"), 15: ("shock", "worried")}.items():
+    beats[i]["life_faces"] = list(fs)
 plan = dict(cast={k: "ac_" + k for k in "zoe jax mia remy ben theo tess lily milo kai nora dex hero principal rosa".split()}, extras=KIDS, vo_gaps=gaps, vo_tail=2.75, beats=beats)
 json.dump(plan, open(CLIP, "w", encoding="utf8"), indent=1, ensure_ascii=False)
 print(len(beats), "beats, gaps", gaps)

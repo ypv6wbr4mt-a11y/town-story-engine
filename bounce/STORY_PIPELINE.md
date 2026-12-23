@@ -367,6 +367,15 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
 
+### Academy kit (In This Academy, 2026-12-23): example `examples/academy/make_plan.py`
+- Sets: `academy_front` (sunset castle, built for drone shots), `academy_hall`, `academy_arena`, `academy_library` (hidden
+  door = prop `secret_shelf`), `academy_lab`. Looks: `academy_alarm` (red alarm), `academy_empty` (same, everyone gone).
+- Free camera flights: a shot with `"cam": [[t, x, y, z, look x, y, z, fov], ...]` (add `"on"` so `check` watches that person).
+- `glide`: fly along a path, `"path": [[t, x, y, z], ...]`. Beat `lightshow`: `flicker`, `off`, `alarm`. Prop `vis` / `spin`.
+- Plan `extras`: your own list of background people (nobody twice until all are used); beat `spots`, `life_faces`.
+- `wear` kind `eyes2`: one blue and one red glowing eye. Props `power_machine` + `pm_core_*` + `pm_ring`, `ac_chandelier`.
+- Magic effects (`fx*`) are light: the "goes through" check ignores them.
+
 ## 4. Render
 
 ```

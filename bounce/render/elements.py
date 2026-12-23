@@ -463,5 +463,5 @@ def wear(items, rigs, fps, nframes):
                         o.keyframe_insert("hide_render", frame=f)
         elif w["kind"] == "eyes2":                       # two glowing eyes in two different colours (blue + red)
             for s_, el in ((-1, "red"), (1, "blue")):
-                bx(s_ * W * .152, H * .02, W * .2, H * .22, ELS[el], .03, .1, emit=1.6, bevel=.045)
-                bx(s_ * W * .152, H * .03, W * .075, H * .1, "#ffffff", .1, .06, emit=1.5, bevel=.02)
+                bx(s_ * W * .16, H * .045, W * .21, H * .24, ELS[el], .03, .1, emit=1.6, bevel=.045)
+                bx(s_ * W * .16, H * .055, W * .075, H * .1, "#ffffff", .1, .06, emit=1.5, bevel=.02)
