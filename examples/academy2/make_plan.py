@@ -239,20 +239,45 @@ beat(t, HALL, {"principal": [0, -9, 0], "hero": [3.9, -2.4, 14], "skye": [-3.9, 
      do=d + [face("hero", "happy"), face("skye", "joy"), face("finn", "grin"), face("nia", "happy"), pose("finn", UP, .5, "joy"), pose("nia", {"larm.swing": 150, "larm.raise": 20}, .8, "joy")],
      confetti=[dict(at=.1, area=[-10, -12, 10, 6], z=17, n=110, dur=3)], sfx=[["ac_chime", 0, .7]])
 
-# 14 it blinks ----------------------------------------------------------------------------------------------------------------------------------------------------
-t = "and every night, it blinks."
-d, w = statue()
-B = W(t, "blinks")
-beat(t, HALL, {"principal": [0, -9, 0]}, [fly(0, [0, 5.0, 6.0, 4.6, 0, -9, 7.0, 52], [1.0, 1.6, 1.5, 5.8, 0, -9, 7.1, 42], [B, .5, -1.6, 6.6, 0, -9, 6.95, 32], [B + "+1.3", .2, -2.7, 6.8, 0, -9, 6.95, 28], on="principal")],
-     gap=.35, look="academy_night", props=lamps(False) + [PLINTH], wear=w + [dict(who="principal", kind="eyes2", show=B, hide=B + "+.28"), dict(who="principal", kind="eyes2", show=B + "+.42")], do=d,
-     sfx=[["ac_eerie", 0, .4], ["ac_boom", B, .8], ["ui_glitch", B, .5]])
+# 14 free: out of the castle, into the sun --------------------------------------------------------------------------------------------------------------------------
+FRONT = "academy_front"
+t = "The stolen years were over… and everyone was finally free."
+FR = W(t, "and", -.1)
+beat(t, FRONT, {"skye": [2.9, -13, 0], "finn": [-2.9, -14, 0], "nia": [8.4, -15, 0], "gabe": [-8.4, -15.5, 0]},
+     [fly(0, [0, 2.6, 13, 2.4, 0, -12, 6.6, 60], [FR, 1.2, 22, 2.8, 0, -2, 6.2, 58], on=["skye", "finn"]),
+      fly(FR, [FR, -1.6, 27, 7.5, 0, 0, 6.2, 60], [W(t, "free", .9), 1.6, 29, 3.4, 0, 0, 7.6, 60], on=["skye", "finn", "nia", "gabe"])],
+     gap=.35, seed=6, do=[x for n, a, b_ in (("skye", 2.9, 2.0), ("finn", -2.9, 1.0), ("nia", 8.4, -2.0), ("gabe", -8.4, -2.5))
+                 for x in (face(n, "joy"), do(n, "run", 0, to=[a, b_], stop=True), pose(n, UP, W(t, "everyone", .1 if a > 0 else .22), "joy", hold=9))],
+     fireworks=[dict(at=W(t, "everyone"), pos=[-15, -40, 40], color=["#4fc3ff", "#ffffff"], size=13), dict(at=W(t, "free"), pos=[15, -40, 44], color=["#ff5a3c", "#ffd24a"], size=14)],
+     confetti=[dict(at=FR, area=[-11, -8, 11, 14], z=17, n=120, dur=3)], sfx=[["ac_chime", 0, .6], ["whoosh", 0, .4]])
 
-# 15 cut to black ---------------------------------------------------------------------------------------------------------------------------------------------------
-beat("", "key_void", {}, [fly(0, [0, 0, 16, 5.4, 0, 0, 5.4, 50], [2.2, 0, 13.8, 5.4, 0, 0, 5.4, 50])], dur=2.2, after=.85, look="black",
-     props=[dict(prop="portrait_eyes", name="eyes", pos=[0, 0, 7.6], scale=1.9, show=.35)], texts=[dict(text="PART 3?", pos=[0, 0, 4.4], size=1.75, color="#ffd24a", emit=1.6, show=.35)], sfx=[["ac_boom", .35, 1.0]])
+# 15 the new rule -----------------------------------------------------------------------------------------------------------------------------------------------------
+t = "And in my academy, having two powers isn't a curse anymore."
+TW = W(t, "having", -.08)
+beat(t, FRONT, {"hero": [0, -6, 0]},
+     [fly(0, [0, 3.4, 18, 7.5, 0, -4, 8.5, 60], [TW, 2.4, 13.0, 4.2, 0, 1.4, 5.8, 52], on="hero"),
+      fly(TW, [TW, -2.2, 9.6, 3.6, 0, 2, 5.0, 50], [W(t, "anymore", .6), .6, 8.2, 4.4, 0, 2, 5.0, 42], on="hero")],
+     gap=.3, seed=6, do=[face("hero", "happy"), do("hero", "walk", 0, to=[0, 2]), pose("hero", {"rarm.raise": 38, "larm.raise": 38, "rarm.swing": 40, "larm.swing": 40}, W(t, "two", -.05), "grin", hold=9)],
+     wear=[dict(who="hero", kind="eyes2", show=W(t, "two"))], fx=[fx("aura", "blue", "hero.l", W(t, "two"), size=1.1), fx("aura", "red", "hero.r", W(t, "powers"), size=1.1)],
+     sfx=[["ac_energy", W(t, "two", -.1), .7]])
 
-for i in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14):          # the usual caption height lands on a face here
+# 16 heroes -----------------------------------------------------------------------------------------------------------------------------------------------------------
+t = "It's how heroes are made."
+HE = W(t, "heroes", -.05)
+beat(t, FRONT, {"hero": [0, 4, 0], "skye": [3.7, -1, 8], "finn": [-3.7, -1, -8], "nia": [8.0, -6.5, 14], "gabe": [-8.0, -6.5, -14]},
+     [fly(0, [0, 0, 18.5, 2.2, 0, 0, 7.0, 62], [HE, 0, 20, 2.4, 0, 0, 7.6, 62], [W(t, "made", 1.3), 0, 28, 6.5, 0, -4, 12, 62], on=["hero", "skye", "finn"])],
+     gap=.35, after=1.3, seed=6, wear=[dict(who=n, kind="eyes2") for n in FIVE], do=[x for i, n in enumerate(FIVE) for x in (face(n, "grin" if i % 2 else "joy"), pose(n, UP, HE + "+%.2f" % (.05 * i), "joy", hold=9))],
+     fx=[fx("aura", el, n + "." + h, HE + "+%.2f" % (.05 * i), size=1.0) for i, n in enumerate(FIVE) for h, el in (("l", "blue"), ("r", "red"))]
+     + [fx("pillar", "blue", [13, -10, 0], HE, h=26, size=1.8), fx("pillar", "red", [-13, -10, 0], HE, h=26, size=1.8)],
+     fireworks=[dict(at=HE, pos=[0, -50, 52], color=["#ffd24a", "#ffffff"], size=17), dict(at=W(t, "made"), pos=[-17, -44, 40], color=["#ff5a3c", "#ffd24a"], size=13), dict(at=W(t, "made", .35), pos=[17, -44, 42], color=["#4fc3ff", "#ffffff"], size=13)],
+     sfx=[["ac_boom", HE, .9], ["ac_energy", HE, .7]])
+
+# 17 the end ----------------------------------------------------------------------------------------------------------------------------------------------------------
+beat("", "key_void", {}, [fly(0, [0, 0, 16, 5.4, 0, 0, 5.4, 50], [2.0, 0, 14.2, 5.4, 0, 0, 5.4, 50])], dur=2.0, after=1.3, look="black",
+     texts=[dict(text="THE END", pos=[0, 0, 5.2], size=1.75, color="#ffd24a", emit=1.6, show=.12)], sfx=[["ac_chime", .1, .7]])
+
+for i in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16):          # the usual caption height lands on a face here
     beats[i]["caption"] = "low"
-plan = dict(cast={k: "ac_" + k for k in "hero principal skye finn nia gabe".split()}, extras=KIDS, vo_gaps=gaps, vo_tail=3.05, beats=beats)
+plan = dict(cast={k: "ac_" + k for k in "hero principal skye finn nia gabe".split()}, extras=KIDS, vo_gaps=gaps, vo_tail=3.6, beats=beats)
 json.dump(plan, open(CLIP, "w", encoding="utf8"), indent=1, ensure_ascii=False)
 print(len(beats), "beats, gaps", gaps)

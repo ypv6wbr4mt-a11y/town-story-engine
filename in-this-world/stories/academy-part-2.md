@@ -8,10 +8,9 @@
 
 ## Script
 
-In my academy, nobody with two powers had ever survived the final test… and now, it was my turn. The principal opened the secret door. Behind it stood every student who had ever failed… turned to stone. Then I saw the oldest photograph. 1921… and it was him. He had two powers too. And for over 100 years, he had been stealing ours to stay young. He raised his hand… and my blue power was gone. But he made one mistake. My red power didn't destroy things… it gave power back. So I touched the stone… and one by one, they woke up. Five students. Ten powers. One principal. Now, there's a new statue in the main hall… and every night, it blinks.
+In my academy, nobody with two powers had ever survived the final test… and now, it was my turn. The principal opened the secret door. Behind it stood every student who had ever failed… turned to stone. Then I saw the oldest photograph. 1921… and it was him. He had two powers too. And for over 100 years, he had been stealing ours to stay young. He raised his hand… and my blue power was gone. But he made one mistake. My red power didn't destroy things… it gave power back. So I touched the stone… and one by one, they woke up. Five students. Ten powers. One principal. Now, there's a new statue in the main hall… The stolen years were over… and everyone was finally free. And in my academy, having two powers isn't a curse anymore. It's how heroes are made.
 
-## Part 3 seeds
+## Ending
 
-- The statue blinks: is he still awake in there, and can he get out?
-- The hero's red power gives power back. What happens if somebody touches the statue?
-- Who made the two-colored crystal in the stone chamber?
+The story ends here (24 Dec 2026): the students walk free and the card says THE END. The first ending (the statue blinks,
+"PART 3?") is kept in `bounce/clips/academy2/out_part3_ending.mp4`. Final pace: everything 1.25x faster, about 47 seconds.

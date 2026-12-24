@@ -89,21 +89,18 @@ def score(st, end):
     tune(st[11], [("D5", q), ("F5", q), ("E5", q)], .8)
     drums(np.arange(st[12], st[12] + .9, .15), .9); chord(st[12], .95, "Edim", 1.0, 1.0); m.add(st[12], cymbal(.95, .4))
     drums([st[12] + .95], 1.6, 38); chord(st[12] + .95, st[13] - st[12] - .95, "Dm", .55)
-    # 13 bright hall: the first happy chord of the story; 14 night, one bell... it blinks
+    # 13 bright hall: the first happy chord of the story; 14 free, 15 the new rule, 16 heroes: it climbs to the last big chord
     q = run(st[13], st[14], ["D", "Bb", "C", "D"], .9, .9, .8, .9, 2); ost(st[13], st[14], ["D", "Bb", "C", "D"], q / 4, .9, q)
     tune(st[13], [("A4", q), ("Bb4", q), ("C5", q * .5), ("E5", q * .5), ("D5", q)], .8); m.add(st[13], cymbal(2, .22, False))
-    chord(st[14], st[15] - st[14] - .1, "Dm", .34); bells(st[14] + .15, ("A5", "F5", "C#5"), .5, .1)
-    m.add(st[15] - 1.0, cymbal(.95, .2))
-    b = reverb(m.b, 2.4, .32)
-    i, k = int(st[15] * SR), int(.09 * SR)
-    b[i - k:i] *= np.linspace(1, 0, k)[:, None]
-    b[i:] = 0
-    e = Mix(end)                                                                                 # PART 3?: one last dark chord
-    for x in CH["Dm"][:5]:
-        e.add(st[15] + .35, strings(hz(x), 1.2, .16, .02)); e.add(st[15] + .35, brass(hz(x), .8, .2, .02), .2)
-    e.add(st[15] + .35, drum(40, 1.3, 1.6))
-    b = (b + reverb(e.b, 2.0, .35))[:int(end * SR)]
-    b[-int(.35 * SR):] *= np.linspace(1, 0, int(.35 * SR))[:, None]
+    q = run(st[14], st[15], ["Bb", "F", "C", "D"], .85, .95, .7, .9, 2); ost(st[14], st[15], ["Bb", "F", "C", "D"], q / 4, .9, q)
+    tune(st[14], [("D5", q), ("C5", q), ("E5", q * .5), ("G5", q * .5), ("F#5", q)], .75)
+    q = run(st[15], st[16], ["Bb", "Gm", "F", "C"], .55, .9, .2, .8, 1); ost(st[15], st[16], ["Bb", "Gm", "F", "C"], q / 4, .75, q)
+    tune(st[15], [("D4", q), ("G4", q), ("A4", q), ("C5", q)], .65); m.add(st[16] - 1.3, cymbal(1.3, .35))
+    q = run(st[16], st[17], ["Bb", "C", "D"], 1.0, 1.1, 1.1, 1.2, 4); ost(st[16], st[17], ["Bb", "C", "D"], q / 8, .95, q, (2, 3, 4, 5, 4, 3))
+    tune(st[16], [("F5", q), ("G5", q), ("A5", q)], .8); m.add(st[16], cymbal(2.2, .28, False))
+    chord(st[17], 1.5, "D", 1.1, 1.1); drums([st[17]], 1.5, 40); m.add(st[17], cymbal(1.9, .26, False)); bells(st[17] + .1, ("D5", "F#5", "A5", "D6"), .16)     # THE END
+    b = reverb(m.b, 2.4, .32)[:int(end * SR)]
+    b[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
     return b
 
 
