@@ -1,0 +1,10 @@
+{
+  "name": "xmas_max",
+  "role": "Max, 13: red Christmas jumper, black trousers, white boots, brown hair",
+  "height": 1.0,
+  "made_by": "tools/christmas_cast.py",
+  "accessories": [],
+  "body_colors": {},
+  "shirt": null,
+  "pants": null
+}

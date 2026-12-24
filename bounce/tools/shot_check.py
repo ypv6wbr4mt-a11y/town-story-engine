@@ -86,6 +86,13 @@ def _prop_boxes(S, t):
         if p.get("kind") in ("box", "lib") and _visible_prop(p, t):
             x, y, z, yaw = _prop_at(p, t)
             sx, sy, sz = p["size"]
+            ks = [k for k in sorted(p.get("path") or [], key=lambda k: k[0]) if len(k) > 6]      # props that shrink / grow
+            if ks:
+                prev = [k for k in ks if k[0] <= t][-1:] or ks[:1]
+                nxt = [k for k in ks if k[0] > t][:1] or prev
+                u = (t - prev[0][0]) / max(1e-6, nxt[0][0] - prev[0][0]) if nxt[0][0] > prev[0][0] else 0.0
+                sc = prev[0][6] + (nxt[0][6] - prev[0][6]) * max(0.0, min(1.0, u))
+                sx, sy, sz = sx * sc, sy * sc, sz * sc
             if abs(((yaw + 45) % 180) - 45) > 45:          # turned ~90 deg: swap the footprint
                 sx, sy = sy, sx
             if sz < 0.3:                       # flat things on the floor (mud, paper) never block

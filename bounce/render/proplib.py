@@ -606,12 +606,242 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ stolen Christmas (Mr. Tock, 2026-12-24)
+
+def _hands(k, c, r, hh, mm, col="#2a1740", y=1):
+    for ang, ln, w in ((mm * 6, 0.74, 0.07), (hh * 30 + mm / 2.0, 0.5, 0.11)):
+        a = math.radians(ang)
+        d = r * ln / 2
+        k.box((r * w, 0.06, r * ln), (c[0] - math.sin(a) * d * y, c[1], c[2] + math.cos(a) * d), col, rot=(0, -ang * y, 0), bevel=0.01)
+
+
+def xmas_tree(k):
+    """The town's giant tree: stacked green tiers, glowing baubles, a star."""
+    k.cyl(0.9, 2.4, (0, 0, 1.2), "#5b3a22", sides=10)
+    n = 6
+    for i in range(n):
+        r, z = 5.0 - i * 0.78, 3.0 + i * 1.95
+        k.cyl(r, 2.7, (0, 0, z), "#1f7a43" if i % 2 else "#23894c", r2=r * 0.42, sides=14, rough=0.8)
+        m = 11 - i
+        for j in range(m):
+            a = 2 * math.pi * (j + 0.5 * (i % 2)) / m
+            c = ("#ff4d4d", "#ffd84d", "#58b8ff", "#ff77c8")[(i + j) % 4]
+            k.sphere(0.34, (math.cos(a) * r * 0.96, math.sin(a) * r * 0.96, z - 1.0), c, emit=1.8)
+    z = 3.0 + n * 1.95 + 0.4
+    for i in range(5):
+        a = math.radians(90 + 72 * i)
+        k.box((0.42, 0.4, 1.3), (math.cos(a) * 0.5, 0, z + math.sin(a) * 0.5), "#ffd84d", rot=(0, 90 - math.degrees(a), 0), emit=2.5)
+    k.sphere(0.42, (0, 0, z), "#ffe88a", emit=2.5)
+
+
+def small_tree(k):
+    """Living room tree."""
+    k.cyl(0.35, 1.0, (0, 0, 0.5), "#5b3a22", sides=10)
+    for i in range(4):
+        r, z = 2.1 - i * 0.45, 1.6 + i * 1.25
+        k.cyl(r, 1.7, (0, 0, z), "#23894c" if i % 2 else "#1f7a43", r2=r * 0.4, sides=12, rough=0.8)
+        for j in range(7 - i):
+            a = 2 * math.pi * (j + 0.5 * (i % 2)) / (7 - i)
+            k.sphere(0.17, (math.cos(a) * r * 0.96, math.sin(a) * r * 0.96, z - 0.6), ("#ff4d4d", "#ffd84d", "#58b8ff")[(i + j) % 3], emit=1.8)
+    k.sphere(0.32, (0, 0, 6.5), "#ffd84d", emit=2.5)
+
+
+def _gift(k, x, y, z, s, c, r, h=1.0, yaw=0):
+    k.box((s, s, s * h), (x, y, z + s * h / 2), c, rot=(0, 0, yaw), rough=0.6, bevel=0.04)
+    k.box((s * 1.02, s * 0.2, s * h * 1.02), (x, y, z + s * h / 2), r, rot=(0, 0, yaw), rough=0.4, bevel=0.0)
+    k.box((s * 0.2, s * 1.02, s * h * 1.02), (x, y, z + s * h / 2), r, rot=(0, 0, yaw), rough=0.4, bevel=0.0)
+    for q in (-1, 1):
+        k.box((s * 0.34, s * 0.16, s * 0.2), (x + q * s * 0.17, y, z + s * h + s * 0.08), r, rot=(0, q * -25, yaw), bevel=0.02)
+
+
+def presents(k):
+    rng = random.Random(5)
+    cols = ("#e63946", "#2a9d8f", "#4361ee", "#f4a261", "#b5179e", "#ffffff")
+    rib = ("#ffd34d", "#ffffff", "#ffd34d", "#e63946", "#ffe88a", "#e63946")
+    for i, (x, y, z, s) in enumerate(((-2.2, 0.2, 0, 1.6), (-0.5, 0.6, 0, 1.4), (1.2, 0.2, 0, 1.8), (2.8, 0.5, 0, 1.2), (-1.3, -0.9, 0, 1.5),
+                                      (0.6, -1.0, 0, 1.4), (-1.3, 0.3, 1.5, 1.1), (0.4, 0.2, 1.5, 1.2), (-0.4, 0.2, 2.7, 0.9))):
+        _gift(k, x, y, z, s, cols[i % 6], rib[i % 6], rng.uniform(0.75, 1.0), rng.uniform(-18, 18))
+
+
+def gift(k):
+    _gift(k, 0, 0, 0, 1.2, "#e63946", "#ffd34d")
+
+
+def gift_blue(k):
+    _gift(k, 0, 0, 0, 1.2, "#4361ee", "#ffffff")
+
+
+def lights_string(k):
+    """A garland of coloured bulbs, about 12 studs wide."""
+    for i in range(17):
+        x = -6 + i * 0.75
+        z = 0.9 - 0.9 * math.sin(math.pi * (i % 8) / 8)
+        k.box((0.8, 0.06, 0.06), (x, 0, z + 0.25), "#1f4d33", bevel=0)
+        k.sphere(0.24, (x, 0, z), ("#ff4d4d", "#ffd84d", "#4dff88", "#58b8ff")[i % 4], emit=3.0)
+
+
+def _jar(k, lit, lid):
+    k.cyl(0.62, 1.25, (0, 0, 0.66), "#ffd98a" if lit else "#a9c2e2", sides=20, rough=0.1, emit=1.0 if lit else 0.12)
+    k.cyl(0.5, 0.18, (0, 0, 1.36), "#cfe0f5", sides=20, rough=0.1)
+    k.torus(0.5, 0.07, (0, 0, 1.45), "#d9a033")
+    k.torus(0.6, 0.06, (0, 0, 0.08), "#d9a033")
+    if lid:
+        k.cyl(0.56, 0.22, (0, 0, 1.58), "#d9a033", sides=20, rough=0.3)
+        k.sphere(0.14, (0, 0, 1.76), "#d9a033")
+    if lit:
+        k.cyl(0.36, 0.75, (0, 0.38, 0.62), "#1f9e55", r2=0.02, sides=6, emit=0.8)
+        k.sphere(0.11, (0, 0.5, 1.02), "#fff2b0", emit=4.0)
+
+
+def jar(k):
+    _jar(k, False, False)
+    k.root.scale = (0.8, 0.8, 0.8)
+
+
+def jar_full(k):
+    _jar(k, True, True)
+
+
+def giant_key(k):
+    """The great winding key on its brass drum. Centre of turning = the root, so a path pitch can spin it."""
+    k.cyl(1.5, 0.8, (0, -0.9, 0), "#9a6420", rot=(90, 0, 0), sides=28)
+    k.cyl(0.32, 2.2, (0, 0.2, 0), "#ffcf4d", rot=(90, 0, 0), rough=0.3)
+    for q in (-1, 1):
+        k.torus(0.95, 0.24, (q * 1.15, 1.3, 0), "#ffcf4d", rot=(90, 0, 0), rough=0.3)
+    k.box((0.9, 0.45, 0.5), (0, 1.3, 0), "#ffcf4d", rough=0.3)
+
+
+def key_stand(k):
+    k.box((3.4, 1.8, 0.5), (0, -1.0, 0.25), "#5c3a1c")
+    for q in (-1, 1):
+        k.box((0.5, 0.9, 3.4), (q * 1.35, -1.6, 1.8), "#7a4d2c")
+    k.cyl(1.9, 0.5, (0, -1.9, 3.3), "#d9a033", rot=(90, 0, 0), sides=28, rough=0.35)
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        k.box((0.5, 0.5, 0.5), (math.cos(a) * 2.0, -1.9, 3.3 + math.sin(a) * 2.0), "#d9a033", rot=(0, -math.degrees(a), 0), rough=0.35)
+
+
+def _watch(k, mm, crack):
+    k.box((1.5, 0.22, 7.0), (0, -0.25, 0), "#7b2d26", rough=0.7)
+    for i in range(5):
+        k.box((0.22, 0.1, 0.22), (0, -0.12, -3.2 + i * 0.4), "#3a1410", bevel=0)
+    k.cyl(1.75, 0.5, (0, 0, 0), "#c9ced8", rot=(90, 0, 0), sides=36, rough=0.25)
+    k.cyl(1.5, 0.1, (0, 0.27, 0), "#fffbe8", rot=(90, 0, 0), sides=36, emit=0.35)
+    k.box((0.35, 0.3, 0.4), (-1.9, 0, 0), "#c9ced8", rough=0.25)
+    for i in range(12):
+        a = math.pi * i / 6
+        s = 0.2 if i % 3 == 0 else 0.11
+        k.box((s, 0.06, s), (-math.sin(a) * 1.28, 0.34, math.cos(a) * 1.28), "#2a1740", bevel=0)
+    _hands(k, (0, 0.36, 0), 1.5, 11, mm)
+    k.sphere(0.13, (0, 0.4, 0), "#e63946")
+    if crack:
+        for (x, z, l, r) in ((0.5, 0.75, 0.9, 40), (0.85, 0.25, 0.7, -25), (0.35, 0.15, 0.8, 65), (1.0, 0.75, 0.45, 80)):
+            k.box((0.035, 0.03, l), (x, 0.43, z), "#5c6b88", rot=(0, r, 0), bevel=0)
+
+
+def watch(k):
+    _watch(k, 58, True)
+
+
+def watch_tick(k):
+    _watch(k, 59, True)
+
+
+def wristwatch(k):
+    """The same watch at hand size (held up)."""
+    k.torus(0.42, 0.1, (0, 0, 0.45), "#7b2d26", rot=(90, 0, 0))
+    k.cyl(0.42, 0.2, (0, 0.16, 0.45), "#c9ced8", rot=(90, 0, 0), sides=24, rough=0.25)
+    k.cyl(0.35, 0.06, (0, 0.28, 0.45), "#fffbe8", rot=(90, 0, 0), sides=24, emit=0.4)
+    _hands(k, (0, 0.33, 0.45), 0.35, 11, 58)
+
+
+def half_cookie(k):
+    for (x, z) in ((0, 0), (-0.13, 0.1), (0.13, 0.08)):
+        k.cyl(0.3, 0.14, (x, 0, 0.3 + z), "#c98a4b", rot=(90, 0, 0), sides=14, rough=0.9)
+    for (x, z) in ((-0.15, 0.3), (0.1, 0.45), (0.18, 0.2), (-0.02, 0.15)):
+        k.sphere(0.055, (x, 0.09, z), "#4a2511")
+        k.sphere(0.055, (x, -0.09, z), "#4a2511")
+
+
+def envelope(k):
+    k.box((1.7, 0.1, 1.15), (0, 0, 0.6), "#ffc93c", rough=0.3, emit=0.35)
+    for q in (-1, 1):
+        k.box((1.05, 0.05, 0.05), (q * 0.42, 0.07, 0.86), "#a86f12", rot=(0, q * -32, 0), bevel=0)
+    k.cyl(0.17, 0.08, (0, 0.09, 0.58), "#b3202a", rot=(90, 0, 0), sides=16)
+
+
+def _mini(k, x, z, s, hat, y=0.1, coat="#5f2da3", skin="#d8c8d2"):
+    """A tiny flat portrait of someone in the purple coat (hat "clock" | "glass") or of Max (hat "hair")."""
+    k.box((0.62 * s, 0.05, 0.62 * s), (x, y, z), coat, bevel=0.01)
+    k.box((0.36 * s, 0.06, 0.34 * s), (x, y, z + 0.5 * s), skin, bevel=0.03)
+    for q in (-1, 1):
+        k.box((0.22 * s, 0.05, 0.56 * s), (x + q * 0.44 * s, y, z), coat, bevel=0.01)
+        k.box((0.05 * s, 0.03, 0.08 * s), (x + q * 0.08 * s, y + 0.04, z + 0.53 * s), "#1b1222", bevel=0)
+    if hat == "clock":
+        k.cyl(0.27 * s, 0.06, (x, y, z + 0.95 * s), "#d9a033", rot=(90, 0, 0), sides=20)
+        k.cyl(0.21 * s, 0.04, (x, y + 0.04, z + 0.95 * s), "#fff4d2", rot=(90, 0, 0), sides=20)
+        k.box((0.6 * s, 0.06, 0.07 * s), (x, y, z + 0.69 * s), "#8a5a1c", bevel=0)
+    elif hat == "glass":
+        k.box((0.6 * s, 0.06, 0.07 * s), (x, y, z + 0.69 * s), "#14101f", bevel=0)
+        for zz, rot in ((0.8, 0), (1.05, 180)):
+            k.cyl(0.24 * s, 0.05, (x, y, z + zz * s + 0.02), "#ffb93c" if not rot else "#dfe3ee", rot=(90, 0, 0), r2=0.24 * s, sides=3)
+    else:
+        for (dx, dz, w) in ((0, 0.7, 0.46), (-0.16, 0.66, 0.2), (0.16, 0.66, 0.2)):
+            k.box((w * s, 0.07, 0.16 * s), (x + dx * s, y, z + dz * s), "#5a3318", bevel=0.02)
+        k.box((0.62 * s, 0.03, 0.06 * s), (x, y + 0.03, z), "#fff6ec", bevel=0)
+
+
+def photo_two(k):
+    """Mr. Tock next to a stranger in the same purple coat."""
+    k.box((3.4, 0.1, 3.0), (0, 0, 1.5), "#fffaf0", bevel=0.02)
+    k.box((3.0, 0.06, 2.3), (0, 0.05, 1.68), "#6f86c9", bevel=0)
+    k.box((3.0, 0.05, 0.5), (0, 0.08, 0.78), "#eef3ff", bevel=0)
+    _mini(k, 0.68, 1.3, 1.15, "clock", y=0.13)
+    _mini(k, -0.68, 1.3, 1.15, "glass", y=0.13, skin="#5c4f73")
+
+
+def photo_max(k):
+    k.box((1.5, 0.08, 1.7), (0, 0, 0.85), "#fffaf0", bevel=0.02)
+    k.box((1.28, 0.06, 1.25), (0, 0.04, 0.98), "#7fb4e8", bevel=0)
+    _mini(k, 0, 0.72, 0.85, "hair", y=0.1, coat="#b3202a", skin="#f5cdb0")
+
+
+def photo_back(k):
+    """The back of the photo, with the message."""
+    import sets_school as K
+    k.box((4.6, 0.1, 3.4), (0, 0, 1.7), "#f6ead0", bevel=0.02)
+    for i, t in enumerate(("YOU ARE NOT", "THE ONLY ONE")):
+        o = K.text(t, (0, 0.1, 1.95 - i * 0.95), 0.62, "#5a1f7a")
+        o.parent = k.root
+
+
+def snowfall(k):
+    """Falling snow: one light mesh of flakes, 44 studs tall, to be slid down slowly by a path."""
+    rng = random.Random(3)
+    bm = bmesh.new()
+    for _ in range(420):
+        x, y, z, s = rng.uniform(-26, 26), rng.uniform(-26, 7), rng.uniform(0, 44), rng.uniform(0.035, 0.075)
+        v = [bm.verts.new((x + s * a, y + s * b, z + s * c)) for a, b, c in ((1, 0, -.6), (-.6, .9, -.6), (-.6, -.9, -.6), (0, 0, 1))]
+        for f in ((0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)):
+            bm.faces.new([v[i] for i in f])
+    ob = k._ob(bm, "#ffffff", (0, 0, 0), (0, 0, 0), 0.5, 1.2, 0.0, False)
+    ob.visible_shadow = False
+
+
+def crate(k):
+    k.box((4.0, 3.2, 1.4), (0, 0, 0.7), "#8a5a33", rough=0.7)
+    for q in (-1, 1):
+        k.box((4.1, 3.3, 0.2), (0, 0, 0.7 + q * 0.5), "#6b4424", rough=0.7)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
+    "xmas_tree small_tree presents gift gift_blue lights_string jar jar_full giant_key key_stand watch watch_tick wristwatch "
+    "half_cookie envelope photo_two photo_max photo_back snowfall crate").split()}
 
 
 def build(name, parent=None):

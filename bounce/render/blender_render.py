@@ -11,6 +11,7 @@ blue-violet ambient, compositor bloom + saturation/contrast grade, distance haze
           target): wides sharp, mediums ~3 px, close-ups ~6 px by day; night 5/8.5/11 px (at 540 wide).
         >0 = fixed physical f-stop (old behaviour), <0 = off.
 --quality  preview (fast, ~0.2 s/frame at 540x960) | final (more shadow rays, raytraced GI, AO). auto = final
+          fast = no bounce light, soft cheap shadows (for computers without a graphics card).
           when the width is >= 1080 or --samples >= 32.
 --look  override the set's look. bake.json may also carry "look": "<name>" or {key: value} overrides.
 """
@@ -62,15 +63,17 @@ scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
 scene.frame_start, scene.frame_end = 1, len(frames)
-if FR:
+FLIST = [int(v) for v in FR.split(",") if v] if FR and "-" not in FR else None      # --frames 5,20,33: just these stills
+if FR and not FLIST:
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"
+fast = QUALITY == "fast"                # software drawing (cloud computers without a graphics card)
 for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
-                  ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),
-                  ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0 if final else 0.5),
+                  ("shadow_step_count", 12 if final else 2 if fast else 6), ("use_fast_gi", not fast),
+                  ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0 if final else 0.35 if fast else 0.5),
                   ("bokeh_max_size", 60.0), ("gi_diffuse_bounces", 2)):
     try:
         setattr(ee, attr, val)
@@ -639,5 +642,11 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
-bpy.ops.render.render(animation=True)
+if FLIST:
+    for _f in FLIST:
+        scene.frame_set(_f)
+        scene.render.filepath = os.path.join(outdir, "%04d.png" % _f)
+        bpy.ops.render.render(write_still=True)
+else:
+    bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

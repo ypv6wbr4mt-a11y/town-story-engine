@@ -89,6 +89,25 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["xmas_night"] = dict(    # snowy Christmas eve: deep blue sky, bright moon on the snow, warm lamps, faces readable
+    exposure=0.1, sat=1.12, contrast=0.05, lift=(0.0, 0.0, 0.01),
+    bloom=0.5, bloom_threshold=0.95, bloom_size=0.55,
+    haze=dict(color="#24386e", start=60.0, scale=120.0, max=0.8),
+    dof=((18.0, 0.0), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=2.0, elev=46.0, az=30.0, color="#cfdcff", angle=3.0),
+    ambient=dict(color="#7f8ee6", strength=0.62), night=True,
+    night_sky=[(0.0, "#3a4f96"), (0.12, "#2a3c80"), (0.4, "#182659"), (1.0, "#0d1638")])
+LOOKS["xmas_stolen"] = dict(LOOKS["xmas_night"], stolen=True, clock="12:00", exposure=0.05)     # midnight: every light out
+LOOKS["xmas_midnight"] = dict(LOOKS["xmas_night"], clock="12:00")
+LOOKS["xmas_day"] = dict(LOOKS["day"], exposure=0.0, bloom=0.35, clock="12:00",                 # Christmas morning
+                         sun=dict(energy=2.3, elev=34.0, az=-30.0, color="#ffe3b8", angle=2.0),
+                         sky=[(0.0, "#ffd9b0"), (0.08, "#ffc3c0"), (0.3, "#8fb8f2"), (0.8, "#3f7fe0")])
+LOOKS["room_midnight"] = dict(LOOKS["room"], clock="12:00")
+LOOKS["room_stolen"] = dict(LOOKS["room"], clock="12:00", stolen=True, exposure=0.15,
+                            ambient=dict(color="#8d9cf0", strength=0.6))
+LOOKS["room_empty"] = dict(LOOKS["room"], jars_empty=True)
+LOOKS["tower"] = dict(LOOKS["room"], exposure=0.2, sun=dict(energy=1.6, elev=50.0, az=20.0, color="#dfe4ff", angle=4.0),
+                      ambient=dict(color="#a59be8", strength=0.55))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -553,7 +572,7 @@ def sky(scene, kind, lk):
     L(py, comb.inputs["Y"])
     dome = comb.outputs[0]
     if kind == "night":
-        col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
+        col = ramp(z, lk.get("night_sky") or [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
         # big sparse grey 4-point stars + a few small dots
         rot = nt.nodes.new("ShaderNodeVectorRotate")
         rot.rotation_type = "Z_AXIS"

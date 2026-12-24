@@ -28,7 +28,7 @@ plan.json
 "at": "wN" = start of the beat's N-th word (0-based), "wN+0.3" / "wN-0.2" offsets, or seconds from the beat start.
 Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
-help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
+help_up (target), climb (to; on tower_stairs), freeze (time stops), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
@@ -478,9 +478,17 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    if b.get("set") == "tower_stairs":                  # everyone stands on the step under them
+        for a in actors.values():
+            @a.layer
+            def stairs(actor, t):
+                return {"root.z": (actor.value("root.x", t) + 14.0) / 2.0 + 0.45}
+    for name, h in (b.get("stand_on") or {}).items():   # "stand_on": {"mayor": 1.4} = standing on a crate / stage
+        actors[name].layer(lambda actor, t, h=h: {"root.z": h})
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     busy, falls, walkers, reactions = set(), [], [], []
+    frozen = {n: 0.0 for n in b.get("frozen", [])}     # "frozen": ["mom"] = stopped in time for the whole beat
     for d in b.get("do", []):
         verb = d["do"]
         t = at(d.get("at", 0.0))
@@ -745,6 +753,15 @@ def build_beat(plan, i):
         elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
             fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
             S.effect(t, "sfx", name="whoosh", gain=0.5)
+        elif verb == "climb":                        # {"to": [x, y], "gait"}: run up tower_stairs (height follows x)
+            W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=d.get("gait", "run"), stop_at_end=d.get("stop", False))
+            walkers.append((t, a))
+        elif verb == "freeze":                       # time stops for them: not a breath, a cold flash
+            frozen[d["who"]] = t
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            S.effect(t, "sparkle", pos=(px, py, 4.0), n=3, area=1.2)
+            S.effect(t, "sfx", name="ding", gain=0.4)
+            reactions.append((t, a))
         elif verb == "land":
             fly_to(a, t, 0.0, d.get("dur", 0.45))
         elif verb == "hide":
@@ -768,6 +785,10 @@ def build_beat(plan, i):
                 if tk["id"] == d.get("id"):
                     tk.setdefault("hide", d.get("at", 0.0))
     for name, a in actors.items():
+        if name in frozen:
+            if frozen[name] > 0.05:
+                U.alive_layer(a, 0.0, frozen[name])
+            continue
         if name not in busy:
             SI.hold(a, 0.0, dur, kind="alive")
         else:

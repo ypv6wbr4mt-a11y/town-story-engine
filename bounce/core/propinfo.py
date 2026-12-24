@@ -71,6 +71,27 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # stolen Christmas (2026-12-24)
+    "xmas_tree":    dict(size=(10.0, 10.0, 16.0)),
+    "small_tree":   dict(size=(4.2, 4.2, 6.8)),
+    "presents":     dict(size=(6.8, 3.6, 3.6)),
+    "gift":         dict(size=(1.2, 1.2, 1.4), hand=True),
+    "gift_blue":    dict(size=(1.2, 1.2, 1.4), hand=True),
+    "lights_string": dict(size=(12.5, 0.5, 1.4)),
+    "jar":          dict(size=(1.3, 1.3, 1.5), hand=True),
+    "jar_full":     dict(size=(1.3, 1.3, 1.9), hand=True),
+    "giant_key":    dict(size=(4.6, 3.0, 2.4)),
+    "key_stand":    dict(size=(4.4, 2.4, 5.4)),
+    "watch":        dict(size=(3.8, 0.9, 4.2)),
+    "watch_tick":   dict(size=(3.8, 0.9, 4.2)),
+    "wristwatch":   dict(size=(1.0, 0.6, 0.9), hand=True),
+    "half_cookie":  dict(size=(0.7, 0.3, 0.7), hand=True),
+    "envelope":     dict(size=(1.7, 0.2, 1.2), hand=True),
+    "photo_two":    dict(size=(3.4, 0.2, 3.0)),
+    "photo_max":    dict(size=(1.5, 0.2, 1.7), hand=True),
+    "photo_back":   dict(size=(4.6, 0.2, 3.4)),
+    "snowfall":     dict(size=(0.1, 0.1, 0.1)),
+    "crate":        dict(size=(4.0, 3.2, 1.4)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

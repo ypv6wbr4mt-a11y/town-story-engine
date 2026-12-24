@@ -119,7 +119,8 @@
    "need": [
     "prop:cookie jar",
     "prop:cookies",
-    "held:cookie"
+    "held:cookie",
+    "held:half_cookie"
    ]
   },
   {
@@ -312,7 +313,8 @@
     "staircase"
    ],
    "need": [
-    "prop:stairs"
+    "prop:stairs",
+    "set:tower_stairs"
    ]
   },
   {
@@ -787,7 +789,9 @@
    "need": [
     "verb:fly",
     "verb:land",
-    "creature:firefly"
+    "creature:firefly",
+    "prop:lights",
+    "prop:tree"
    ]
   },
   {
@@ -890,7 +894,9 @@
    "need": [
     "verb:photo",
     "prop:shelf_photo",
-    "held:camera"
+    "held:camera",
+    "held:photo_max",
+    "prop:photo"
    ]
   },
   {
@@ -994,6 +1000,60 @@
     "verb:rock_race",
     "verb:run",
     "prop:finish_ribbon"
+   ]
+  },
+  {
+   "words": [
+    "jar",
+    "jars"
+   ],
+   "need": [
+    "held:jar",
+    "held:jar_full",
+    "prop:jars"
+   ]
+  },
+  {
+   "words": [
+    "watch"
+   ],
+   "need": [
+    "prop:watch",
+    "held:wristwatch"
+   ]
+  },
+  {
+   "words": [
+    "envelope"
+   ],
+   "need": [
+    "held:envelope"
+   ]
+  },
+  {
+   "words": [
+    "presents"
+   ],
+   "need": [
+    "prop:presents",
+    "prop:gift"
+   ]
+  },
+  {
+   "words": [
+    "tree"
+   ],
+   "need": [
+    "prop:tree"
+   ]
+  },
+  {
+   "words": [
+    "clock tower"
+   ],
+   "need": [
+    "set:tower_stairs",
+    "set:xmas_town"
    ]
   }
  ]
