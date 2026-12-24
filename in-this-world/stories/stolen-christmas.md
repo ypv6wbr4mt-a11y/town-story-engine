@@ -1,5 +1,5 @@
 # In This Town, Christmas Gets STOLEN
-length: 69.3 s | words: 281 | voice speed 1.25x (this story only) | audio: `in-this-world/audio/stolen_christmas/voice_only.mp3` (142 s first version in `long_version/`)
+length: 68.8 s | words: 280 | voice speed 1.25x (this story only) | audio: `in-this-world/audio/stolen_christmas/voice_only.mp3` (142 s first version in `long_version/`)
 rule: every year at midnight, Mr. Tock steals the whole of Christmas Day
 loophole: his magic only works on clocks that reach midnight -> Max's broken watch is stuck on 11:58
 cast: I (Max: red jumper, black trousers, white boots, brown hair), Lily (pink coat, blonde hair, pink boots),
@@ -29,7 +29,7 @@ He didn't hate Christmas. He just never got a day off!
 
 So I grabbed the giant key. "We can take turns."
 
-He opened every jar. WHOOSH! Forty Christmases landed at once! "STOP HIM!" yelled the Mayor. "WAIT! HE BROUGHT IT ALL BACK!"
+He opened every jar. Forty Christmases landed at once! "STOP HIM!" yelled the Mayor. "WAIT! HE BROUGHT IT ALL BACK!"
 
 Lily gave him the other half of her cookie. And Mister Tock finally had a Christmas of his own.
 
