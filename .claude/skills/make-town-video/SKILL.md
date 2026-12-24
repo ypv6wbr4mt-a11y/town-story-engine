@@ -102,7 +102,7 @@ Run it in the background if you can. If the computer struggles, set `"render_job
 - Tell them the file: `bounce/clips/<name>/out.mp4` (1080x1920, ready for YouTube Shorts / TikTok). Open the
   folder for them if you can.
 - Say what you checked (the pictures) and what you could not (you can't hear it): ask them to listen to the voice.
-- **Music (optional):** without a music file, a soft background bed is made automatically. For real music: free
+- **Music (optional):** the saved `assets/music/default.wav` is used automatically (a soft made-up bed if it is missing). For other music: free
   instrumental tracks from the YouTube Audio Library (studio.youtube.com -> Audio library) or pixabay.com/music.
   Save it as `bounce/clips/<name>/audio/music.mp3` (no singing!), then run `python make_video.py post <name>` (a
   few seconds; it only redoes the sound and captions).

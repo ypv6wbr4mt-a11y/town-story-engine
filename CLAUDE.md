@@ -32,6 +32,9 @@ If `settings.json` does not exist yet, the user has not been set up: start with 
 lively, about 1.3x faster, 8% higher pitch, breaths removed; make voices with `--target 0` so the pace follows the voice). When `settings.json` is missing,
 copy `my_settings.json` to `settings.json` first. The ElevenLabs key is never in it: keys go in `keys.env`.
 
+**Saved music:** `assets/music/default.wav` is the user's chosen background music. Every video uses it automatically
+(it loops). To use something else in one video, put it at `bounce/clips/<name>/audio/music.mp3`.
+
 ## The commands (you run these)
 
 ```

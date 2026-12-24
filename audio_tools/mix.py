@@ -1,7 +1,7 @@
 # python audio_tools/mix.py [total_seconds]   run inside the clip folder   (reads audio/vo.wav, sfx.json, optional audio/music.(wav|mp3)) -> audio/final_audio.wav
-# numpy only. Builds a quiet upbeat bed if no music file exists, places sound effects, ducks the bed under the voice,
+# numpy only. No music in the clip: uses assets/music/default.wav, or builds a quiet upbeat bed if that is missing too; places sound effects, ducks the bed under the voice,
 # then masters to the reference loudness (-14 LUFS, true peak -1 dB).
-import json, os, sys, wave, subprocess, glob
+import json, os, shutil, sys, wave, subprocess, glob
 import numpy as np
 SR = 48000
 def load(p):
@@ -43,6 +43,9 @@ def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. 
     return out[:int(d * SR)]
 vo = load('audio/vo.wav'); n = int(float(sys.argv[1]) * SR) if len(sys.argv) > 1 else len(vo) + int(0.35 * SR); pad = lambda x: np.pad(x, (0, max(0, n - len(x))))[:n]; vo = pad(vo)
 mfile = next((f for f in sorted(glob.glob('audio/music.*'))), None)
+DEFAULT_MUSIC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "music", "default.wav")
+if not mfile and os.path.exists(DEFAULT_MUSIC):     # the user's saved default track; copied in so dub.py finds it too
+    mfile = 'audio/music.wav'; shutil.copy(DEFAULT_MUSIC, mfile)
 music = pad(np.tile(load(mfile), 1 + n // max(1, len(load(mfile))))) if mfile else bed(n / SR)
 # ---- sound effects: assets/sfx samples first (name_0..k.wav random variant, or name.wav), synth SFX as fallback
 LIB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx")

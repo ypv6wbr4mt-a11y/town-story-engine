@@ -423,7 +423,7 @@ inside a wall or counter). Then:
 |---|---|
 | `assets/sfx/` | 141 sounds: CC0 Kenney packs and BigSoundBank. See `LICENSES.md`; rebuild with `tools/build_sfx_lib.py`. |
 | `assets/fonts/Fredoka-var.ttf` | Caption font (OFL, Google Fonts). |
-| `bounce/clips/<name>/audio/music.(wav|mp3)` | Optional. Your own instrumental. Without one, a soft synth bed is made automatically. |
+| `bounce/clips/<name>/audio/music.(wav|mp3)` | Optional. Your own instrumental. Without one, the saved default `assets/music/default.wav` is used (a soft synth bed if that is missing). |
 
 ## 7. Translated versions (dubs)
 
