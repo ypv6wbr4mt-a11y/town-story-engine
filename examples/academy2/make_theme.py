@@ -10,7 +10,7 @@ from make_score import SR, Mix, T, hz, lp, reverb, save
 
 K = .8                                        # the fast video: every beat time of the first version x 0.8
 END, BLACK, CARD = 51.47 * K, 49.26 * K, 49.26 * K + .35
-STEP = .2                                     # five bells a second: quick and bouncy
+STEP = .16                                    # six bells a second: very quick
 rng = np.random.default_rng(3)
 
 
@@ -27,14 +27,16 @@ def bass(f, d, g=1.0):
     return np.tanh(1.5 * np.sin(2 * np.pi * f * t) + .25 * np.sin(4 * np.pi * f * t)) * np.clip(t / .015, 0, 1) * np.clip((d - t) / .12, 0, 1) * np.exp(-t * .5) * g
 
 
-# chord: bass note, bells low to high. One chord = 8 bells (1.6 s)
+# chord: bass note, bells low to high. One chord = 8 bells (1.3 s)
 C = {"F": ("F2", "A3 C4 E4 G4 C5"), "Am": ("A2", "A3 C4 E4 G4 B4"), "Dm": ("D2", "A3 D4 F4 A4 E5"), "Bb": ("Bb1", "Bb3 D4 F4 A4 D5"),
      "Gm": ("G2", "Bb3 D4 F4 G4 D5"), "C": ("C2", "G3 C4 E4 G4 D5"), "A": ("A1", "A3 C#4 E4 G4 Bb4")}
-SONG = "F Am Dm Bb | F Am Gm | A Dm Gm Bb A | Dm C Bb Gm C | F C Dm Bb | F Am C | Dm Gm".replace("|", " ").split()
+SONG = "F Am Dm Bb F Am Dm Bb A Dm Gm Bb A Dm Dm C Bb Gm C C C F C Dm Bb F Am C F C Dm Bb Dm".split()
 PAT = ((0, 2, 4, 1, 3, 2, 4, 3), (1, 3, 2, 4, 0, 3, 4, 2))      # up in leaps, a different shape every second chord
-TUNE = {0: "C6 - - A5 - G5 - -", 1: "E5 - G5 - - B5 - -", 2: "A5 - - F5 - - E5 -", 4: "C6 - A5 - - C6 - -", 5: "B5 - - G5 - E5 - -", 12: "F5 - - A5 - - D6 -",
-        13: "E5 - G5 - - C6 - -", 14: "D6 - - Bb5 - A5 - -", 15: "G5 - Bb5 - - D6 - -", 16: "E6 - D6 - C6 - G5 -", 17: "A5 - C6 - F6 - - C6", 18: "E6 - - D6 - C6 - G5",
-        19: "A5 - F5 - A5 - D6 -", 20: "D6 - - C6 - Bb5 - A5", 21: "C6 - A5 - F6 - - C6", 22: "B5 - - C6 - E6 - -", 23: "G5 - E5 - G5 - - -", 24: "A5 - - - F5 - - -"}
+TUNE = {0: "C6 - - A5 - G5 - -", 1: "E5 - G5 - - B5 - -", 2: "A5 - - F5 - - E5 -", 4: "C6 - A5 - - C6 - -", 5: "B5 - - G5 - E5 - -",
+        14: "F5 - - A5 - - D6 -", 15: "E5 - G5 - - C6 - -", 16: "D6 - - Bb5 - A5 - -", 17: "G5 - Bb5 - - D6 - -", 18: "E6 - D6 - C6 - G5 -",
+        19: "E5 - G5 - - C6 - -", 20: "E6 - D6 - C6 - G5 -", 21: "A5 - C6 - F6 - - C6", 22: "E6 - - D6 - C6 - G5", 23: "A5 - F5 - A5 - D6 -",
+        24: "D6 - - C6 - Bb5 - A5", 25: "C6 - A5 - F6 - - C6", 26: "B5 - - C6 - E6 - -", 27: "G5 - E5 - G5 - - -", 28: "A5 - C6 - F6 - - C6",
+        29: "E6 - - D6 - C6 - G5", 30: "A5 - F5 - A5 - D6 -", 31: "D6 - - C6 - Bb5 - A5", 32: "A5 - - - F5 - - -"}
 
 
 def theme():
@@ -45,7 +47,7 @@ def theme():
             t = (b * 8 + k) * STEP
             if t > BLACK - .15:
                 break
-            thin = 7 <= b <= 11                         # the principal's secret: fewer bells
+            thin = 8 <= b <= 13                         # the principal's secret: fewer bells
             if not (thin and k in (3, 6)):
                 m.add(t, bell(hz(tones[PAT[b % 2][k]]), 1.5, .34 if k % 4 == 0 else .25), .35 if k % 2 else -.35)
             if not thin and k in (2, 6):                 # a soft tap keeps it bouncing
