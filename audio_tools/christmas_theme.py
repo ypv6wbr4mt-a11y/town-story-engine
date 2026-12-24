@@ -31,6 +31,11 @@ PAUSES = [("We hang lights", .25), ("I'm Max.", .25), ("That night,", .3), ("\"H
           ("\"After everything", .25), ("So he opened", .3), ("Nobody moved.", .3), ("Then Lily", .35),
           ("Forty years of presents.", .3), ("But under", .45), ("Far away", .35), ("\"Next Christmas,\"", .2),
           ("And on my", .4), ("Eleven fifty-nine.", .3)]
+VOICE_ONLY = "--voice-only" in sys.argv     # short script: pauses + voice_only.mp3, no music
+if VOICE_ONLY:
+    PAUSES = [("I'm Max.", .2), ("BONG.", .4), ("Mum froze.", .35), ("Outside stood", .2), ("\"WHO'S THERE?\"", .3),
+              ("\"Why do you", .2), ("He sat", .3), ("He didn't", .35), ("He opened every", .2), ("Lily gave", .3),
+              ("Then I found", .35), ("Far away,", .3), ("\"Next Christmas,", .2), ("And my broken", .35), ("Eleven fifty-nine.", .25)]
 vo_p, orig, tj, tj0 = (os.path.join(A, "vo.wav"), os.path.join(A, "vo_nopause.wav"),
                        os.path.join(clip, "timings.json"), os.path.join(clip, "timings_nopause.json"))
 if not os.path.exists(orig):
@@ -75,6 +80,12 @@ json.dump(dict(words=W, times=[[round(a, 3), round(b, 3)] for a, b in T], durati
 def at(phrase, occ_after=0):
     return T[find(phrase, occ_after)][0]
 
+
+if VOICE_ONLY:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vo_p, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-b:a", "256k",
+                    os.path.join(out, "voice_only.mp3")], check=True)
+    print("voice only: %.1f s" % DUR)
+    sys.exit(0)
 
 # ---------------------------------------------------------------- 2. the theme
 TAIL = 1.6
