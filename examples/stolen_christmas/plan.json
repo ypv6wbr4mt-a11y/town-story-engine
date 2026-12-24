@@ -1604,7 +1604,7 @@
      -90
     ],
     "tock": [
-     4,
+     1.5,
      3.0,
      -90
     ]
@@ -1624,7 +1624,7 @@
      "do": "climb",
      "at": 0,
      "to": [
-      44,
+      37.5,
       3.0
      ]
     },
@@ -1633,6 +1633,12 @@
      "do": "face",
      "at": 0,
      "face": "furious"
+    },
+    {
+     "who": "tock",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
     }
    ],
    "life": [
@@ -1642,22 +1648,14 @@
    "shots": [
     {
      "at": 0,
-     "on": "max",
-     "size": "medium",
-     "height": "high",
-     "az": 42,
-     "follow": true
-    },
-    {
-     "at": "w5",
-     "on": "max",
+     "on": "tock",
      "size": "wide",
      "height": "high",
-     "az": 62,
+     "az": 37,
      "follow": true
     },
     {
-     "at": "w10",
+     "at": "w8",
      "on": "max",
      "size": "medium",
      "height": "high",
