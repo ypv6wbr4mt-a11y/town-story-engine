@@ -16,3 +16,5 @@ The story ends here (24 Dec 2026): the students walk free and the card says THE 
 "PART 3?") is kept in `bounce/clips/academy2/out_part3_ending.mp4`. First sent at 1.25x (47 s); see the last line for the final pace.
 
 The user chose the 1.5x cut (39.4 s, `academy_part2_final_1.5x.mp4`) over 1.75x. Both turn the electric sounds down: ac_energy and ac_drain to a third, ac_wake to 60% (user request).
+
+Latest: `academy_part2_final_1.5x_normal_music.mp4`: voice and pictures 1.5x, the score at normal speed (`examples/academy2/fit_music.py`).
