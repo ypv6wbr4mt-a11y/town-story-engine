@@ -1679,20 +1679,21 @@
    "do": [
     {
      "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "max",
      "do": "look",
      "at": "w0",
-     "turn": 40
-    },
-    {
-     "who": "max",
-     "do": "shock",
-     "at": "w2"
+     "turn": 35
     },
     {
      "who": "max",
      "do": "look",
-     "at": "w4",
-     "turn": -40
+     "at": "w3",
+     "turn": -25
     }
    ],
    "life": [
@@ -1712,7 +1713,7 @@
      "on": "max",
      "size": "medium",
      "height": "chest",
-     "az": 22
+     "az": -18
     }
    ],
    "props": [
