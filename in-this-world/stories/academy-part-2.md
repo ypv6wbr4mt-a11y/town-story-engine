@@ -13,6 +13,6 @@ In my academy, nobody with two powers had ever survived the final test… and no
 ## Ending
 
 The story ends here (24 Dec 2026): the students walk free and the card says THE END. The first ending (the statue blinks,
-"PART 3?") is kept in `bounce/clips/academy2/out_part3_ending.mp4`. Final pace: everything 1.25x faster, about 47 seconds.
+"PART 3?") is kept in `bounce/clips/academy2/out_part3_ending.mp4`. First sent at 1.25x (47 s); see the last line for the final pace.
 
-The 1.75x cut (33.7 s) turns the electric sounds down: ac_energy and ac_drain to a third, ac_wake to 60% (user request).
+The user chose the 1.5x cut (39.4 s, `academy_part2_final_1.5x.mp4`) over 1.75x. Both turn the electric sounds down: ac_energy and ac_drain to a third, ac_wake to 60% (user request).
