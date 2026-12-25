@@ -4,7 +4,7 @@ rule: every year at midnight, Mr. Tock steals the whole of Christmas Day
 loophole: his magic only works on clocks that reach midnight -> Max's broken watch is stuck on 11:58
 cast: I (Max: red jumper, black trousers, white boots, brown hair), Lily (pink coat, blonde hair, pink boots),
 the Mayor (red suit, black top hat, gold details), Mr. Tock (original villain: tall, long purple coat, brass clock hat)
-status: finished video in `in-this-world/videos/stolen_christmas.mp4` (voice and sound effects, no theme song, no whooshes); plan in `examples/stolen_christmas/`
+status: finished video in `in-this-world/videos/stolen_christmas.mp4` (voice and sound effects, no theme song, no whooshes); plan in `examples/stolen_christmas/`; newest version: `in-this-world/videos/stolen_christmas_voice_a_little_higher.mp4` (voice pitch 1.1x, same speed)
 
 ## Script
 In this town, everyone gets ready for Christmas morning. But every year, at exactly midnight, Mister Tock steals the WHOLE day. And this year, he made one HUGE mistake.
