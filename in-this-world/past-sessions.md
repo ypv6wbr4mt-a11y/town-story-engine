@@ -2,6 +2,13 @@
 
 Newest first. Open a link to see the whole conversation.
 
+## 6. The Stolen Christmas (24-25 Dec 2026)
+- Christmas story with an original villain, Mr. Tock the clock keeper. Voice first, then the pictures.
+- You asked for: no theme song, 1.25x speed, a shorter script, and the "whoosh" taken out.
+- New characters, five new places (snowy town, Max's home, clock room, tower stairs, stranger's room) and props.
+- Saved on the `claude/friendly-johnson-5inhi6` branch.
+- https://claude.ai/code/session_01B15VstXAPN6xgXfD3DEvxt
+
 ## 5. "In this world information folder" (18 Dec 2026)
 - Made this folder and gathered everything into it.
 - https://claude.ai/code/session_01B15VstqYSAdP2dt2d3Xwfs
