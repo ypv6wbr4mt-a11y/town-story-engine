@@ -6,6 +6,7 @@ Newest first. Open a link to see the whole conversation.
 - Christmas story with an original villain, Mr. Tock the clock keeper. Voice first, then the pictures.
 - You asked for: no theme song, 1.25x speed, a shorter script, and the "whoosh" taken out.
 - 25 Dec: you asked for the voice a small step higher (1.1x pitch, same speed).
+- Then a bit higher again (1.2x pitch) and slower (1x speed instead of 1.25x): 1 min 26 s.
 - New characters, five new places (snowy town, Max's home, clock room, tower stairs, stranger's room) and props.
 - Saved on the `claude/friendly-johnson-5inhi6` branch.
 - https://claude.ai/code/session_01B15VstXAPN6xgXfD3DEvxt
