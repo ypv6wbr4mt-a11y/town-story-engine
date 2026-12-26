@@ -5,7 +5,7 @@
     info["surface"]           default floor material for footsteps ("grass" | "concrete" | "tile" | "wood" | "carpet")
     setinfo.surface(name, x, y)  floor material at a point (regions override the default)
     info["ambience"]          looping bed from assets/sfx (amb_*.wav) and its level (dB under the voice)
-    info["lanes"]             background walking lanes for extras: (x0, y0, x1, y1); extras walk either way
+    info["lanes"]             background walking lanes for extras: (x0, y0, x1, y1); extras walk either way (a 5th value 1 = one-way, x0,y0 -> x1,y1)
     info["spots"]             places for idle extras (chatting groups): (x, y, yaw)
     info["stage"]             the clear acting area around the origin: (x0, y0, x1, y1). Keep main actors inside.
     info["look"]              default look name (render/sets.py LOOKS)

@@ -497,6 +497,12 @@ def loop(a, t0, t1, kind="scrub", scene=None):
         ch = {"rarm.swing": (17.5, 0), "rarm.raise": (10, 0), "larm.swing": (7, per / 2)}
         _wave_layer(a, t0 + 2 * F, t1, segs, ch, bounce=0.1, ramp_fr=1.0)
         return t1
+    if kind == "flap":                       # arms out to the sides beating like wings (turning into a bird)
+        pose(a, t0, {"larm.raise": 62, "rarm.raise": 62, "head.nod": -6}, dip=False)
+        segs = [(1.0, 1.0, 1.0), (-1.0, 1.0, 1.0)]
+        ch = {"larm.raise": (26, 0), "rarm.raise": (26, 0), "torso.pitch": (-2, 0)}
+        _wave_layer(a, t0 + 2 * F, t1, segs, ch, bounce=0.15, ramp_fr=1.0)
+        return t1
     if kind == "draw":                       # small circles with the right hand (drawing on someone / something)
         pose(a, t0, {"rarm.swing": 78, "rarm.raise": -10, "rarm.twist": 0, "head.nod": 10}, dip=False)
         segs = [(1.0, 1.5, 0.5), (-1.0, 1.5, 0.5)]

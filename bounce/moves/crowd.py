@@ -42,9 +42,11 @@ def walkers(S, t0, t1, n=6, seed=1, lanes=None, avatars=None, gait="walk", avoid
     out = []
     dur = t1 - t0
     for i in range(n):
-        x0, y0, x1, y1 = lanes[i % len(lanes)]
+        lane = lanes[i % len(lanes)]
+        x0, y0, x1, y1 = lane[:4]
         front = (y0 + y1) / 2 > 0.5            # lane between the actors and the default camera
-        if rng.random() < 0.5:
+        oneway = len(lane) > 4 and lane[4]     # 5th value 1: everyone walks this lane x0,y0 -> x1,y1 (no head-ons)
+        if not oneway and rng.random() < 0.5:
             x0, y0, x1, y1 = x1, y1, x0, y0
         for _ in range(40):
             u = rng.uniform(0.15, 0.85)
@@ -54,7 +56,7 @@ def walkers(S, t0, t1, n=6, seed=1, lanes=None, avatars=None, gait="walk", avoid
             if front and abs(sx) < 11.0:
                 continue
             break
-        if front and (x1 - x0) * sx < 0:       # front-lane extras always walk AWAY from the action
+        if front and not oneway and (x1 - x0) * sx < 0:   # front-lane extras always walk AWAY from the action
             x0, y0, x1, y1 = x1, y1, x0, y0
         yaw = W._heading(sx, sy, x1, y1) if hasattr(W, "_heading") else 0.0
         a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=sx, y=sy, yaw=yaw)

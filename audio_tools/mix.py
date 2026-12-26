@@ -1,6 +1,6 @@
 # python audio_tools/mix.py [total_seconds]   run inside the clip folder   (reads audio/vo.wav, sfx.json, optional audio/music.(wav|mp3)) -> audio/final_audio.wav
 # numpy only. Builds a quiet upbeat bed if no music file exists, places sound effects, ducks the bed under the voice,
-# then masters to the reference loudness (-14 LUFS, true peak -1 dB).
+# then masters to the reference loudness (-11 LUFS, true peak -1 dB).
 import json, os, sys, wave, subprocess, glob
 import numpy as np
 SR = 48000
@@ -27,6 +27,13 @@ SFX = {
     'rise': lambda: np.sin(2 * np.pi * np.cumsum(300 + 900 * (t_(0.5) / 0.5) ** 2) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,   # floating up, growing
     'fall': lambda: np.sin(2 * np.pi * np.cumsum(1100 - 800 * (t_(0.5) / 0.5)) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,
     'tick': lambda: tone(2400, 0.04, 0.001, (1,)) * 0.5,
+    # coins: a handful of bright metallic clinks, slightly detuned, scattered over 0.35 s (cash, payouts)
+    # every clink is padded/trimmed to one fixed length so they add up (rounding made them differ by a sample)
+    'coins': lambda: sum(np.pad(tone(f, 0.22, 0.0008, (1, 0.5, 0.35, 0.2)), (int(d * SR), int(0.62 * SR)))[:int(0.62 * SR)]
+                         for f, d in ((3520, 0.0), (4186, 0.05), (2960, 0.11), (3730, 0.16), (4435, 0.22), (3322, 0.29))) * 0.45,
+    # squeak: a creaky floorboard, a wobbling mid-pitch rub
+    'squeak': lambda: np.sin(2 * np.pi * np.cumsum(520 + 160 * np.sin(2 * np.pi * 9 * t_(0.42)) + 220 * t_(0.42)) / SR)
+                      * np.sin(np.pi * t_(0.42) / 0.42) ** 1.5 * (1 + 0.3 * smooth(noise(0.42), 40)) * 0.6,
 }
 def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. Deliberately simple and quiet.
     out = np.zeros(int(d * SR) + SR); beat = 60 / 112; chords = [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]]
@@ -58,7 +65,7 @@ def sample(name, t):
         return None
     return v[int(t * 1000 + 7) % len(v)]
 vr = rms(vo[np.abs(vo) > 0.01])
-K = 10 ** ((vr + 5) / 20) / 0.9           # a gain-1.0 effect peaks ~5 dB over the voice RMS (v2: was +11, too loud)
+K = 10 ** ((vr + float(os.environ.get("SFX_DB", -1))) / 20) / 0.9           # a gain-1.0 effect peaks ~5 dB over the voice RMS (v2: was +11, too loud)
 sfx = np.zeros(n)
 for ev in (json.load(open('sfx.json')) if os.path.exists('sfx.json') else []):
     t, name, gain = ev[:3]
@@ -91,9 +98,18 @@ for t0, t1, name, db in (json.load(open('amb.json')) if os.path.exists('amb.json
     amb[i0:i1] += seg
 # duck the music under the voice; level relative to the voice (MUSIC_DB under, default 22)
 e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
-music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 22)) - rms(music)) / 20); music *= duck
+music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 16)) - rms(music)) / 20); music *= duck
 mix = vo + music + sfx + amb; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 save('audio/mix.wav', mix * 0.8)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af', 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1:LRA=5', '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
+TARGET = -11.0   # LUFS: as loud as typical short-form videos
+_chain = 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80'
+_m = subprocess.run(['ffmpeg', '-i', 'audio/mix.wav', '-af', _chain + ',ebur128=framelog=quiet', '-f', 'null', '-'],
+                    capture_output=True, text=True).stderr
+import re as _re
+_i = float(_re.findall(r'I:\s+(-?[\d.]+) LUFS', _m)[-1])
+# gain straight to the target, then a brick-wall limiter keeps peaks under -1 dB
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af',
+                _chain + ',volume=%.2fdB,alimiter=limit=0.89:attack=1:release=60:level=disabled' % (TARGET - _i + 1.8),
+                '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
 print(json.dumps({'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[np.abs(sfx) > 1e-4])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'music': mfile or 'synth bed'}))
 if os.path.exists('audio/_t.wav'): os.remove('audio/_t.wav')
