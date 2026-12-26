@@ -11,7 +11,7 @@ W, H, FPS = 1080, 1920, F.FPS; WEB = os.path.join(F.CLIP, "web"); AUD = os.path.
 FR = []
 for p in F.PARTS: FR += [os.path.join(WEB, "hd_" + p["id"], "%04d.jpg" % (i + 1)) for i in range(int(round((p["t"][1] - p["t"][0]) * FPS)))]
 assert len(FR) == int(F.END * FPS), len(FR)
-P.STYLES["word"] = dict(P.STYLES["word"], base=.775)
+P.STYLES["word"] = dict(P.STYLES["word"], base=.80)
 def caps():
     w = json.load(open(os.path.join(F.CLIP, "audio", "words.json"))); out = []
     for i, x in enumerate(w):

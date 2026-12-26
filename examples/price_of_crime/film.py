@@ -103,7 +103,7 @@ PARTS = [
              (86.7, V(-3.6, 3.4, 5.4), V(0, -8.6, 5.7), V(-1.6, 1.8, 5.5), V(0, -8.6, 5.7), 46, 42, dict(dof=.3)),
              (88.5, V(3.0, -.4, 5.6), V(0, -8.6, 5.3), V(1.0, -1.6, 5.4), V(0, -8.6, 5.4), 42, 36, dict(dof=.5))]),
  # ------------------------------------------------ 10: the file
- dict(id="s10", set="hqroom", t=(91.5, 100.75), web=dict(photos=CREW, evidence="files", flip=5.0, screen="map", env=dict(expo=.86), lightning=[[1.0, .7], [7.0, .7]]),
+ dict(id="s10", set="hqroom", t=(91.5, 100.75), web=dict(photos=CREW, evidence="files", flip=5.0, screen="map", env=dict(expo=.86), lightning=[[1.0, .7], [6.85, .3]]),
       place=dict(ryan=[0, -.4, 0]), do=[("ryan", "face", 91.5, dict(face="sus")), ("ryan", "look", 91.6, dict(nod=20)), ("ryan", "pose", 92.4, dict(pose={"larm.swing": 42, "rarm.swing": 50}, face="sus")), ("ryan", "face", 95.2, dict(face="worry")), ("ryan", "shock", 98.15, {}), ("ryan", "pose", 99.2, dict(pose={"larm.swing": 20, "rarm.swing": 20, "larm.raise": 0, "rarm.raise": 0}, face="fear")), ("ryan", "look", 98.6, dict(nod=4)), ("ryan", "face", 98.75, dict(face="fear"))],
       shots=[(91.5, V(-9.5, 10.5, 10), V(0, -2, 4.5), V(-5, 9.5, 6.6), V(0, -.4, 4.2), 54, 48, dict(roll=(4, 0))),
              (93.2, V(1.4, 9.2, 9.0), V(0, 3.6, 3), V(0, 6.7, 6.9), V(0, 3.75, 3), 46, 42, dict(roll=(7, -2))),
@@ -122,7 +122,7 @@ PARTS = [
  # ------------------------------------------------ 12: the call
  dict(id="s12", set="alley", t=(110.0, END), web=dict(photos=["victor", "jay"], board="jay", c=dict(on=-3), lc="#ff1a2c", env=dict(fogD=.0115, expo=.92, lit=.2), lightning=[[.3, .5], [7.35, 1], [7.75, .9]], fade=[[0, 1], [8.3, 1], [8.31, 0]]),
       place=dict(jay=[0, 6, 0], stranger=[-2.2, -7, 0]), hide=dict(stranger=[(0, 114.55)]),
-      do=[("jay", "phone", 110.95, dict(ring=109.7, until=116.2)), ("jay", "face", 110.0, dict(face="worry")), ("jay", "look", 110.02, dict(nod=16)), ("jay", "look", 111.0, dict(nod=0, turn=8)), ("jay", "face", 112.9, dict(face="fear")), ("jay", "face", 113.6, dict(face="worry")), ("jay", "face", 115.7, dict(face="fear")), ("jay", "slowturn", 116.0, dict(yaw=172, dur=1.3))],
+      do=[("jay", "phone", 110.95, dict(ring=109.7, until=116.2)), ("jay", "face", 110.0, dict(face="worry")), ("jay", "look", 110.02, dict(nod=16)), ("jay", "look", 111.0, dict(nod=0, turn=8)), ("jay", "face", 113.6, dict(face="worry")), ("jay", "face", 116.1, dict(face="fear")), ("jay", "slowturn", 116.0, dict(yaw=172, dur=1.3))],
       shots=[(110.0, V(2.3, 4.6, 8.4), V(1.5, 7.7, 4.6), V(2.0, 5.3, 7.3), V(1.5, 7.7, 4.6), 44, 38, dict(roll=(6, -3))),
              (110.95, V(-3.4, 14.8, 4.2), V(-.2, 6, 4.7), V(-2.4, 13.4, 4.5), V(-.1, 6, 4.8), 42, 38, dict(dof=.4)),
              (111.9, V(3.6, 13.4, 4.6), V(0, 6, 4.8), V(2.0, 12.2, 4.8), V(0, 6, 4.85), 40, 34, dict(dof=.6)),
@@ -175,7 +175,7 @@ def bake(part):
     assert len(d["frames"]) == n, (part["id"], len(d["frames"]), n)
     for k, fr in enumerate(d["frames"]):
         ft = t0 + k / FPS; fr["t"] = k / FPS; fr["cut"], fr["cam"] = camera(part, fr, ft)
-        for a in fr["actors"].values(): a["face"] = a["face"] or "neutral"
+        for nm, a in fr["actors"].items(): a["face"] = a["face"] or ("neutral" if nm != "stranger" else None)      # the stranger has no face
         for w, z in part.get("lift", {}).items(): l = list(fr["actors"][w]["loc"]); l[2] += z; fr["actors"][w]["loc"] = l
         for w, at, o in slow:
             u = min(1, max(0, (ft - at) / o["dur"])); u = u * u * (3 - 2 * u); fr["actors"][w]["yaw"] += math.radians(o["yaw"]) * u; j = fr["actors"][w]["joints"]; j["Head"] = [j["Head"][0], j["Head"][1], j["Head"][2] + .5 * math.sin(math.pi * u)]
