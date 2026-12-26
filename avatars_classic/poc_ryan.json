@@ -1,0 +1,22 @@
+{
+  "name": "poc_ryan",
+  "role": "Detective Ryan (trench coat)",
+  "height": 1.25,
+  "body_colors": {
+    "head": "#D9A27A",
+    "torso": "#D9A27A",
+    "left_arm": "#D9A27A",
+    "right_arm": "#D9A27A",
+    "left_leg": "#D9A27A",
+    "right_leg": "#D9A27A"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803,
+    86095903432829
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959,
+  "made_by": "examples/price_of_crime/make_cast.py",
+  "copy_of": "principal"
+}

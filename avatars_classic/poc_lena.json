@@ -1,0 +1,22 @@
+{
+  "name": "poc_lena",
+  "role": "Officer Lena, Ryan's assistant",
+  "height": 1.25,
+  "body_colors": {
+    "head": "#EFC3A0",
+    "torso": "#EFC3A0",
+    "left_arm": "#EFC3A0",
+    "right_arm": "#EFC3A0",
+    "left_leg": "#EFC3A0",
+    "right_leg": "#EFC3A0"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803,
+    86095903432829
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959,
+  "made_by": "examples/price_of_crime/make_cast.py",
+  "copy_of": "principal"
+}
