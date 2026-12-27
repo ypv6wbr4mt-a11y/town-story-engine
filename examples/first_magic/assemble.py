@@ -49,5 +49,5 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as ex:
         for o in ex.map(encode, jobs): print(os.path.relpath(o, F.CLIP), flush=True)
     open(os.path.join(C, "list.txt"), "w").write("".join("file '%02d.mp4'\n" % (i + 1) for i in range(6)))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", os.path.join(C, "list.txt"), "-i", AUD, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "alimiter=limit=0.6:attack=2:release=60:level=disabled", "-c:a", "aac", "-b:a", "256k", "-t", "%g" % F.END, "-movflags", "+faststart", os.path.join(F.CLIP, "out.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", os.path.join(C, "list.txt"), "-i", AUD, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "lowpass=15000,alimiter=limit=0.6:attack=2:release=60:level=disabled", "-c:a", "aac", "-b:a", "256k", "-t", "%g" % F.END, "-movflags", "+faststart", os.path.join(F.CLIP, "out.mp4")], check=True)
     print("DONE", os.path.join(F.CLIP, "out.mp4"))
