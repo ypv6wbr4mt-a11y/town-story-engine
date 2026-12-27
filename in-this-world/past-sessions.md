@@ -2,6 +2,14 @@
 
 Newest first. Open a link to see the whole conversation.
 
+## 10. The First Magic, Part 2 (27 Dec 2026)
+- You sent a full 6-scene script: `stories/first-magic-2.md`. Made as a 1:54 film, your words exactly, with the high, fast Adam voice.
+- New: Orion, Mordren, the underground prison, the training arena, the academy courtyard, the golden dragon against the
+  shadow beast, Kael's first spell (Null), and the giant in the portal.
+- Ends on "PART 3 COMING SOON". The open questions for Part 3 are in the story file.
+- Saved on the `claude/adoring-lovelace-jobqwo` branch.
+- https://claude.ai/code/session_01B15VsqhD3ybK7y5S9Yyhyj
+
 ## 9. The First Magic, Episode 1 (27 Dec 2026)
 - You sent a full 6-scene script: `stories/first-magic.md`. Made as a 2:02 film, your words exactly.
 - New world, Eldoria: castles, dragons, the market, the Awakening hall, the forbidden library, the ruined throne room.

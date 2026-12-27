@@ -1,0 +1,22 @@
+{
+  "name": "fm_orion",
+  "role": "Orion, the headmaster, in his white and gold robe",
+  "height": 1.25,
+  "body_colors": {
+    "head": "#E9BE98",
+    "torso": "#E9BE98",
+    "left_arm": "#E9BE98",
+    "right_arm": "#E9BE98",
+    "left_leg": "#E9BE98",
+    "right_leg": "#E9BE98"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803,
+    86095903432829
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959,
+  "made_by": "examples/price_of_crime/make_cast.py",
+  "copy_of": "principal"
+}
