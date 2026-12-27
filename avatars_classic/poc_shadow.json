@@ -1,0 +1,22 @@
+{
+  "name": "poc_shadow",
+  "role": "the hooded stranger",
+  "height": 1.25,
+  "body_colors": {
+    "head": "#08080b",
+    "torso": "#08080b",
+    "left_arm": "#08080b",
+    "right_arm": "#08080b",
+    "left_leg": "#08080b",
+    "right_leg": "#08080b"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803,
+    86095903432829
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959,
+  "made_by": "examples/price_of_crime/make_cast.py",
+  "copy_of": "principal"
+}

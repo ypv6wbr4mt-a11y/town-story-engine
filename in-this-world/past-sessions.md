@@ -19,6 +19,14 @@ Newest first. Open a link to see the whole conversation.
   Stone, the secret cave and the prison cell.
 - Final video: 1080x1920, 70 seconds. Saved on the `claude/magical-babbage-g6wq8g` branch.
 - https://claude.ai/code/session_01B15VstyxhVb9G69eg1pfc7
+## 6. The Price of Crime (26 Dec 2026)
+- Made a full 2:00 film from the user's own 12-scene script (word for word): `stories/price-of-crime.md`.
+- New fast way of drawing (`bounce/render/web/`): a rainy gothic city with wet reflections, lightning, helicopters and
+  giant screens. Blender was too slow for this look.
+- New cast: Victor, Jay, Detective Ryan and others (`poc_...`). Each has their own voice; the narrator is Adam.
+- Music, storm and sounds are all made by `examples/price_of_crime/sound.py`.
+- Files: `out.mp4` plus 12 separate clips for CapCut.
+- https://claude.ai/code/session_01B15VsuNjfHT44H7i7T8U44
 
 ## 5. "In this world information folder" (18 Dec 2026)
 - Made this folder and gathered everything into it.

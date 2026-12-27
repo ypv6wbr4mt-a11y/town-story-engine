@@ -1,0 +1,21 @@
+{
+  "name": "poc_jay",
+  "role": "Jay, 16 (black hoodie, dark trousers, white trainers)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#C68A5E",
+    "torso": "#C68A5E",
+    "left_arm": "#C68A5E",
+    "right_arm": "#C68A5E",
+    "left_leg": "#C68A5E",
+    "right_leg": "#C68A5E"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    14603381296
+  ],
+  "shirt": 18454240818,
+  "pants": 6432414011,
+  "made_by": "examples/price_of_crime/make_cast.py",
+  "copy_of": "jax"
+}
