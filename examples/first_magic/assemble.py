@@ -9,7 +9,7 @@ import film as F  # noqa: E402
 import post as P  # noqa: E402  (bounce/tools, put on the path by film.py)
 W, H, FPS = 1080, 1920, F.FPS; WEB = os.path.join(F.CLIP, "web"); AUD = os.path.join(F.CLIP, "audio", "final_audio.wav"); CZ = os.path.join(F.ROOT, "bounce", "render", "web", "node_modules", "@fontsource", "cinzel", "files")
 FR = []
-for p in F.PARTS: FR += [os.path.join(WEB, "hd_" + p["id"], "%04d.jpg" % (i + 1)) for i in range(int(round((p["t"][1] - p["t"][0]) * FPS)))]
+for p in F.PARTS: FR += [os.path.join(WEB, "hd_" + p["id"], "%04d.jpg" % (i + 1)) for i in range(int(round(p["t"][1] * FPS)) - int(round(p["t"][0] * FPS)))]
 NF = int(round(F.END * FPS)); FR += [None] * (NF - len(FR))   # after the cut to black: the title card
 P.STYLES["word"] = dict(P.STYLES["word"], base=.76)
 def caps():
@@ -49,5 +49,5 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as ex:
         for o in ex.map(encode, jobs): print(os.path.relpath(o, F.CLIP), flush=True)
     open(os.path.join(C, "list.txt"), "w").write("".join("file '%02d.mp4'\n" % (i + 1) for i in range(6)))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", os.path.join(C, "list.txt"), "-i", AUD, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", "%g" % F.END, "-movflags", "+faststart", os.path.join(F.CLIP, "out.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", os.path.join(C, "list.txt"), "-i", AUD, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "alimiter=limit=0.6:attack=2:release=60:level=disabled", "-c:a", "aac", "-b:a", "256k", "-t", "%g" % F.END, "-movflags", "+faststart", os.path.join(F.CLIP, "out.mp4")], check=True)
     print("DONE", os.path.join(F.CLIP, "out.mp4"))
