@@ -1,0 +1,21 @@
+{
+  "name": "fm_s2",
+  "role": "academy student in a bloodline cape",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#C68A5E",
+    "torso": "#C68A5E",
+    "left_arm": "#C68A5E",
+    "right_arm": "#C68A5E",
+    "left_leg": "#C68A5E",
+    "right_leg": "#C68A5E"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    6794704014
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959,
+  "made_by": "examples/first_magic/make_cast.py",
+  "copy_of": "ac_mia"
+}

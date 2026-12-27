@@ -2,6 +2,13 @@
 
 Newest first. Open a link to see the whole conversation.
 
+## 9. The First Magic, Episode 1 (27 Dec 2026)
+- You sent a full 6-scene script: `stories/first-magic.md`. Made as a 2:02 film, your words exactly.
+- New world, Eldoria: castles, dragons, the market, the Awakening hall, the forbidden library, the ruined throne room.
+- New spell effects for all seven bloodlines, and a check that finds people standing inside each other.
+- Saved on the `claude/adoring-lovelace-jobqwo` branch.
+- https://claude.ai/code/session_01B15VsqhD3ybK7y5S9Yyhyj
+
 ## 8. In This Academy, Part 2 (23 Dec 2026)
 - You said "make part 2". Claude wrote the story, built the stone chamber, the rolling vault door, the 1921 photo and four
   new students, and taught the engine to turn people to stone and back.
@@ -19,7 +26,8 @@ Newest first. Open a link to see the whole conversation.
   Stone, the secret cave and the prison cell.
 - Final video: 1080x1920, 70 seconds. Saved on the `claude/magical-babbage-g6wq8g` branch.
 - https://claude.ai/code/session_01B15VstyxhVb9G69eg1pfc7
-## 6. The Price of Crime (26 Dec 2026)
+
+## 6b. The Price of Crime (26 Dec 2026)
 - Made a full 2:00 film from the user's own 12-scene script (word for word): `stories/price-of-crime.md`.
 - New fast way of drawing (`bounce/render/web/`): a rainy gothic city with wet reflections, lightning, helicopters and
   giant screens. Blender was too slow for this look.

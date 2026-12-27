@@ -1,0 +1,21 @@
+{
+  "name": "fm_s8",
+  "role": "academy student in a bloodline cape",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#E0AC86",
+    "torso": "#E0AC86",
+    "left_arm": "#E0AC86",
+    "right_arm": "#E0AC86",
+    "left_leg": "#E0AC86",
+    "right_leg": "#E0AC86"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    119537025570923
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959,
+  "made_by": "examples/first_magic/make_cast.py",
+  "copy_of": "ac_ben"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "fm_pyro",
+  "role": "Pyromancer student (rank A)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#F5CDB0",
+    "torso": "#F5CDB0",
+    "left_arm": "#F5CDB0",
+    "right_arm": "#F5CDB0",
+    "left_leg": "#F5CDB0",
+    "right_leg": "#F5CDB0"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    74692916709346,
+    114139072462798
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959,
+  "made_by": "examples/first_magic/make_cast.py",
+  "copy_of": "ac_tess"
+}

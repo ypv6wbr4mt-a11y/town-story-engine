@@ -155,12 +155,13 @@ def coat(d):
 
 
 LIGHT = "#F5CDB0"
-make("poc_jay", "jax", [("remy", None)], LIGHT, "#C68A5E", "#24262e", "#1c1e26", "Jay, 16 (black hoodie, dark trousers, white trainers)", shoe="#f6f7fa", lohi=(.3, 1.9))
-make("poc_victor", "principal", [("principal", None)], "#A9714B", "#E9BE98", "#17161b", "#121116", "Victor, the richest criminal", paint=suit("#d9a93a", "#2a2830", "#e8c15a", "#17141a"), height=1.25, lohi=(.4, 1.8))
-make("poc_ryan", "principal", [("doctor", None)], "#A9714B", "#D9A27A", "#9a7a4c", "#23252e", "Detective Ryan (trench coat)", paint=coat, height=1.2, lohi=(.7, 1.2))
-make("poc_lena", "principal", [("nora", None)], "#A9714B", "#EFC3A0", "#18264a", "#10182c", "Officer Lena, Ryan's assistant", paint=uniform, height=1.12, lohi=(.6, 1.4))
-make("poc_cop1", "principal", [("pizza_guy", [95848089772705])], "#A9714B", "#EAB892", "#18264a", "#10182c", "police officer", paint=uniform, tint="#141f3d", height=1.2, lohi=(.6, 1.4))
-make("poc_cop2", "principal", [("pizza_guy", [95848089772705])], "#A9714B", "#8D5A3B", "#18264a", "#10182c", "police officer", paint=uniform, tint="#141f3d", height=1.2, lohi=(.6, 1.4))
-make("poc_crook1", "jax", None, LIGHT, "#EAB892", "#5a1220", "#1c1e26", "criminal in a red hood", hood="#5a1220", lohi=(.4, 1.6))
-make("poc_crook2", "jax", None, LIGHT, "#8D5A3B", "#2c3a2e", "#1c1e26", "criminal in a green hood", hood="#2c3a2e", lohi=(.4, 1.6))
-make("poc_shadow", "principal", None, "#A9714B", "#08080b", "#0b0b10", "#08080c", "the hooded stranger", hood="#0d0d13", height=1.3, lohi=(.6, 1.5))
+if __name__ == "__main__":
+    make("poc_jay", "jax", [("remy", None)], LIGHT, "#C68A5E", "#24262e", "#1c1e26", "Jay, 16 (black hoodie, dark trousers, white trainers)", shoe="#f6f7fa", lohi=(.3, 1.9))
+    make("poc_victor", "principal", [("principal", None)], "#A9714B", "#E9BE98", "#17161b", "#121116", "Victor, the richest criminal", paint=suit("#d9a93a", "#2a2830", "#e8c15a", "#17141a"), height=1.25, lohi=(.4, 1.8))
+    make("poc_ryan", "principal", [("doctor", None)], "#A9714B", "#D9A27A", "#9a7a4c", "#23252e", "Detective Ryan (trench coat)", paint=coat, height=1.2, lohi=(.7, 1.2))
+    make("poc_lena", "principal", [("nora", None)], "#A9714B", "#EFC3A0", "#18264a", "#10182c", "Officer Lena, Ryan's assistant", paint=uniform, height=1.12, lohi=(.6, 1.4))
+    make("poc_cop1", "principal", [("pizza_guy", [95848089772705])], "#A9714B", "#EAB892", "#18264a", "#10182c", "police officer", paint=uniform, tint="#141f3d", height=1.2, lohi=(.6, 1.4))
+    make("poc_cop2", "principal", [("pizza_guy", [95848089772705])], "#A9714B", "#8D5A3B", "#18264a", "#10182c", "police officer", paint=uniform, tint="#141f3d", height=1.2, lohi=(.6, 1.4))
+    make("poc_crook1", "jax", None, LIGHT, "#EAB892", "#5a1220", "#1c1e26", "criminal in a red hood", hood="#5a1220", lohi=(.4, 1.6))
+    make("poc_crook2", "jax", None, LIGHT, "#8D5A3B", "#2c3a2e", "#1c1e26", "criminal in a green hood", hood="#2c3a2e", lohi=(.4, 1.6))
+    make("poc_shadow", "principal", None, "#A9714B", "#08080b", "#0b0b10", "#08080c", "the hooded stranger", hood="#0d0d13", height=1.3, lohi=(.6, 1.5))

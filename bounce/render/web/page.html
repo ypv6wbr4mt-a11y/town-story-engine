@@ -5,12 +5,13 @@
 body{margin:0;background:#000}</style><canvas id=c></canvas>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 <script type="module">
-import * as K from './core.js'; import * as G from './gotham.js';
-let D, rigs = {}, held = [];
-window.setup = async (url, w, h) => { D = await (await fetch(url)).json(); const web = D.web || {}; await Promise.all([document.fonts.load('900 40px Cinzel'), document.fonts.load('700 40px Oswald'), document.fonts.load("400 40px 'Share Tech Mono'")]);
+import * as K from './core.js';
+let G, D, rigs = {}, held = [];
+window.setup = async (url, w, h) => { D = await (await fetch(url)).json(); const web = D.web || {}; G = await import(D.kit || './gotham.js'); K.W.t0 = D.t0 || 0; K.W.rigs = rigs; await Promise.all([document.fonts.load('900 40px Cinzel'), document.fonts.load('700 40px Oswald'), document.fonts.load("400 40px 'Share Tech Mono'")]);
   const cv = document.getElementById('c'); K.init(w, h, cv); const fs = new Set(['smug','neutral','grin','angry','evil', 'mad']); D.frames.forEach(f => Object.values(f.actors).forEach(a => fs.add(a.face))); (web.near || []).forEach(q => [].concat(q.face || []).forEach(f => fs.add(f))); await K.faces([...fs]);
-  await G.build(D.set, web); for (const n in D.actors) { const vis = D.frames.some(f => f.actors[n].vis !== false); if (!vis) continue; rigs[n] = await K.rig(D.actors[n], (web.scale || {})[n] || 1); }
-  for (const n in (D.held || {})) for (const [kind, a, b] of D.held[n]) { if (!rigs[n]) continue; const g = new K.THREE.Group(), B = new K.Batch(); let on = 'Right Arm';
+  if (!D.kit) await G.build(D.set, web); for (const n in D.actors) { const vis = D.frames.some(f => f.actors[n].vis !== false); if (!vis) continue; rigs[n] = await K.rig(D.actors[n], (web.scale || {})[n] || 1); }
+  if (D.kit) await G.build(D.set, web, D);
+  for (const n in (D.held || {})) for (const [kind, a, b] of D.held[n]) { if (!rigs[n]) continue; if (G.hold && G.hold(kind, rigs[n], a, b)) continue; const g = new K.THREE.Group(), B = new K.Batch(); let on = 'Right Arm';
     if (kind === 'phone') { B.box(0, 0, -.52, .16, .5, 1.04, '#0a0b10', { spec: 1.5 }); B.mesh(g); g.position.set(.80, .22, -.05); g.rotation.x = -.45; on = 'Head'; }
     else if (kind === 'ring') { B.box(0, .56, -2.0, .84, .12, 1.36, '#0a0b10', { spec: 1.5 }); B.mesh(g); const cv2 = document.createElement('canvas'); cv2.width = 256; cv2.height = 420; const tx = new K.THREE.CanvasTexture(cv2); const pm = new K.THREE.Mesh(new K.THREE.PlaneGeometry(.74, 1.22), new K.THREE.MeshBasicMaterial({ map: tx })); tx.colorSpace = K.THREE.SRGBColorSpace; pm.rotation.x = -Math.PI / 2; pm.position.set(0, .63, -1.32); g.add(pm); K.W.ticks.push(t => { G.DRAW.phone(cv2.getContext('2d'), 256, 420, t, {}); tx.needsUpdate = true; }); }
     else { B.box(0, .3, -1.9, 1.7, .05, 1.3, '#c9a05a', { em: .1 }); B.mesh(g); }
@@ -22,5 +23,7 @@ window.draw = async (i, q) => { const f = D.frames[i], w = D.web || {}, t = i / 
   const seg = (keys, d) => { if (!keys) return d; let v = keys[0][1]; for (let k = 0; k < keys.length - 1; k++) { const [a, x] = keys[k], [b, y] = keys[k + 1]; if (t >= b) v = y; else if (t >= a) { v = x + (y - x) * (t - a) / Math.max(1e-6, b - a); break; } } return v; };
   K.frame(f, t, { cut: f.cut, moving: w.moving, flash: fl, dof: f.cam.dof ?? w.dof ?? 0, fade: seg(w.fade, 1), glitch: seg(w.glitch, 0), keyAz: f.cam.keyAz });
   const b = await new Promise(r => document.getElementById('c').toBlob(r, 'image/jpeg', q || .95)); const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let k = 0; k < u.length; k += 32768) s += String.fromCharCode.apply(null, u.subarray(k, k + 32768)); return btoa(s); };
+// who is inside whom right now (used by check_people.js)
+window.people = () => { const P = [...new Set(K.W.people || [])].filter(r => r.root.visible && r.root.parent).map(r => [r.root.position.x, r.root.position.y, r.root.rotation.z, r.root.position.z, r.root.scale.x, r.name]), S = K.W.spots || [], out = []; P.forEach((p, i) => { for (const q of P.slice(i + 1)) if (K.overlap(p, q, .12)) out.push([p[5], q[5], p[0], p[1], q[0], q[1]]); for (const q of S) if (K.overlap(p, q, .12)) out.push([p[5], 'crowd', p[0], p[1], q[0], q[1]]); }); return out; };
 window.ready = true;
 </script>

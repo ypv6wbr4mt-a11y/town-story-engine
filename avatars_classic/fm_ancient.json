@@ -1,0 +1,22 @@
+{
+  "name": "fm_ancient",
+  "role": "the ancient wizard in the abandoned castle",
+  "height": 1.25,
+  "body_colors": {
+    "head": "#b9b3a6",
+    "torso": "#b9b3a6",
+    "left_arm": "#b9b3a6",
+    "right_arm": "#b9b3a6",
+    "left_leg": "#b9b3a6",
+    "right_leg": "#b9b3a6"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803,
+    86095903432829
+  ],
+  "shirt": 11871465972,
+  "pants": 5330985959,
+  "made_by": "examples/price_of_crime/make_cast.py",
+  "copy_of": "principal"
+}

@@ -45,6 +45,12 @@ void main(){ vec3 p=position; vec3 n=normal; vC=vec3(1.); vA=vec4(0.);
 #ifdef COL
  vC=col; vA=aux;
 #endif
+#ifdef USE_INSTANCING
+ p=(instanceMatrix*vec4(p,1.)).xyz; n=normalize(mat3(instanceMatrix)*n);
+#ifdef USE_INSTANCING_COLOR
+ vC*=instanceColor;
+#endif
+#endif
 #ifdef CROWD
  vC= part<.5?iA:(part<1.5?iB:(part<2.5?iC:(part<3.5?iB*.6:(part<4.5?vec3(.02):iA)))); vA=vec4(0.,0.,0.,.3);
  float ph=fract(iPos.x*7.31+iPos.y*3.17); 
@@ -159,15 +165,15 @@ const pass = (fs, u) => new THREE.ShaderMaterial({ vertexShader: FSQ, fragmentSh
 const PB = pass(`varying vec2 v; uniform sampler2D t; uniform vec2 px; uniform float th; void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.)*px;c+=min(texture2D(t,v+o).rgb,vec3(14.));}c*=.25;float l=max(c.r,max(c.g,c.b));c*=smoothstep(th,th+.9,l);gl_FragColor=vec4(c,1.);}`, { t: { value: null }, px: { value: new THREE.Vector2() }, th: { value: .75 } });
 const PC = pass(`varying vec2 v; uniform sampler2D t,dz; uniform vec2 px; uniform float n,f,D,k; void main(){vec4 s=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.)*px;vec2 q=v+o;float z=texture2D(dz,q).r*2.-1.;float d=2.*n*f/(f+n-z*(f-n));float w=smoothstep(D*1.12,D*1.7+3.,d)+.0005;s+=vec4(min(texture2D(t,q).rgb,vec3(8.))*w,w);}gl_FragColor=s*.25;}`, { t: { value: null }, dz: { value: null }, px: { value: new THREE.Vector2() }, n: { value: .15 }, f: { value: 3000 }, D: { value: 10 }, k: { value: 1 } });
 const PG = pass(`varying vec2 v; uniform sampler2D t; uniform vec2 d; void main(){vec4 s=texture2D(t,v)*.204;s+=(texture2D(t,v+d*1.41)+texture2D(t,v-d*1.41))*.304;s+=(texture2D(t,v+d*3.29)+texture2D(t,v-d*3.29))*.094;gl_FragColor=s;}`, { t: { value: null }, d: { value: new THREE.Vector2() } });
-const PF = pass(NOISE + `varying vec2 v; uniform sampler2D t,b1,b2,df,dz; uniform float n,f,D,dofK,bloom,expo,sat,time,flash,fade,glitch,vig; uniform vec3 shad,high;
+const PF = pass(NOISE + `varying vec2 v; uniform sampler2D t,b1,b2,df,dz; uniform float n,f,D,dofK,bloom,expo,sat,soft,time,flash,fade,glitch,vig; uniform vec3 shad,high;
 void main(){ vec2 q=v; if(glitch>0.){float l=floor(v.y*90.);q.x+=(h1(l+floor(time*24.)*7.)-.5)*.06*glitch*step(.72,h1(l*3.1+floor(time*24.)));} 
  vec3 c=texture2D(t,q).rgb; if(glitch>0.){c.r=texture2D(t,q+vec2(.006*glitch,0.)).r;c.b=texture2D(t,q-vec2(.006*glitch,0.)).b;}
  if(dofK>0.){float z=texture2D(dz,q).r*2.-1.;float d=2.*n*f/(f+n-z*(f-n));float w=smoothstep(D*1.12,D*1.7+3.,d)*dofK;vec4 b=texture2D(df,q);c=mix(c,b.rgb/max(b.a,1e-4),clamp(w,0.,1.));}
- c+=texture2D(b1,q).rgb*bloom+texture2D(b2,q).rgb*bloom*1.15; c*=expo;
+ c+=texture2D(b1,q).rgb*bloom+texture2D(b2,q).rgb*bloom*1.15; c*=expo; if(soft>0.){float m=max(c.r,max(c.g,c.b)); float lim=.72; if(m>lim) c*=mix(1.,(lim+(m-lim)/(1.+(m-lim)*1.15))/m,soft);}
  c=max(c,0.); c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2));
  float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,sat); c+=shad*(1.-smoothstep(0.,.45,l))+high*smoothstep(.45,1.,l);
  vec2 e=(v-.5)*vec2(1.,1.15); c*=1.-vig*smoothstep(.28,.85,length(e)); c+=(h2(v*913.+fract(time)*71.)-.5)*.022; c*=fade; gl_FragColor=vec4(c,1.);} `,
-  { t: { value: null }, b1: { value: null }, b2: { value: null }, df: { value: null }, dz: { value: null }, n: { value: .15 }, f: { value: 3000 }, D: { value: 10 }, dofK: { value: 0 }, bloom: { value: .55 }, expo: { value: 1 }, sat: { value: 1.12 }, time: { value: 0 }, flash: { value: 0 }, fade: { value: 1 }, glitch: { value: 0 }, vig: { value: .5 }, shad: { value: V3(-.004, .0, .016) }, high: { value: V3(.012, .004, -.01) } });
+  { t: { value: null }, b1: { value: null }, b2: { value: null }, df: { value: null }, dz: { value: null }, n: { value: .15 }, f: { value: 3000 }, D: { value: 10 }, dofK: { value: 0 }, bloom: { value: .55 }, expo: { value: 1 }, sat: { value: 1.12 }, soft: { value: 0 }, time: { value: 0 }, flash: { value: 0 }, fade: { value: 1 }, glitch: { value: 0 }, vig: { value: .5 }, shad: { value: V3(-.004, .0, .016) }, high: { value: V3(.012, .004, -.01) } });
 export const POST = PF.uniforms;
 function blit(m, target) { quad.material = m; R.setRenderTarget(target); R.render(quadScene, quadCam); }
 
@@ -194,10 +200,16 @@ void main(){ if(uClip>.5) discard; vec3 D=vW-cameraPosition; float d=length(D); 
 #elif MODE==5
  // dark tiles
  vec2 t=p/2.; vec2 f=fract(t); b=mix(c1,c2,mod(floor(t.x)+floor(t.y),2.))*(1.-.5*(1.-smoothstep(0.,.03+lw*.2,min(f.x,f.y)))); ro=.22; pud=.75;
+#elif MODE==6
+ // open water
+ float wv=fbm(p*.045+uTime*.10)+.5*fbm(p*.16-uTime*.16); b=mix(c1,c2,wv*.9); ro=.35; pud=1.; E+=c3*pow(clamp(wv-.72,0.,1.),2.)*1.2;
+#elif MODE==7
+ // cobbles
+ vec2 t=p/vec2(1.5,1.1); t.x+=.5*mod(floor(t.y),2.); vec2 f=fract(t); float e_=min(min(f.x,1.-f.x)*1.3,min(f.y,1.-f.y)); b=mix(c1,c2,h2(floor(t)))*(.62+.5*smoothstep(0.,.16+lw*.4,e_))*(.8+.4*fbm(p*.2)); ro=.5; pud=smoothstep(.55,.7,fbm(p*.09+3.))*.7;
 #endif
  vec2 nz=(vec2(vn(p*2.6+uTime*2.2),vn(p*2.6+31.-uTime*2.))-.5)*rip*mix(.35,1.,pud); float dd=clamp(d*.02,.15,1.); vec2 q=vR.xy/vR.w; q+=nz*vec2(.012,.03)/dd*.5; float bl=(.004+.030*ro)/max(dd,.35)*.6; 
  vec3 rf=texture2D(refl,q).rgb*.28; rf+=texture2D(refl,q+vec2(0.,bl)).rgb*.2+texture2D(refl,q-vec2(0.,bl)).rgb*.2; rf+=texture2D(refl,q+vec2(bl*.18,bl*2.1)).rgb*.16+texture2D(refl,q-vec2(bl*.18,bl*2.1)).rgb*.16;
- float fr=pow(1.-max(V.z,0.),2.2); float k=wet*mix(.10,.85,fr)*mix(.42,1.,pud); vec3 S; vec3 N=normalize(vec3(nz*.25,1.)); vec3 L=lights(vW,N,V,.5*pud,S); vec3 c=b*L*(1.-.35*pud*wet)+S*.35+rf*k; float fg=fogAmt(vW,d); c=mix(c,fogColor(-V),fg); gl_FragColor=vec4(c,1.);} ` });
+ float fr=pow(1.-max(V.z,0.),2.2); float k=wet*mix(.10,.85,fr)*mix(.42,1.,pud); vec3 S; vec3 N=normalize(vec3(nz*.25,1.)); vec3 L=lights(vW,N,V,.5*pud,S); vec3 c=b*L*(1.-.35*pud*wet)+S*.35+rf*k; float fg=fogAmt(vW,d); c=mix(c,fogColor(-V),fg)+E; gl_FragColor=vec4(c,1.);} ` });
   const g = new THREE.PlaneGeometry(o.size || 1600, o.size || 1600); const me = new THREE.Mesh(g, m); W.scene.add(me); W.ground = me; me.userData.m = m; return me;
 }
 
@@ -254,7 +266,7 @@ export async function rig(name, scale = 1) { const a = await loadAv(name), d = a
   for (const k of order) { const p = d.parts[k], j = new THREE.Group(), tx = p.texture || ''; const me = new THREE.Mesh(a.geo[k], tx === 'body.png' ? a.bodyMat : headMat); if (tx.startsWith('limb_')) me.material = uber({ map: await tex('/assets/avatars_classic/' + name + '/' + tx), actor: 1 }); me.castShadow = true;
     if (p.parent === null) { root.add(j); const c = conv(p.center); j.position.set(c[0], c[1], c[2] + 3); j.add(me); } else { parts[p.parent].add(j); const c = conv(p.pivot), e = conv(p.center); j.position.set(...c); j.add(me); me.position.set(e[0] - c[0], e[1] - c[1], e[2] - c[2]); } joints[k] = j; parts[k] = me; }
   for (const c of a.acc) { const m = new THREE.Mesh(c.geo, c.mat); parts[c.part].add(m); }
-  root.scale.setScalar(scale); const blob = null; W.scene.add(root); W.casters.push(root); return { root, joints, parts, headMat, own: a.face, name }; }
+  root.scale.setScalar(scale); const blob = null; W.scene.add(root); W.casters.push(root); const me = { root, joints, parts, headMat, own: a.face, name }; (W.people = W.people || []).push(me); return me; }
 export function setFace(r, f) { r.headMat.uniforms.map.value = (f && FACES[f]) || r.own; }
 export function poseRig(r, st, orders) { r.root.position.set(...st.loc); r.root.rotation.set(0, 0, st.yaw); r.root.visible = st.vis !== false; for (const k in st.joints) { const j = r.joints[k], e = st.joints[k]; j.rotation.set(e[0], e[1], e[2], (orders[k] || 'XYZ').split('').reverse().join('')); } setFace(r, st.face); }
 // a photo of someone (canvas): used on billboards, files and photo walls
@@ -266,10 +278,11 @@ export async function portrait(name, o = {}) { const w = o.w || 384, h = o.h || 
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d'), im = x.createImageData(w, h); for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const a = (y * w + i) * 4, b = ((h - 1 - y) * w + i) * 4; for (let q = 0; q < 3; q++) im.data[a + q] = 255 * Math.pow(px[b + q] / 255, 1 / 2.2); im.data[a + 3] = 255; } x.putImageData(im, 0, 0); return cv; }
 
 // ------------------------------------------------------------------ far crowd (thousands of simple block people)
-export function crowd(spots, o = {}) { const B = new Batch(), part = []; const add = (id, ...a) => { const n0 = B.p.length / 3; B.box(...a); for (let i = n0; i < B.p.length / 3; i++) part.push(id); }; const w = [1, 1, 1]; add(1, -.5, 0, 0, .96, .96, 2, w); add(1, .5, 0, 0, .96, .96, 2, w); add(0, 0, 0, 2, 2, 1, 2, w); add(5, -1.5, 0, 2, .96, .96, 2, w); add(5, 1.5, 0, 2, .96, .96, 2, w); add(2, 0, 0, 4, 1.15, 1.15, 1.1, w); add(3, 0, -.08, 4.75, 1.3, 1.3, .55, w); add(3, 0, -.45, 4.2, 1.3, .55, .8, w); add(4, -.22, .58, 4.6, .13, .05, .24, w); add(4, .22, .58, 4.6, .13, .05, .24, w); add(4, 0, .58, 4.33, .5, .05, .08, w);
+export const overlap = (a, b, m = 0) => { const dx = b[0] - a[0], dy = b[1] - a[1]; if (Math.hypot(dx, dy) > 2.1 * ((a[4] || 1) + (b[4] || 1)) || Math.abs((a[3] || 0) - (b[3] || 0)) > 4) return false; const ax = q => [[Math.cos(q[2] || 0), Math.sin(q[2] || 0)], [-Math.sin(q[2] || 0), Math.cos(q[2] || 0)]], A = ax(a), C = ax(b); for (const n of [...A, ...C]) { const e = (X, s) => (2.0 * s - m) * Math.abs(X[0][0] * n[0] + X[0][1] * n[1]) + (.52 * s - m) * Math.abs(X[1][0] * n[0] + X[1][1] * n[1]); if (Math.abs(dx * n[0] + dy * n[1]) >= e(A, a[4] || 1) + e(C, b[4] || 1)) return false; } return true; };   // two people (x, y, yaw, z, scale) inside each other?
+export function crowd(spots, o = {}) { if (W.tidy) { const cell = new Map(), k = (x, y) => Math.floor(x / 4.2) + ',' + Math.floor(y / 4.2); spots = spots.filter(p => { if ((W.folk || []).some(q => overlap(p, q))) return false; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of cell.get(k(p[0] + i * 4.2, p[1] + j * 4.2)) || []) if (overlap(p, q)) return false; const c = k(p[0], p[1]); cell.has(c) ? cell.get(c).push(p) : cell.set(c, [p]); return true; }); W.spots = (W.spots || []).concat(spots); } const B = new Batch(), part = []; const add = (id, ...a) => { const n0 = B.p.length / 3; B.box(...a); for (let i = n0; i < B.p.length / 3; i++) part.push(id); }; const w = [1, 1, 1]; add(1, -.5, 0, 0, .96, .96, 2, w); add(1, .5, 0, 0, .96, .96, 2, w); add(0, 0, 0, 2, 2, 1, 2, w); add(5, -1.5, 0, 2, .96, .96, 2, w); add(5, 1.5, 0, 2, .96, .96, 2, w); add(2, 0, 0, 4, 1.15, 1.15, 1.1, w); add(3, 0, -.08, 4.75, 1.3, 1.3, .55, w); add(3, 0, -.45, 4.2, 1.3, .55, .8, w); add(4, -.22, .58, 4.6, .13, .05, .24, w); add(4, .22, .58, 4.6, .13, .05, .24, w); add(4, 0, .58, 4.33, .5, .05, .08, w);
   const g0 = B.geo(), g = new THREE.InstancedBufferGeometry(); g.index = g0.index; for (const k of ['position', 'normal', 'uv']) g.setAttribute(k, g0.attributes[k]); g.setAttribute('part', new THREE.Float32BufferAttribute(part, 1)); const n = spots.length, r = rng(o.seed || 3), ip = new Float32Array(n * 4), a = new Float32Array(n * 3), b = new Float32Array(n * 3), c = new Float32Array(n * 3);
-  const sh = ['#1c4fd0', '#c22533', '#1f8a4c', '#e2a325', '#6a35b8', '#e8e8ee', '#22242c', '#d9628f', '#2aa3b8', '#8a4a22', '#3a4460', '#b8b8c2'].map(q => lin(q).map(v => v * (o.mute ?? .62))), pt = ['#1b1d26', '#2b3a5c', '#3c3c44', '#4a3526', '#15161c'].map(lin), dk = ['#12141c', '#1a1c28', '#20222e'].map(lin), sk = ['#F5CDB0', '#EAB892', '#C68A5E', '#8D5A3B', '#6B4430', '#F5CD30'].map(lin);
-  spots.forEach((s, i) => { ip.set([s[0], s[1], s[3] || 0, s[2]], i * 4); a.set(o.dark ? dk[i % 3] : sh[Math.floor(r() * sh.length)], i * 3); b.set(pt[Math.floor(r() * pt.length)], i * 3); c.set(sk[Math.floor(r() * sk.length)], i * 3); }); g.setAttribute('iPos', new THREE.InstancedBufferAttribute(ip, 4)); g.setAttribute('iA', new THREE.InstancedBufferAttribute(a, 3)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(b, 3)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(c, 3)); g.instanceCount = n;
+  const sh = ['#1c4fd0', '#c22533', '#1f8a4c', '#e2a325', '#6a35b8', '#e8e8ee', '#22242c', '#d9628f', '#2aa3b8', '#8a4a22', '#3a4460', '#b8b8c2'].map(q => lin(q).map(v => v * (o.mute ?? .62))), PAL = (o.pal || []).map(lin), pt = ['#1b1d26', '#2b3a5c', '#3c3c44', '#4a3526', '#15161c'].map(lin), dk = ['#12141c', '#1a1c28', '#20222e'].map(lin), sk = ['#F5CDB0', '#EAB892', '#C68A5E', '#8D5A3B', '#6B4430', '#F5CD30'].map(lin);
+  spots.forEach((s, i) => { ip.set([s[0], s[1], s[3] || 0, s[2]], i * 4); a.set(PAL.length ? PAL[Math.floor(r() * PAL.length)] : o.dark ? dk[i % 3] : sh[Math.floor(r() * sh.length)], i * 3); b.set(pt[Math.floor(r() * pt.length)], i * 3); c.set(sk[Math.floor(r() * sk.length)], i * 3); }); g.setAttribute('iPos', new THREE.InstancedBufferAttribute(ip, 4)); g.setAttribute('iA', new THREE.InstancedBufferAttribute(a, 3)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(b, 3)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(c, 3)); g.instanceCount = n;
   const m = new THREE.Mesh(g, uber({ crowd: 1, actor: 1 })); m.material.uniforms.uCheer.value = o.cheer || 0; m.frustumCulled = false; W.scene.add(m); return m; }
 
 // real characters standing in the front rows: [x, y, yaw, avatar, z]; o.cheer = arms up and bouncing
@@ -278,7 +291,7 @@ export async function people(list, o = {}) { for (let i = 0; i < list.length; i+
 // ------------------------------------------------------------------ one frame
 const shCam = new THREE.OrthographicCamera(-20, 20, 20, -20, 1, 120); shCam.up.set(0, 0, 1);
 let lightPick = { cut: -1, idx: [] };
-export function setEnv(e) { const s = (k, v) => v !== undefined && U[k].value.set(...(typeof v === 'string' ? lin(v) : v)); W.env = e; s('uSky', e.sky); s('uGnd', e.gnd); s('uRim', e.rim); s('uFogCol', e.fog); s('uFogTop', e.fogTop); if (e.key) U.uKeyCol.value.set(...e.key); W.fogD = U.uFogD.value = e.fogD ?? .008; U.uFogMax.value = e.fogMax ?? .95; U.uFogLow.value = e.fogLow ?? 0; U.uLit.value = e.lit ?? .42; U.uShadowK.value = e.shadow ?? .75; U.uActGain.value = e.act ?? 1; PF.uniforms.expo.value = e.expo ?? 1; PF.uniforms.bloom.value = e.bloom ?? .5; PF.uniforms.sat.value = e.sat ?? 1.12; }
+export function setEnv(e) { const s = (k, v) => v !== undefined && U[k].value.set(...(typeof v === 'string' ? lin(v) : v)); W.env = e; s('uSky', e.sky); s('uGnd', e.gnd); s('uRim', e.rim); s('uFogCol', e.fog); s('uFogTop', e.fogTop); if (e.key) U.uKeyCol.value.set(...e.key); W.fogD = U.uFogD.value = e.fogD ?? .008; U.uFogMax.value = e.fogMax ?? .95; U.uFogLow.value = e.fogLow ?? 0; U.uLit.value = e.lit ?? .42; U.uShadowK.value = e.shadow ?? .75; U.uActGain.value = e.act ?? 1; PF.uniforms.expo.value = e.expo ?? 1; PF.uniforms.bloom.value = e.bloom ?? .5; PF.uniforms.sat.value = e.sat ?? 1.12; PF.uniforms.soft.value = e.soft ?? 0; }
 export function frame(fr, t, info) { // fr: baked frame (cam, actors); info: {cut key, flash, dof, fade, glitch}
   if (!haloMesh) buildHalos();
   const c = fr.cam, pos = V3(...c.pos), tg = V3(...c.target); U.uTime.value = t; U.uFlash.value = info.flash || 0; U.uFogD.value = W.fogD * (c.fog ?? 1);
@@ -295,7 +308,7 @@ export function frame(fr, t, info) { // fr: baked frame (cam, actors); info: {cu
   if (U.uShadowK.value > .01) { const r = Math.min(26, Math.max(9, D * .9)); shCam.left = -r; shCam.right = r; shCam.top = r; shCam.bottom = -r; const ct = tg.clone(); ct.z = Math.min(ct.z, 6); shCam.position.copy(ct).add(kd.clone().multiplyScalar(60)); shCam.lookAt(ct); shCam.updateProjectionMatrix(); shCam.updateMatrixWorld(true); U.uShadowM.value.multiplyMatrices(shCam.projectionMatrix, shCam.matrixWorldInverse);
     const vis = W.scene.children.map(o => o.visible); W.scene.children.forEach(o => { if (!W.casters.includes(o)) o.visible = false; }); W.scene.overrideMaterial = depthMat; R.setClearColor(0xffffff, 1); R.setRenderTarget(rtSh); R.clear(); R.render(W.scene, shCam); W.scene.overrideMaterial = null; R.setClearColor(0, 1); W.scene.children.forEach((o, i) => o.visible = vis[i]); }
   // mirror pass
-  if (W.ground && W.ground.visible && pos.z < 90) { rcam.up.set(0, 0, -1); rcam.position.set(pos.x, pos.y, -pos.z); rcam.up.copy(V3(0, 1, 0).applyQuaternion(cam.quaternion)); rcam.up.z *= -1; const lk = V3(0, 0, -1).applyQuaternion(cam.quaternion); lk.z *= -1; rcam.lookAt(rcam.position.clone().add(lk)); rcam.updateMatrixWorld(true);
+  if (W.ground && W.ground.visible && pos.z < (W.mirrorMax ?? 90)) { rcam.up.set(0, 0, -1); rcam.position.set(pos.x, pos.y, -pos.z); rcam.up.copy(V3(0, 1, 0).applyQuaternion(cam.quaternion)); rcam.up.z *= -1; const lk = V3(0, 0, -1).applyQuaternion(cam.quaternion); lk.z *= -1; rcam.lookAt(rcam.position.clone().add(lk)); rcam.updateMatrixWorld(true);
     // mirrored view is left/right flipped: sample it with its own projection
     rcam.projectionMatrix.copy(cam.projectionMatrix); rcam.projectionMatrix.elements[8] *= -1; rcam.projectionMatrixInverse.copy(rcam.projectionMatrix).invert(); reflM.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(rcam.projectionMatrix).multiply(rcam.matrixWorldInverse); W.ground.userData.m.uniforms.refl.value = null; W.ground.visible = false; U.uClip.value = 1; const rv = rainM && rainM.visible; if (rainM) rainM.visible = false; R.setRenderTarget(rtRefl); R.clear(); R.render(W.scene, rcam); if (rainM) rainM.visible = rv; U.uClip.value = 0; W.ground.visible = true; W.ground.userData.m.uniforms.refl.value = rtRefl.texture; }
   R.setRenderTarget(rtMain); R.clear(); R.render(W.scene, cam);
@@ -303,4 +316,5 @@ export function frame(fr, t, info) { // fr: baked frame (cam, actors); info: {cu
   set(PB, { t: rtMain.texture, px }); PB.uniforms.th.value = e.bloomTh ?? .8; blit(PB, rtA); g(rtA, rtB, 4 / w, 0); g(rtB, rtA, 0, 4 / h); g(rtA, rtE, 6 / w, 0); g(rtE, rtF, 16 / w, 0); g(rtF, rtE, 0, 16 / h); g(rtE, rtF, 30 / w, 0); g(rtF, rtE, 0, 30 / h);
   const dk = info.dof ?? 0; if (dk > 0) { set(PC, { t: rtMain.texture, dz: rtMain.depthTexture, px, D }); blit(PC, rtC); const s = .6 + dk * 1.1; for (const m of [1, 1.7]) { g(rtC, rtD, 4 * s * m / w, 0); g(rtD, rtC, 0, 4 * s * m / h); } }
   set(PF, { t: rtMain.texture, b1: rtA.texture, b2: rtE.texture, df: rtC.texture, dz: rtMain.depthTexture, D, dofK: dk > 0 ? 1 : 0, time: t, flash: info.flash || 0, fade: info.fade ?? 1, glitch: info.glitch || 0 }); blit(PF, null);
+  if (W.hud) for (const m of W.hud) if (m.on) { R.autoClear = false; quad.material = m.mat; R.setRenderTarget(null); R.render(quadScene, quadCam); R.autoClear = true; }   // lettering goes on last, crisp
 }
