@@ -48,6 +48,10 @@ spec.loader.exec_module(story)
 FPS = story.FPS
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 
+def story_beat(i):
+    return json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))["beats"][i]
+
+
 def _tag(i):
     """Changes only when this segment's own staging, timing or settings change (so an edit redraws one beat)."""
     import hashlib
@@ -84,7 +88,7 @@ if not args.only_post:
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]
         if args.quality:
             cmd += ["--quality", args.quality]
-        if args.twos:
+        if args.twos and not story_beat(i).get("ones"):      # "ones": true in a beat = draw every picture (fast runs)
             cmd += ["--twos"]
         begun = os.path.join(out, "started.tag")
         if os.path.exists(begun) and open(begun).read() == tag and not os.path.exists(marker):

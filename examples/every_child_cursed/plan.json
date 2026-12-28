@@ -11760,8 +11760,8 @@
      "do": "run",
      "at": "w21",
      "to": [
-      3,
-      15
+      1.6,
+      7
      ]
     }
    ],
@@ -11950,7 +11950,8 @@
      ],
      "name": "crystal"
     }
-   ]
+   ],
+   "ones": true
   },
   {
    "text": "Every door he passed flew open. Every window cracked.",
@@ -12139,6 +12140,7 @@
     "doors": "open",
     "marks_on": 1
    },
+   "ones": true,
    "not_shown": {
     "flew": "the corridor doors are open and burst with sparks as he passes"
    }
@@ -12413,7 +12415,8 @@
      "w12",
      0.7
     ]
-   ]
+   ],
+   "ones": true
   },
   {
    "text": "Jax was terrified. So Jax did something really stupid. He threw his fire right at Kael's face.",

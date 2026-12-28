@@ -394,7 +394,8 @@ python bounce/tools/story_render.py <clip> --res 720x1280 --samples 4 --quality 
 
 It redraws only the beats whose staging or timing changed, and carries on where it stopped if interrupted. If you change
 a *set* or an *effect* instead of plan.json, delete `segs/<beat>/rendered.ok` for the beats that use it.
-`run.py --stills` draws one small picture per shot: the fastest way to check framing.
+A beat with `"ones": true` is always fully drawn: use it for people running close to the camera, where
+the filled-in pictures would smear. `run.py --stills` draws one small picture per shot: the fastest way to check framing.
 
 Steps, in order:
 

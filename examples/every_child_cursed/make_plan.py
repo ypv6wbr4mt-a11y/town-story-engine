@@ -685,7 +685,7 @@ b.put(kael=(0, 0, 0)).prop("crystal_black", (0, -8), name="crystal").do("kael", 
 b.fx("stream", a=[0, -7, 5], b="kael", color=PUR, n=40).fx("aura", who="kael", color=PUR, n=30, show="chosen").fx("light", keys=[[0, 0.45]])
 b.cam(0, (3, 13, 2.6, 0, -2, 5), (0.6, 8.4, 3.4, 0, -1, 4.8), dur=2.2, fov=52, shake=0.04).snd("riser", 0, 0.7)
 b = B(57, "hall")
-b.put(kael=(0, 0, 0)).prop("crystal_black", (0, -8), name="crystal").do("kael", "face", 0, face="shock").do("kael", "pose", "black", pose={"larm.swing": 80, "rarm.swing": 80, "head.nod": 14}, face="terror").do("kael", "pose", "scared", pose="hands_on_head", face="terror").do("kael", "run", "he#2", to=[3, 15])
+b.put(kael=(0, 0, 0)).prop("crystal_black", (0, -8), name="crystal").do("kael", "face", 0, face="shock").do("kael", "pose", "black", pose={"larm.swing": 80, "rarm.swing": 80, "head.nod": 14}, face="terror").do("kael", "pose", "scared", pose="hands_on_head", face="terror").do("kael", "run", "he#2", to=[1.6, 7])
 b.fx("eyes", who="kael", color=PUR, show="purple").fx("aura", who="kael", color=PUR, n=60, r=2.3, show="black").fx("light", keys=[[0, 0.5]]).fx("ring", t="purple", pos=[0, 0, 1], r=16)
 b.mob((-22, -14, -9, 10), 50, face_to=[0, 2], mood="scared").mob((9, -14, 22, 10), 50, face_to=[0, 2], mood="scared", seed=5)
 b.face(0, "kael", (6.4, 3.9), (0, 0), h=4.6, lz=4.5, fov=42, dur=1.5).cam("black", (6, 13, 3, 0, 0, 4.4), (-1, 13.6, 3, 0, 0, 4.6), dur=1.8, fov=54).face("and", "kael", (7, 5.4), (-14, -6))
@@ -845,6 +845,8 @@ cast = dict(kael="kael", nora="nora", jax="jax", mother="mom", father="dad", pri
             original="original", sleeper="sleeper", shadow="shadow_kid", stone="stone_kid", mind="skye", king1="king_stone", king2="king_stone",
             king3="king_stone", **{k: k for k in KIDS})
 os.makedirs(CLIP, exist_ok=True)
+for i in (72, 73, 75):          # fast runs close to the camera: draw every picture
+    beats[i]["ones"] = True
 json.dump(dict(title="In This Town, Every Child Is Born With a Curse", belly=False, cast=cast, beats=beats), open(os.path.join(CLIP, "plan.json"), "w", encoding="utf8"), indent=1, ensure_ascii=False)
 NS = {"He ate lunch": ("ate", "he sits alone holding his lunch"), "walked home": ("home", "he is on his way there, alone in the rain"), "goes home": ("home", "a figure of speech: the words glow over the book"),
       "flew open": ("flew", "the corridor doors are open and burst with sparks as he passes"), "He ate it": ("ate", "he absorbed the fire curse: it goes into him"),
