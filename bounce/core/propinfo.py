@@ -100,6 +100,12 @@ PROPS = {
     "glass_door":   dict(size=(3.4, 0.3, 7.8)),
     "hover_car":    dict(size=(2.6, 5.8, 2.4)),
 }
+PROPS.update(                                   # every_child_cursed (geometry: render/curse_props.py)
+    crystal_clear=dict(size=(5.2, 5.2, 7.9)), crystal_blue=dict(size=(5.2, 5.2, 7.9)),
+    crystal_red=dict(size=(5.2, 5.2, 7.9)), crystal_black=dict(size=(5.2, 5.2, 7.9)),
+    iron_gate=dict(size=(16.2, 1.8, 13.0)), cake=dict(size=(2.8, 2.8, 2.2)), cake_lit=dict(size=(2.8, 2.8, 2.6)),
+    birthday_table=dict(size=(5.0, 3.0, 2.7)), school_desk=dict(size=(3.0, 1.9, 2.8)), old_book=dict(size=(3.5, 2.4, 3.9)),
+    dust_sheet=dict(size=(9.6, 0.8, 11.6)), stone_coffin=dict(size=(5.6, 3.0, 9.2)))
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
 # Furniture tops per set: name -> (x0, y0, x1, y1, z). A prop "on" one gets z = top and x/y clamped inside.
@@ -116,6 +122,9 @@ SURFACES = {
 
 # Seats per set: name -> (x, y, yaw, h). yaw = the way the sitter faces (0 = toward the camera side +y).
 SEATS = {
+    "raven_class": {"seat%d" % (i + 1): (x, y, 0.0, 1.5) for i, (x, y) in enumerate(
+        [(-8, -4.4), (-2.7, -4.4), (2.7, -4.4), (8, -4.4), (-8, 1.6), (8, 1.6)])},
+    "raven_home": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "dining_room": {"chair%d" % (i + 1): (x, -10.0, 0.0, 1.55) for i, x in enumerate((-8, -4, 0, 4, 8))},
     "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},

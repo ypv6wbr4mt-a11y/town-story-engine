@@ -903,3 +903,7 @@ def build(name, parent=None):
     if parent is not None:
         k.root.parent = parent
     return k.root
+
+
+import curse_props  # noqa: E402  (every_child_cursed: crystal, gates, cake, desk, old book, coffin)
+BUILDERS.update(curse_props.BUILDERS)

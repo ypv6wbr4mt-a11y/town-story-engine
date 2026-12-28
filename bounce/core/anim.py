@@ -690,7 +690,7 @@ class Scene:
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
                     held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
                     timers={a.name: a.timers for a in self.actors if getattr(a, "timers", None)},
-                    texts=getattr(self, "texts", []))
+                    texts=getattr(self, "texts", []), fx=getattr(self, "fx", []))
 
     def collisions(self, fps=12, shrink=0.35, min_overlap=0.25, skip_extras=True):
         """Body-overlap check: pairs of visible actors whose posed boxes (shrunk by `shrink` studs) overlap by more

@@ -104,6 +104,22 @@ LOOKS["neon_room"] = dict(     # inside at night: dim warm lamp, neon spill thro
     sun=dict(energy=0.0, elev=40.0, az=30.0, color="#b9b4ff", angle=4.0, shadow=False),
     ambient=dict(color="#8579e6", strength=0.75), night=True, lights=1.0,
     sky=[(0.0, "#4a2a7a"), (0.05, "#33236e"), (0.22, "#1d1a55"), (0.55, "#110f3a"), (1.0, "#080822")])
+_STORM = [(0.0, "#4a3580"), (0.07, "#33265f"), (0.3, "#1c1642"), (1.0, "#0c0a22")]
+LOOKS["raven"] = dict(         # Ravenwood: thunderstorm at night, purple street lamps, faces still readable
+    exposure=0.2, sat=1.14, contrast=0.07, lift=(0.008, 0.0, 0.018),
+    bloom=0.75, bloom_threshold=0.8, bloom_size=0.6,
+    haze=dict(color="#33265f", start=45.0, scale=170.0, max=0.78),
+    dof=((18.0, 0.6), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=1.9, elev=46.0, az=28.0, color="#c9c0ff", angle=3.0),
+    ambient=dict(color="#8a80e0", strength=0.72), lights=1.0,
+    sky=_STORM, clouds=[(0.5, "#2c2356"), (0.75, "#6a559e")])
+LOOKS["raven_in"] = dict(LOOKS["raven"], haze=None, dof=((16.0, 0.8), (10.0, 3.0), (5.5, 5.5)),   # stone rooms
+    sun=dict(energy=1.25, elev=52.0, az=24.0, color="#e2d6ff", angle=4.0), ambient=dict(color="#9a8fe6", strength=0.70))
+LOOKS["raven_past"] = dict(LOOKS["raven"], haze=dict(color="#7a2a3a", start=40.0, scale=130.0, max=0.8),   # 500 years ago
+    sun=dict(energy=2.6, elev=26.0, az=-40.0, color="#ffb08a", angle=3.0), ambient=dict(color="#a8648a", strength=0.62),
+    sky=[(0.0, "#ff8a4a"), (0.07, "#c8433f"), (0.3, "#5c1f3f"), (1.0, "#1c0c22")], clouds=[(0.5, "#4a1a30"), (0.75, "#e0603f")])
+LOOKS["raven_void"] = dict(LOOKS["raven_in"], bloom=0.9, sky=[(0.0, "#030206"), (1.0, "#000000")], night=True,
+    ambient=dict(color="#5a4a90", strength=0.35), sun=dict(energy=0.5, elev=60.0, az=20.0, color="#c9b8ff", angle=4.0))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

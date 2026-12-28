@@ -1,0 +1,14 @@
+{
+ "use": "A long stone corridor in the academy (runs along y): arched doors at y -24, -14, -4, 6 on both sides, torches, curse marks on the walls, a great window at the end",
+ "look": "raven_in",
+ "surface": "tile",
+ "ambience": null,
+ "stage": [
+  -4,
+  -30,
+  4,
+  10
+ ],
+ "lanes": [],
+ "spots": []
+}

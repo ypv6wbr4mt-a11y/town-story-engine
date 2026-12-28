@@ -1,0 +1,14 @@
+{
+ "use": "A classroom in the academy: rows of desks with seats, blackboard, hanging lamps, tall windows",
+ "look": "raven_in",
+ "surface": "tile",
+ "ambience": null,
+ "stage": [
+  -9,
+  -8,
+  9,
+  7
+ ],
+ "lanes": [],
+ "spots": []
+}

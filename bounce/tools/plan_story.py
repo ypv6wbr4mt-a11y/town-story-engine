@@ -961,6 +961,7 @@ def build_beat(plan, i):
     for ev in b.get("sfx", []):                      # [name, at, gain] or [name, at, gain, seconds] (cut short, faded)
         S.effect(at(ev[1]), "sfx", name=ev[0], gain=ev[2], dur=ev[3] if len(ev) > 3 else None)
     add_timers(S, b, at, actors, dur, plan)
+    add_fx(S, b, at)
     # shots
     group = list(actors.values())
     if b.get("shots"):
@@ -1011,6 +1012,27 @@ def build_beat(plan, i):
     else:
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
     return S
+
+
+FX_TIMES = ("t", "t0", "show", "hide", "freeze", "move_at", "marks_show", "marks_hide")
+
+
+def add_fx(S, b, at):
+    """beat["fx"]: curse effects (render/curse_fx.py): "wN" times -> seconds. Paths / keys: first value is a time."""
+    S.fx = []
+    for it in b.get("fx", []):
+        d = dict(it)
+        for k in FX_TIMES:
+            if k in d:
+                d[k] = at(d[k])
+        for k in ("path", "keys"):
+            if k in d:
+                d[k] = [[at(q[0])] + list(q[1:]) for q in d[k]]
+        S.fx.append(d)
+        if d["kind"] == "bolt":
+            S.effect(d["t"], "flash", color="#d9c8ff", half=2.0, peak=d.get("flash", 0.55), frames=6)
+        for nm, off, g in d.get("sfx", []):
+            S.effect((d.get("t") or d.get("t0") or d.get("show") or 0.0) + off, "sfx", name=nm, gain=g)
 
 
 def _blocked(S, t, others, samples=(0.05, 0.5)):

@@ -1,0 +1,14 @@
+{
+ "use": "Pure black, for the end card",
+ "look": "raven_void",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -9,
+  -8,
+  9,
+  7
+ ],
+ "lanes": [],
+ "spots": []
+}

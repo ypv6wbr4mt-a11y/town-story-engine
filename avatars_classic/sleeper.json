@@ -1,0 +1,7 @@
+{
+  "name": "sleeper",
+  "role": "the thing that slept under Ravenwood",
+  "height": 1.2,
+  "recoloured_from": "mayor",
+  "made_by": "examples/every_child_cursed/make_cast.py"
+}

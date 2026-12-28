@@ -1,0 +1,14 @@
+{
+ "use": "Five hundred years ago: burning red sky, black plain, broken pillars, the castle far behind",
+ "look": "raven_past",
+ "surface": "grass",
+ "ambience": null,
+ "stage": [
+  -14,
+  -12,
+  14,
+  9
+ ],
+ "lanes": [],
+ "spots": []
+}

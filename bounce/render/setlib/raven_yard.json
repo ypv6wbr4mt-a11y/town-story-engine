@@ -1,0 +1,14 @@
+{
+ "use": "The academy courtyard in the rain: gothic academy front with its great door (0, -29) and rose window, lamps, outer wall",
+ "look": "raven",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -12,
+  -14,
+  12,
+  9
+ ],
+ "lanes": [],
+ "spots": []
+}

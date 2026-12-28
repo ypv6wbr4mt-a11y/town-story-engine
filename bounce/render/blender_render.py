@@ -69,8 +69,11 @@ scene.frame_step = max(1, int(os.environ.get("FRAME_STEP", "1")))   # >1: quick 
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"
-for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
-                  ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),
+lite = QUALITY == "lite"              # computers without a graphics card: soft fake shadows, no motion blur (~2.5x faster)
+if lite:
+    BLUR = 0.0
+for attr, val in (("use_shadows", not lite), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
+                  ("shadow_step_count", 12 if final else 6), ("use_fast_gi", not lite),
                   ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0 if final else 0.5),
                   ("bokeh_max_size", 60.0), ("gi_diffuse_bounces", 2)):
     try:
@@ -753,11 +756,14 @@ def _apply_frame(scn, *_):
             node, orig = face_nodes[name]
             node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
     bsets.update_effects(scn.frame_current, data, fr)
+    curse_fx.update((scn.frame_current - 1) / data["fps"], fr, fr["cam"])
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
 
 
+import curse_fx  # noqa: E402  (plan "fx": glowing eyes, marks, dark energy, rain, chains, crowds...)
 bsets.build_effects(data)
+curse_fx.build(data, rigs, lite=lite)
 bsets.precompute_shot_hides(frames, data["fps"])
 HOLE_Z = {}                         # (actor, frame) -> floor height under that actor's hole
 for _fi, _fr in enumerate(frames):
@@ -793,5 +799,28 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
-bpy.ops.render.render(animation=True)
+if "--twos" in argv:                  # draw every 2nd frame of each shot (+ its last); tools/inbetween.py fills the rest
+    cuts = [fr.get("cut", 0) for fr in frames]
+    todo, k0 = [], 0
+    for i in range(len(frames)):
+        if i and cuts[i] != cuts[i - 1]:
+            k0 = i
+        last = i + 1 == len(frames) or cuts[i + 1] != cuts[i]
+        if (i - k0) % 2 == 0 or last:
+            todo.append(i + 1)
+    todo = [f for f in todo if scene.frame_start <= f <= scene.frame_end]
+    json.dump(dict(drawn=todo, cuts=cuts), open(os.path.join(outdir, "..", "twos.json"), "w"))
+else:
+    todo = list(range(scene.frame_start, scene.frame_end + 1, scene.frame_step))
+if lite or "--twos" in argv:
+    scene.render.image_settings.compression = 15
+    for f in todo:
+        p_ = os.path.join(outdir, "%04d.png" % f)
+        if os.path.exists(p_) and os.path.getsize(p_) > 1000 and "--resume" in argv:
+            continue
+        scene.frame_set(f)
+        scene.render.filepath = p_
+        bpy.ops.render.render(write_still=True)
+else:
+    bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

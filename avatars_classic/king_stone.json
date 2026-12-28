@@ -1,0 +1,7 @@
+{
+  "name": "king_stone",
+  "role": "statue of the old king",
+  "height": 1.2,
+  "recoloured_from": "mayor",
+  "made_by": "examples/every_child_cursed/make_cast.py"
+}

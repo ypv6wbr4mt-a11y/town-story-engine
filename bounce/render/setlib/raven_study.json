@@ -1,0 +1,14 @@
+{
+ "use": "The headmaster's locked room: the forbidden painting on the back wall (frame named by plan at (0, -10.4)), bookshelves, candles, purple lamp",
+ "look": "raven_in",
+ "surface": "tile",
+ "ambience": null,
+ "stage": [
+  -9,
+  -8,
+  9,
+  7
+ ],
+ "lanes": [],
+ "spots": []
+}

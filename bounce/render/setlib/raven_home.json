@@ -1,0 +1,14 @@
+{
+ "use": "Kael's home at night: his bed (left), window with the city outside, birthday corner on the right, door",
+ "look": "raven_in",
+ "surface": "wood",
+ "ambience": null,
+ "stage": [
+  -9,
+  -8,
+  9,
+  7
+ ],
+ "lanes": [],
+ "spots": []
+}

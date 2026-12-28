@@ -1,0 +1,14 @@
+{
+ "use": "The chamber under Ravenwood: a stone coffin stands at the back, chains from the ceiling, a rune circle on the floor",
+ "look": "raven_in",
+ "surface": "tile",
+ "ambience": null,
+ "stage": [
+  -9,
+  -8,
+  9,
+  9
+ ],
+ "lanes": [],
+ "spots": []
+}

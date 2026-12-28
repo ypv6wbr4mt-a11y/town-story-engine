@@ -1,0 +1,64 @@
+{
+ "use": "Ravenwood town square in the storm: the statue of the old king (0, -22), fountain (14, -7), purple lamps, gothic skyscrapers, the giant castle behind",
+ "look": "raven",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -12,
+  -10,
+  12,
+  9
+ ],
+ "lanes": [
+  [
+   -16,
+   40,
+   -16,
+   -60,
+   1
+  ],
+  [
+   17,
+   -60,
+   17,
+   40,
+   1
+  ],
+  [
+   -26,
+   -60,
+   -26,
+   40,
+   1
+  ],
+  [
+   26,
+   40,
+   26,
+   -60,
+   1
+  ]
+ ],
+ "spots": [
+  [
+   -9,
+   -20,
+   20
+  ],
+  [
+   9,
+   -24,
+   -20
+  ],
+  [
+   -22,
+   -16,
+   -40
+  ],
+  [
+   22,
+   -20,
+   40
+  ]
+ ]
+}

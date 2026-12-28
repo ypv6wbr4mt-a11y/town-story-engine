@@ -1,0 +1,14 @@
+{
+ "use": "The examination hall: the great curse crystal stands at (0, -7), giant ranking board on the back wall (face z 13.5), stained glass, purple torches",
+ "look": "raven_in",
+ "surface": "tile",
+ "ambience": null,
+ "stage": [
+  -14,
+  -14,
+  14,
+  13
+ ],
+ "lanes": [],
+ "spots": []
+}
