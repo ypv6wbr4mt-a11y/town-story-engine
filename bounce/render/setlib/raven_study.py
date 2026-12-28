@@ -32,9 +32,9 @@ def build(rng, lk):
                                    right=lambda B, W: R.stained(W, B, X1 - 0.1, 0, 7.5, 5, 9, "x", -1)), floor="#33283a", arches=False)
     who = lk.get("painting", "original")
     s = 1.72
-    rig = R.figure("kael" if who == "kael" else "shadow_kid", 0, Y0 + 0.62, 2.3, 0, s, None, {"Left Arm": (14, 22, 0), "Right Arm": (14, -22, 0)}, "rst_fig")
+    rig = R.figure("kael" if who == "kael" else "shadow_kid", 0, Y0 + 0.62, 2.3, 0, s, "evil" if who == "kael" else None, {"Left Arm": (14, 22, 0), "Right Arm": (14, -22, 0)}, "rst_fig")
     rig["root"].scale = (s, 0.16, s)
-    FX.BUILD["eyes"]({"who": "f", "color": "#c084fc"} if who == "kael" else dict(EYES), {"f": rig})
+    FX.BUILD["eyes"]({"who": "f", "color": "#a855f7", "strength": 2.2} if who == "kael" else dict(EYES), {"f": rig})
     import bpy
     for o in bpy.data.objects:
         if o.name.startswith("fx") and o.parent == rig["parts"]["Head"]:

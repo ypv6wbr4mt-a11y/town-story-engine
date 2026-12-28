@@ -17,9 +17,6 @@ def build(rng, lk):
         B.box((0, Y0 + 0.3, 6.4), (15.6, 0.4, 6.2), N.m("rc_fr", "#4a3040", 0.6))
         B.box((0, Y0 + 0.55, 6.4), (14.6, 0.2, 5.3), N.m("rc_bb", "#16241f", 0.8))
         K.text(lk.get("chalk", "CONTROL YOUR CURSE"), (0, Y0 + 0.7, 7.7), 1.0, "#e9e4ff", emit=1.2, extrude=0.01)
-        for k in range(5):
-            W.box((-5 + k * 2.5, Y0 + 0.7, 5.6), (1.1, 0.05, 0.12), N.em("rc_ch", "#cfc6ee", 1.0))
-            W.box((-5 + k * 2.5, Y0 + 0.7, 5.0), (0.12, 0.05, 1.1), N.em("rc_ch", "#cfc6ee", 1.0))
         for sx in (-1, 1):
             R.stained(W, B, sx * 11.4, Y0 + 0.1, 6.6, 3.6, 7.4)
 
@@ -37,7 +34,7 @@ def build(rng, lk):
         Q = Batch("rc_stool")
         Q.box((x, y - 0.1, 0.75), (1.5, 1.3, 1.5), N.m("rc_stool", "#4a3040", 0.7))
         Q.build()
-    for x in (-8, 0, 8):
+    for x in (-8, 8):
         for y in (-6, 2):
             L = Batch("rc_lamp")
             L.box((x, y, 10.6), (0.08, 0.08, 2.8), N.m("rk_iron", "#15131f", 0.4))

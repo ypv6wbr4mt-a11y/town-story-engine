@@ -133,7 +133,7 @@ def _eyes(it, rigs):
     obs = []
     for u in (0.3375, 0.6635):
         p = _uv_point(head, u, 1 - 0.47) or Vector(((u - 0.5) * 1.0, hi.y, (lo.z + hi.z) / 2))
-        for (r, m, dy) in ((0.165, em(c, 9.0), 0.02), (0.085, em("#ffffff", 9.0), 0.06)):
+        for (r, m, dy) in ((0.165, em(c, it.get("strength", 6.0)), 0.02), (0.085, em("#ffffff", it.get("strength", 6.0) * 0.8), 0.06)):
             o = ball(m)
             o.parent = head
             o.location = (p.x, p.y + dy, p.z)
@@ -144,7 +144,7 @@ def _eyes(it, rigs):
 
 def _marks(it, rigs):
     rig = rigs[it["who"]]
-    c = em(it.get("color", "#c084fc"), it.get("strength", 6.0))
+    c = em(it.get("color", "#c084fc"), it.get("strength", 3.8))
     parts = it.get("parts", ["arms", "cheek"])
     obs = []
 
@@ -188,7 +188,7 @@ def _aura(it, rigs):
     P = []
     for k in range(n):
         dark = k % 5 < 2
-        o = ball(flat("#0b0613")) if dark else cube(em(c, 7.0))
+        o = ball(em("#0d0518", 1.0, 0.5)) if dark else cube(em(c, 7.0))
         P.append((o, dark, rng.random(), rng.uniform(0, 6.283), rng.uniform(0.7, 1.25), rng.uniform(0.5, 1.0),
                   rng.uniform(0.7, 1.3)))
     it["P"] = P
@@ -197,7 +197,7 @@ def _aura(it, rigs):
 
 def _stream(it, rigs):
     c = it.get("color", "#a855f7")
-    it["P"] = [(ball(em(c, 8.0)) if k % 4 else ball(em("#ffffff", 8.0)), k / it.get("n", 22)) for k in range(it.get("n", 22))]
+    it["P"] = [(ball(em(c, 4.0)) if k % 4 else ball(em("#ffffff", 8.0)), k / it.get("n", 22)) for k in range(it.get("n", 22))]
     it["obs"] = [p[0] for p in it["P"]]
 
 
@@ -609,7 +609,13 @@ def update(t, fr, cam):
                 o.location = c + Vector((math.cos(ang) * r, math.sin(ang) * r, u * it.get("h", 7.0)))
                 s = sz * math.sin(math.pi * min(1, u * 1.1 + 0.05)) * g
                 if dark:
-                    o.scale = (s * 0.27, s * 0.27, s * 0.34)
+                    o.scale = (s * 0.5, s * 0.5, s * 0.62)
+                    d2 = Vector(cam["pos"]) - c       # the smoke stays behind the person: it never covers a face
+                    d2.z = 0
+                    if d2.length > 0.1:
+                        d2.normalize()
+                        off = o.location - c
+                        o.location -= d2 * max(0.0, 2 * off.dot(d2)) + d2 * 0.7
                 else:
                     o.scale = (0.07 * s, 0.07 * s, 0.6 * s)
                     o.rotation_euler = (ang * 0.7, ang, 0)
@@ -674,7 +680,7 @@ def update(t, fr, cam):
             f = (tg - c)
             f.z = 0
             f = f.normalized() if f.length > 0.01 else Vector((0, -1, 0))
-            p = c + f * 15
+            p = c + f * 28
             z = max(0.0, c.z - 11)
             it["obs"][0].location = (round(p.x / 6) * 6, round(p.y / 6) * 6, z + RAIN_H - (tt * 46.0) % RAIN_H)
         elif k == "mob" and on:
