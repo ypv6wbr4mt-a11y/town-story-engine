@@ -1,7 +1,7 @@
 """Render a segmented story clip end to end.
 
     python bounce/tools/story_render.py <clip_dir> [--res 540x960] [--samples 12] [--quality preview|final]
-                                        [--segs 0,3,5] [--only-post]
+                                        [--segs 0,3,5] [--only-post] [--upscale 1080x1920]
 
 <clip_dir>/story.py defines SEGMENTS and build(index); timings.json holds word times; audio/vo.wav the voice.
 Steps: each segment -> run.py (frames in <clip>/segs/<i>/frames) -> joined into <clip>/frames (absolute numbering)
@@ -28,12 +28,14 @@ ap.add_argument("clip")
 ap.add_argument("--res", default="540x960")
 ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--quality", default=None)
+ap.add_argument("--upscale", default=None, help="WxH: scale the drawn frames up (e.g. drawn at 720x1280 -> 1080x1920) "
+                "before the captions go on, so the words stay sharp; for slow computers")
 ap.add_argument("--segs", default=None)
 ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
-ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
+ap.add_argument("--music-db", default="15", help="music bed level under the voice, dB")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
 
@@ -43,12 +45,26 @@ spec.loader.exec_module(story)
 FPS = story.FPS
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 
+def _upscale(job):
+    from PIL import Image
+    path, wh = job
+    w, h = (int(v) for v in wh.lower().split("x"))
+    im = Image.open(path)
+    if im.size != (w, h):
+        im.resize((w, h), Image.LANCZOS).save(path, compress_level=1)
+
+
 # ------------------------------------------------------------------ 1. render segments
 if not args.only_post:
     from concurrent.futures import ThreadPoolExecutor
 
     def render_seg(i):
         out = os.path.join(clip, "segs", str(i))
+        tag = "%s %s %s" % (args.res, args.samples, os.path.getmtime(os.path.join(clip, "plan.json")))
+        marker = os.path.join(out, "rendered.ok")      # finished earlier with the same plan and settings: keep it
+        if os.path.exists(marker) and open(marker).read() == tag:
+            print("segment %d %s ok (already drawn)" % (i, story.SEGMENTS[i][0]), flush=True)
+            return True
         cmd = [sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps", str(FPS),
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]
         if args.quality:
@@ -57,6 +73,8 @@ if not args.only_post:
         r = subprocess.run(cmd, env=env, capture_output=True, text=True)
         ok = "done ->" in r.stdout
         print("segment %d %s %s" % (i, story.SEGMENTS[i][0], "ok" if ok else "FAILED"), flush=True)
+        if ok:
+            open(marker, "w").write(tag)
         if not ok:
             print(r.stdout[-2000:], r.stderr[-2000:], flush=True)
         return ok
@@ -97,6 +115,10 @@ if args.grade != "none":
 else:
     for s, d in pairs:
         shutil.copyfile(s, d)
+if args.upscale:
+    from multiprocessing import Pool
+    with Pool(max(1, os.cpu_count() or 1)) as pool:
+        pool.map(_upscale, [(d, args.upscale) for _, d in pairs])
 sfx.sort(key=lambda e: e[0])
 json.dump(sfx, open(os.path.join(clip, "sfx.json"), "w"))
 json.dump(amb, open(os.path.join(clip, "amb.json"), "w"))
@@ -112,6 +134,7 @@ caps = []
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
+    t1 = min(t1, max(times[k][1] + 0.6, t0 + 0.35))    # long silent stretches (plan "vo_gaps"): no caption hangs
     text = w.strip('".,!?;:¿¡').lower()
     if text:
         caps.append([t0, t1, text, "word"])

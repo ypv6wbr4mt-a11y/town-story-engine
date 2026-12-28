@@ -407,7 +407,8 @@ def frame(S, subject, t, size="medium", height="chest", az=0.0, fov=None, side=0
     ev, eh, cu, cr = _extent(pts, caz, e)
     _, _, up = _basis((0, 0, 0), tuple(-x for x in _u(caz, e)))
     head_u = _dot(tgt, up)                              # target's position on the up axis
-    top_u = max(_dot((h[0], h[1], h[2] + 1.2), up) for h in heads)   # head top incl. hair (bounds: +0.6+0.6)
+    hair = 1.2 if any(_is_actor(s_) for s_ in subs) else 0.15     # a prop alone (a wrist close-up): no hair room
+    top_u = max(_dot((h[0], h[1], h[2] + hair), up) for h in heads)   # head top incl. hair (bounds: +0.6+0.6)
     if face_y is not None:
         v_head = face_y
     elif group or (frac is not None and frac < 0.4):

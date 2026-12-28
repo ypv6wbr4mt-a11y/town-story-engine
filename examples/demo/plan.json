@@ -16,7 +16,7 @@
     "mia": [
      8,
      -1.5,
-     90
+     -20
     ]
    },
    "do": [
@@ -47,8 +47,39 @@
     }
    ],
    "life": [
-    2,
-    1
+    3,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "follow": true,
+     "amount": 0.45
+    },
+    {
+     "at": "w4",
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w10-0.1",
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 40,
+     "move": "hold",
+     "pose_at": "w10+0.4",
+     "kick": "w10"
+    }
    ]
   },
   {
@@ -69,14 +100,25 @@
     },
     {
      "who": "leo",
-     "do": "face",
+     "do": "pose",
+     "pose": "arms_crossed",
      "face": "angry",
-     "at": "w1"
+     "at": "w1",
+     "keep": true
     }
    ],
    "life": [
     2,
     1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    }
    ]
   },
   {
@@ -84,31 +126,32 @@
    "set": "school_hall",
    "place": {
     "leo": [
-     -2.5,
+     -3.2,
      0.5,
-     60
+     25
     ],
     "mia": [
-     2.5,
+     3.2,
      0.5,
-     -60
+     -25
     ]
    },
    "do": [
     {
      "who": "mia",
      "do": "face",
-     "face": "happy",
+     "face": "grin",
      "at": 0
     },
     {
      "who": "mia",
      "do": "point",
      "xy": [
-      -2.5,
+      -3.2,
       0.5
      ],
-     "at": "w4"
+     "at": "w4",
+     "face": "joy"
     },
     {
      "who": "leo",
@@ -118,8 +161,28 @@
     }
    ],
    "life": [
-    3,
+    2,
     0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -20
+    },
+    {
+     "at": "w4",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "pose_at": "w5"
+    }
    ]
   },
   {
@@ -127,14 +190,14 @@
    "set": "school_hall",
    "place": {
     "leo": [
-     -2.5,
+     -2,
      0.5,
-     60
+     30
     ],
     "mia": [
-     2.5,
+     2,
      0.5,
-     -60
+     -30
     ]
    },
    "do": [
@@ -168,18 +231,32 @@
    ],
    "shots": [
     {
-     "on": "leo",
-     "size": "wide",
-     "height": "chest",
-     "az": 35,
-     "at": 0
-    },
-    {
+     "at": 0,
      "on": "mia",
      "size": "medium",
      "height": "chest",
-     "az": -35,
-     "at": "w2"
+     "az": -30
+    },
+    {
+     "at": "w1-0.1",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 50,
+     "move": "hold",
+     "pose_at": "w1+0.4",
+     "kick": "w1"
+    },
+    {
+     "at": "w2",
+     "on": [
+      "mia",
+      "leo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "pose_at": "w2+0.3"
     }
    ]
   },
@@ -206,36 +283,47 @@
      "at": "w2"
     },
     {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": "w3"
+    },
+    {
      "who": "mia",
      "do": "face",
-     "face": "confused",
+     "face": "sus",
      "at": "w6"
     },
     {
      "who": "mia",
-     "do": "look",
-     "turn": 20,
+     "do": "pose",
+     "pose": "shrug",
+     "face": "sus",
      "at": "w7"
     }
    ],
    "life": [
     2,
-    1
+    0
    ],
    "shots": [
     {
+     "at": 0,
      "on": "leo",
      "size": "medium",
      "height": "chest",
-     "az": 0,
-     "at": 0
+     "az": 15
     },
     {
-     "on": "mia",
+     "at": "w6",
+     "on": [
+      "mia",
+      "leo"
+     ],
      "size": "medium",
      "height": "chest",
-     "az": 0,
-     "at": "w6"
+     "az": -10
     }
    ]
   }
