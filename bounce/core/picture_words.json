@@ -204,7 +204,11 @@
     "set:maze_deadend",
     "set:maze_exit",
     "prop:door_leaf",
-    "prop:vault_door"
+    "prop:vault_door",
+    "set:raven_corridor",
+    "set:raven_yard",
+    "set:raven_home",
+    "set:raven_study"
    ]
   },
   {
@@ -258,7 +262,9 @@
    ],
    "need": [
     "set:bedroom",
-    "prop:desk"
+    "prop:desk",
+    "prop:school_desk",
+    "set:raven_class"
    ]
   },
   {
@@ -266,7 +272,8 @@
     "bed"
    ],
    "need": [
-    "set:bedroom"
+    "set:bedroom",
+    "set:raven_home"
    ]
   },
   {
@@ -351,7 +358,8 @@
    ],
    "need": [
     "set:classroom",
-    "set:school_hall"
+    "set:school_hall",
+    "set:raven_class"
    ]
   },
   {
@@ -382,7 +390,8 @@
     "set:school_hall_night",
     "set:maze_hall",
     "set:maze_deadend",
-    "set:main_street"
+    "set:main_street",
+    "set:raven_hall"
    ]
   },
   {
@@ -391,7 +400,12 @@
     "room"
    ],
    "need": [
-    "set:bedroom"
+    "set:bedroom",
+    "set:raven_class",
+    "set:raven_hall",
+    "set:raven_study",
+    "set:raven_home",
+    "set:raven_crypt"
    ]
   },
   {
@@ -414,7 +428,8 @@
    "need": [
     "set:school_front",
     "set:driveway",
-    "set:main_street"
+    "set:main_street",
+    "set:raven_square"
    ]
   },
   {
@@ -426,7 +441,8 @@
    "need": [
     "set:driveway",
     "set:bedroom",
-    "set:dining_room"
+    "set:dining_room",
+    "set:raven_home"
    ]
   },
   {
@@ -532,7 +548,8 @@
     "hands"
    ],
    "need": [
-    "verb:give"
+    "verb:give",
+    "verb:pose"
    ]
   },
   {
@@ -608,7 +625,8 @@
    ],
    "need": [
     "verb:walk",
-    "verb:run"
+    "verb:run",
+    "fx:statues"
    ]
   },
   {
@@ -620,7 +638,8 @@
     "sprinted"
    ],
    "need": [
-    "verb:run"
+    "verb:run",
+    "fx:mob_run"
    ]
   },
   {
@@ -645,7 +664,8 @@
    "need": [
     "face:joy",
     "face:grin",
-    "face:happy"
+    "face:happy",
+    "fx:mob_laugh"
    ]
   },
   {
@@ -790,7 +810,9 @@
    "need": [
     "verb:fly",
     "verb:land",
-    "creature:firefly"
+    "creature:firefly",
+    "fx:stream",
+    "fx:orb"
    ]
   },
   {
@@ -930,7 +952,8 @@
    ],
    "need": [
     "set:maze_gate",
-    "prop:maze_door"
+    "prop:maze_door",
+    "prop:iron_gate"
    ]
   },
   {
@@ -953,7 +976,10 @@
     "set:maze_deadend",
     "set:maze_exit",
     "set:maze_aerial",
-    "prop:maze_slab"
+    "prop:maze_slab",
+    "set:raven_corridor",
+    "set:raven_hall",
+    "set:raven_study"
    ]
   },
   {
@@ -963,7 +989,9 @@
    "need": [
     "prop:statue_broken",
     "prop:statue",
-    "prop:statue_mustache"
+    "prop:statue_mustache",
+    "set:raven_square",
+    "fx:statues"
    ]
   },
   {

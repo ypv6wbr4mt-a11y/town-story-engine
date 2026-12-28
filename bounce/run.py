@@ -62,6 +62,9 @@ def main():
     ap.add_argument("--sheet-only", action="store_true")
     ap.add_argument("--quality", default=None, help="preview | final (renderer default: auto by resolution)")
     ap.add_argument("--look", default=None, help="look preset override: day | night | interior")
+    ap.add_argument("--twos", action="store_true", help="draw every 2nd frame, fill in between (slow computers)")
+    ap.add_argument("--resume", action="store_true", help="keep frames an interrupted run already drew")
+    ap.add_argument("--stills", action="store_true", help="one frame per shot only (quick look)")
     args = ap.parse_args()
 
     sc = load_scene(args.scene)
@@ -77,7 +80,7 @@ def main():
         return
 
     fdir = os.path.join(out, "frames")
-    if os.path.isdir(fdir) and not args.frames:
+    if os.path.isdir(fdir) and not args.frames and not args.resume:
         for f in glob.glob(os.path.join(fdir, "*.png")):
             os.remove(f)
     cmd = [blender_exe(), "-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake, fdir,
@@ -88,11 +91,20 @@ def main():
         cmd += ["--quality", args.quality]
     if args.look:
         cmd += ["--look", args.look]
+    for f in ("twos", "resume", "stills"):
+        if getattr(args, f):
+            cmd.append("--" + f)
     r = subprocess.run(cmd, capture_output=True, text=True)
     if "RENDERED" not in r.stdout:
         print(r.stdout[-4000:])
         print(r.stderr[-4000:])
         sys.exit("render failed")
+    if args.stills:
+        print("done ->", out)
+        return
+    if args.twos:
+        import inbetween
+        inbetween.fill(out)
     import post
     post.captions(fdir, data)
     post.sheet(fdir, out, data["fps"])

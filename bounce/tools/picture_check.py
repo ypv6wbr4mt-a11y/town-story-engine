@@ -64,6 +64,11 @@ def _evidence(b):
             ev.update({"bug:spots"} | ({"bug:antennae"} if st >= 2 else set()) | ({"bug:wings"} if st >= 3 else set()))
     if b.get("flying"):
         ev.add("verb:fly")
+    for it in b.get("fx", []):                           # curse effects (render/curse_fx.py)
+        ev.add("fx:" + it.get("kind", ""))
+        if it.get("kind") == "mob":
+            ev.add("crowd")
+            ev.add("fx:mob_" + it.get("mood", "idle"))
     if b.get("signs"):
         ev.add("sign")
     for tk in b.get("turkeys", []):

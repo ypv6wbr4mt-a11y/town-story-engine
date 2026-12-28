@@ -30,6 +30,9 @@ ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--quality", default=None)
 ap.add_argument("--upscale", default=None, help="WxH: scale the drawn frames up (e.g. drawn at 720x1280 -> 1080x1920) "
                 "before the captions go on, so the words stay sharp; for slow computers")
+ap.add_argument("--twos", action="store_true", help="draw every 2nd frame and fill in the rest (computers without a "
+                "graphics card: about 2x faster)")
+ap.add_argument("--render-only", action="store_true", help="draw the segments, do not join them yet")
 ap.add_argument("--segs", default=None)
 ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
@@ -45,13 +48,25 @@ spec.loader.exec_module(story)
 FPS = story.FPS
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 
+def _tag(i):
+    """Changes only when this segment's own staging, timing or settings change (so an edit redraws one beat)."""
+    import hashlib
+    p = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
+    s = json.dumps([p["beats"][i], p.get("cast"), args.res, args.samples, args.quality, args.twos], sort_keys=True)
+    tm_ = json.load(open(os.path.join(clip, "timings.json")))
+    t0, t1 = story.SEGMENTS[i][1:3]
+    s += json.dumps([[w, round(a[0] - t0, 3)] for w, a in zip(tm_["words"], tm_["times"]) if t0 - 0.05 <= a[0] <= t1])
+    f0, f1 = story.frames_of(t0, t1)
+    return hashlib.md5((s + str(f1 - f0)).encode()).hexdigest()
+
+
 def _upscale(job):
     from PIL import Image
     path, wh = job
     w, h = (int(v) for v in wh.lower().split("x"))
     im = Image.open(path)
     if im.size != (w, h):
-        im.resize((w, h), Image.LANCZOS).save(path, compress_level=1)
+        im.convert("RGB").resize((w, h), Image.LANCZOS).save(path, compress_level=1)
 
 
 # ------------------------------------------------------------------ 1. render segments
@@ -60,7 +75,7 @@ if not args.only_post:
 
     def render_seg(i):
         out = os.path.join(clip, "segs", str(i))
-        tag = "%s %s %s" % (args.res, args.samples, os.path.getmtime(os.path.join(clip, "plan.json")))
+        tag = _tag(i)
         marker = os.path.join(out, "rendered.ok")      # finished earlier with the same plan and settings: keep it
         if os.path.exists(marker) and open(marker).read() == tag:
             print("segment %d %s ok (already drawn)" % (i, story.SEGMENTS[i][0]), flush=True)
@@ -69,6 +84,15 @@ if not args.only_post:
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]
         if args.quality:
             cmd += ["--quality", args.quality]
+        if args.twos:
+            cmd += ["--twos"]
+        begun = os.path.join(out, "started.tag")
+        if os.path.exists(begun) and open(begun).read() == tag and not os.path.exists(marker):
+            cmd += ["--resume"]
+        os.makedirs(out, exist_ok=True)
+        if os.path.exists(marker):
+            os.remove(marker)
+        open(begun, "w").write(tag)
         env = dict(os.environ, SEG=str(i))
         r = subprocess.run(cmd, env=env, capture_output=True, text=True)
         ok = "done ->" in r.stdout
@@ -83,6 +107,8 @@ if not args.only_post:
         results = list(ex.map(render_seg, segs))
     if not all(results):
         sys.exit(1)
+if args.render_only:
+    sys.exit(0)
 
 # ------------------------------------------------------------------ 2. join frames
 fdir = os.path.join(clip, "frames")

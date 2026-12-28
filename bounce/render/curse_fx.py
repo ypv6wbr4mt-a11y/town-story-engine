@@ -16,6 +16,7 @@
                                                 a big cheap crowd (each person is one object); "dir" for run
     light   keys [[t, level], ...]              dims / flashes every light in the set (linear between keys)
     candle  who | pos, z                        one little floating candle
+    swap    t, off, on                          set pieces named off* are replaced by on* at t (water -> stone)
 Every kind also takes "show" / "hide" times.
 """
 import math
@@ -423,7 +424,7 @@ def _template(av, pose, marks):
 
 def _mob(it, rigs):
     rng = random.Random(it.get("seed", 21))
-    x0, y0, x1, y1 = it["area"]
+    x0, y0, x1, y1 = it.get("area", (0, 0, 1, 1))
     n, gap = it.get("n", 24), it.get("gap", 2.7)
     av = it.get("avatars") or MOB
     mood = it.get("mood", "idle")
@@ -435,6 +436,9 @@ def _mob(it, rigs):
         for j in range(ny):
             cells.append((x0 + (i + 0.5) * (x1 - x0) / nx + rng.uniform(-0.3, 0.3), y0 + (j + 0.5) * (y1 - y0) / ny + rng.uniform(-0.3, 0.3)))
     rng.shuffle(cells)
+    if it.get("spots"):                          # exact places instead of an area: [[x, y], ...]
+        cells = [tuple(q) for q in it["spots"]]
+        n = len(cells)
     P, obs = [], []
     for (x, y) in cells[:n]:
         a = rng.choice(av)
@@ -478,6 +482,13 @@ def _light(it, rigs):
             for n in m.node_tree.nodes:
                 if n.type == "EMISSION" and n.inputs["Strength"].default_value > 0 and "Mix" not in n.name:
                     it["E"].append((n.inputs["Strength"], n.inputs["Strength"].default_value))
+    it["obs"] = []
+
+
+def _swap(it, rigs):
+    """At time t, set pieces whose object name starts with "off" vanish and those starting with "on" appear."""
+    it["A"] = [o for o in bpy.data.objects if o.name.startswith(it["off"])]
+    it["B"] = [o for o in bpy.data.objects if o.name.startswith(it["on"])]
     it["obs"] = []
 
 
@@ -535,7 +546,7 @@ def blob():
 
 BLOBS = {}
 BUILD = dict(eyes=_eyes, marks=_marks, aura=_aura, stream=_stream, orb=_orb, bolt=_bolt, cracks=_cracks, shards=_shards,
-             ring=_ring, chains=_chains, rain=_rain, mob=_mob, light=_light, candle=_candle)
+             ring=_ring, chains=_chains, rain=_rain, mob=_mob, light=_light, swap=_swap, candle=_candle)
 
 
 def build(data, rigs, lite=False):
@@ -598,7 +609,7 @@ def update(t, fr, cam):
                 o.location = c + Vector((math.cos(ang) * r, math.sin(ang) * r, u * it.get("h", 7.0)))
                 s = sz * math.sin(math.pi * min(1, u * 1.1 + 0.05)) * g
                 if dark:
-                    o.scale = (s * 0.55,) * 3
+                    o.scale = (s * 0.27, s * 0.27, s * 0.34)
                 else:
                     o.scale = (0.07 * s, 0.07 * s, 0.6 * s)
                     o.rotation_euler = (ang * 0.7, ang, 0)
@@ -681,7 +692,7 @@ def update(t, fr, cam):
                     dr = 0.05 * math.sin(t * 38 * sp + ph)
                     dx = 0.05 * math.sin(t * 43 * sp + ph)
                 elif mood == "float":
-                    dz = 1.0 + 6.5 * min(1, max(0, t - t0) / 0.7) * (0.8 + 0.2 * sp) + 0.3 * math.sin(t * 2.2 + ph)
+                    dz = 0.3 + it.get("h", 6.5) * min(1, max(0, t - t0) / 0.7) * (0.8 + 0.2 * sp) + 0.3 * math.sin(t * 2.2 + ph)
                     dz = 0 if t < t0 else dz
                     dr = 0.5 * math.sin(t * 1.3 + ph)
                 elif mood == "run" and t >= t0:
@@ -709,6 +720,12 @@ def update(t, fr, cam):
                 s.default_value = e * (0.25 + 0.75 * v if v < 1 else 1 + 0.35 * (v - 1))
             for s, e in it["E"]:
                 s.default_value = e * max(0.02, min(v, 1.6))
+            continue
+        elif k == "swap":
+            for o in it["A"]:
+                o.hide_render = t >= it["t"]
+            for o in it["B"]:
+                o.hide_render = t < it["t"]
             continue
         elif k == "candle" and on:
             p = _where(it.get("who") or it["pos"], fr, 0.0)

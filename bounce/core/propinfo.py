@@ -123,7 +123,7 @@ SURFACES = {
 # Seats per set: name -> (x, y, yaw, h). yaw = the way the sitter faces (0 = toward the camera side +y).
 SEATS = {
     "raven_class": {"seat%d" % (i + 1): (x, y, 0.0, 1.5) for i, (x, y) in enumerate(
-        [(-8, -4.4), (-2.7, -4.4), (2.7, -4.4), (8, -4.4), (-8, 1.6), (8, 1.6)])},
+        [(-8, -4.4), (-2.7, -4.4), (2.7, -4.4), (8, -4.4), (-8, 1.6), (8, 1.6), (0, 1.6)])},
     "raven_home": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "dining_room": {"chair%d" % (i + 1): (x, -10.0, 0.0, 1.55) for i, x in enumerate((-8, -4, 0, 4, 8))},
     "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},

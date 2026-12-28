@@ -810,9 +810,15 @@ if "--twos" in argv:                  # draw every 2nd frame of each shot (+ its
             todo.append(i + 1)
     todo = [f for f in todo if scene.frame_start <= f <= scene.frame_end]
     json.dump(dict(drawn=todo, cuts=cuts), open(os.path.join(outdir, "..", "twos.json"), "w"))
+elif "--stills" in argv:              # one frame per shot, 45 % in
+    cuts, todo, k0 = [fr.get("cut", 0) for fr in frames], [], 0
+    for i in range(1, len(frames) + 1):
+        if i == len(frames) or cuts[i] != cuts[i - 1]:
+            todo.append(1 + k0 + int((i - k0) * float(os.environ.get("STILL_AT", "0.45"))))
+            k0 = i
 else:
     todo = list(range(scene.frame_start, scene.frame_end + 1, scene.frame_step))
-if lite or "--twos" in argv:
+if lite or "--twos" in argv or "--stills" in argv:
     scene.render.image_settings.compression = 15
     for f in todo:
         p_ = os.path.join(outdir, "%04d.png" % f)

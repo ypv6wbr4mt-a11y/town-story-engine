@@ -966,6 +966,12 @@ def build_beat(plan, i):
     group = list(actors.values())
     if b.get("shots"):
         for sh in b["shots"]:
+            if "cam" in sh:                          # free camera (drone): {"at", "cam": [[x,y,z, lx,ly,lz], ...], "fov"}
+                t = at(sh.get("at", 0.0))
+                t = 0.0 if t < 0.06 else t
+                S.cuts.append((t, FreeCam(t, sh)))
+                S.cuts.sort(key=lambda q: q[0])
+                continue
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
@@ -1012,6 +1018,55 @@ def build_beat(plan, i):
     else:
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
     return S
+
+
+class FreeCam(anim.Camera):
+    """A camera flown by hand: shot {"at": "w0", "cam": [[x, y, z, look_x, look_y, look_z], ...], "dur": 3.0,
+    "fov": 50 | [50, 40], "roll": 0 | [0, 6], "shake": 0.2}. It glides through the points (evenly spread over "dur"
+    seconds, default 3) and keeps drifting a little afterwards, so the picture never freezes."""
+
+    def __init__(self, t0, sh):
+        super().__init__()
+        self.t0, self.k = t0, [list(map(float, q)) for q in sh["cam"]]
+        self.dur, self.sh = float(sh.get("dur", 3.0)), sh
+
+    @staticmethod
+    def _pair(v):
+        return (v, v) if isinstance(v, (int, float)) else v
+
+    def sample(self, t):
+        u, K = max(0.0, (t - self.t0) / self.dur), self.k
+        if len(K) == 1:
+            q = K[0]
+        else:
+            n = len(K) - 1
+            e = min(u, 1.0)
+            if self.sh.get("ease") == "in":
+                e = e * e
+            elif self.sh.get("ease") == "out" or u > 1:
+                e = 1 - (1 - e) ** 2
+            x = e * n
+            i = min(int(x), n - 1)
+            f = x - i
+            p0, p1, p2, p3 = K[max(0, i - 1)], K[i], K[i + 1], K[min(n, i + 2)]
+            q = [0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3)
+                 for a, b, c, d in zip(p0, p1, p2, p3)]
+            if n == 1:
+                q = [a + (b - a) * f for a, b in zip(p1, p2)]
+        pos, tg = list(q[:3]), list(q[3:6])
+        if u > 1:
+            for j in range(3):
+                pos[j] += (tg[j] - pos[j]) * 0.02 * (u - 1)
+        s = self.sh.get("shake", 0)
+        if s:
+            for j, (w, ph) in enumerate(((31, 0.3), (27, 1.7), (37, 4.1))):
+                d = s * math.sin(t * w + ph) * (0.6 + 0.4 * math.sin(t * 9 + j))
+                pos[j] += d
+                tg[j] += d * 0.6
+        pos[2] = max(pos[2], 0.35)
+        lin = lambda v: self._pair(v)[0] + (self._pair(v)[1] - self._pair(v)[0]) * min(u, 1.0)  # noqa: E731
+        return dict(pos=tuple(pos), target=tuple(tg), roll=lin(self.sh.get("roll", 0)), fov=lin(self.sh.get("fov", 50)),
+                    sx=0, sy=self.sh.get("sy", 0))
 
 
 FX_TIMES = ("t", "t0", "show", "hide", "freeze", "move_at", "marks_show", "marks_hide")

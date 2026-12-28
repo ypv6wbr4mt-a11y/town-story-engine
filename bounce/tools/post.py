@@ -185,8 +185,18 @@ def captions(fdir, data):
     flashes = [e for e in (data.get("effects") or []) if e.get("kind") == "flash"]
     if not caps and not flashes:
         return
-    fps = data["fps"]
-    for f in sorted(glob.glob(os.path.join(fdir, "*.png"))):
+    files = sorted(glob.glob(os.path.join(fdir, "*.png")))
+    if len(files) > 400:                          # long videos: share the work between the processor's cores
+        from multiprocessing import Pool
+        n = os.cpu_count() or 1
+        with Pool(n) as pool:
+            pool.starmap(_burn, [(files[k::n * 4], data["fps"], caps, flashes) for k in range(n * 4)])
+    else:
+        _burn(files, data["fps"], caps, flashes)
+
+
+def _burn(files, fps, caps, flashes):
+    for f in files:
         t = (int(os.path.basename(f)[:-4]) - 1) / fps
         live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
         fa, fcol = _flash_alpha(flashes, t)
@@ -197,7 +207,7 @@ def captions(fdir, data):
             img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
         if live:
             _draw_caps(img, live, t, fps)
-        img.convert("RGB").save(f)
+        img.convert("RGB").save(f, compress_level=2)
 
 
 def sheet(fdir, out, fps, per=None, cols=6, w=180):

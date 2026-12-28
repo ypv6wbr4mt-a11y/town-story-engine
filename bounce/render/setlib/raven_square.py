@@ -39,22 +39,27 @@ def build(rng, lk):
     if lk.get("statue") != "gone":
         R.statue(0, -22)
     R.fountain(14, -7)
-    F = Batch("rs_water")
-    st = lk.get("fountain") == "stone"
-    if not st:
+    mode = lk.get("fountain", "water")                          # "water" | "stone" | "both" (fx "swap" changes it)
+    if mode != "stone":
+        F = Batch("rs_water")
         F.cone((14, -7, 2.0), 4.0, 4.0, 0.1, N.em("rs_water", "#4cc9ff", 1.3), sides=16)
-    if not st:
         for k in range(8):
             a = 2 * math.pi * k / 8
             for j in range(5):
                 r = 1.7 + 0.32 * j
                 F.box((14 + r * math.cos(a), -7 + r * math.sin(a), 5.2 - 0.16 * j * j - 0.1 * j), (0.22, 0.22, 0.6), N.em("rs_water2", "#a5e4ff", 1.6))
-    else:
-        F.cone((14, -7, 2.0), 4.0, 4.0, 0.12, N.m("rs_blackstone", "#0d0b14", 0.35), sides=16)
+        F.build(shadows=False)
+    if mode != "water":
+        F = Batch("rs_black")
+        bk = N.m("rs_blackstone", "#0d0b14", 0.35)
+        F.cone((14, -7, 2.0), 4.0, 4.0, 0.12, bk, sides=16)
         for k in range(8):
             a = 2 * math.pi * k / 8
-            F.cone((14 + 2.6 * math.cos(a), -7 + 2.6 * math.sin(a), 2.0), 0.5, 0.0, 2.6, N.m("rs_blackstone", "#0d0b14", 0.35), sides=5)
-    F.build(shadows=False)
+            F.cone((14 + 2.6 * math.cos(a), -7 + 2.6 * math.sin(a), 2.0), 0.5, 0.0, 2.6, bk, sides=5)
+            for j in range(5):
+                r = 1.7 + 0.32 * j
+                F.box((14 + r * math.cos(a), -7 + r * math.sin(a), 5.2 - 0.16 * j * j - 0.1 * j), (0.3, 0.3, 0.7), bk)
+        F.build(shadows=False)
     for (x, y) in ((-11, -12), (11, -15), (-20, 2), (21, 4), (-20, -30), (20, -32), (-20, -62), (20, -62), (-20, 28), (20, 30)):
         R.lamp(x, y, light=1500 if abs(x) < 12 else 0)
     S.point((0, -14, 5), R.PURPLE, 1100, 2.0)
