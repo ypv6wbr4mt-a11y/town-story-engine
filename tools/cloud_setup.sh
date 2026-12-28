@@ -11,6 +11,7 @@ cd "$(dirname "$0")/.."
 pip install --break-system-packages -q -r requirements.txt edge-tts soundfile pocketsphinx bpy
 # drawing without a graphics card: the lavapipe Vulkan driver is ~30 % quicker than software OpenGL
 apt-get install -y -q libegl1 libgl1 libgl1-mesa-dri libglx-mesa0 libegl-mesa0 mesa-vulkan-drivers >/dev/null || true
+sysctl -qw vm.max_map_count=1048576 || true    # the Vulkan driver leaks ~1000 memory maps per frame; the default limit crashes at frame ~56
 install -m 755 tools/cloud_blender.py /usr/local/bin/blender
 [ -f settings.json ] || cp my_settings.json settings.json
 touch keys.env
