@@ -983,7 +983,8 @@
     "held:map_paper",
     "prop:map_pile",
     "prop:map_stack",
-    "set:map_room"
+    "set:map_room",
+    "prop:holo_map"
    ]
   },
   {
@@ -1002,7 +1003,10 @@
    "need": [
     "verb:rock_race",
     "verb:run",
-    "prop:finish_ribbon"
+    "prop:finish_ribbon",
+    "prop:rover_blue",
+    "prop:rover_dark",
+    "sign:race"
    ]
   },
   {
@@ -1166,6 +1170,86 @@
    ],
    "need": [
     "cast:mayor"
+   ]
+  },
+  {
+   "words": [
+    "dome",
+    "domes"
+   ],
+   "need": [
+    "set:dome_city",
+    "set:dome_edge",
+    "set:moon_stadium",
+    "prop:dome_city",
+    "prop:dome_city_dark",
+    "prop:dome twelve"
+   ]
+  },
+  {
+   "words": [
+    "torch"
+   ],
+   "need": [
+    "held:torch",
+    "prop:torch"
+   ]
+  },
+  {
+   "words": [
+    "sofa",
+    "sofas"
+   ],
+   "need": [
+    "prop:sofa",
+    "prop:sofas"
+   ]
+  },
+  {
+   "words": [
+    "fan",
+    "fans"
+   ],
+   "need": [
+    "prop:air_fan",
+    "prop:fans"
+   ]
+  },
+  {
+   "words": [
+    "stadium",
+    "stadiums"
+   ],
+   "need": [
+    "set:moon_stadium"
+   ]
+  },
+  {
+   "words": [
+    "helmet"
+   ],
+   "need": [
+    "helmet",
+    "held:kai_helmet"
+   ]
+  },
+  {
+   "words": [
+    "tank"
+   ],
+   "need": [
+    "helmet"
+   ]
+  },
+  {
+   "words": [
+    "rock",
+    "rocks"
+   ],
+   "need": [
+    "set:moon_surface",
+    "prop:holo_map",
+    "prop:steve"
    ]
   }
  ]

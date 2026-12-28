@@ -104,6 +104,22 @@ LOOKS["neon_room"] = dict(     # inside at night: dim warm lamp, neon spill thro
     sun=dict(energy=0.0, elev=40.0, az=30.0, color="#b9b4ff", angle=4.0, shadow=False),
     ambient=dict(color="#8579e6", strength=0.75), night=True, lights=1.0,
     sky=[(0.0, "#4a2a7a"), (0.05, "#33236e"), (0.22, "#1d1a55"), (0.55, "#110f3a"), (1.0, "#080822")])
+_SPACE = [(0.0, "#10131f"), (0.05, "#0a0c16"), (0.3, "#05060d"), (1.0, "#020308")]
+LOOKS["moon"] = dict(          # out on the Moon: black sky, hard white sun, cool grey shadows (moon_race)
+    exposure=0.05, sat=1.1, contrast=0.06, lift=(0.0, 0.0, 0.01),
+    bloom=0.5, bloom_threshold=0.85, bloom_size=0.55, haze=None,
+    dof=((18.0, 0.0), (10.0, 2.0), (5.5, 4.5)),
+    sun=dict(energy=4.2, elev=34.0, az=-42.0, color="#fff6e6", angle=0.8),
+    ambient=dict(color="#8a9ad0", strength=0.55), night=True, lights=1.0, sky=_SPACE)
+LOOKS["dome"] = dict(          # inside a dome city: bright lamps, black space behind the glass
+    exposure=0.1, sat=1.08, contrast=0.04, lift=(0.0, 0.0, 0.01),
+    bloom=0.45, bloom_threshold=0.88, bloom_size=0.55, haze=None,
+    dof=((18.0, 0.0), (10.0, 2.5), (5.5, 5.0)),
+    sun=dict(energy=3.0, elev=55.0, az=-32.0, color="#fff3df", angle=4.0),
+    ambient=dict(color="#a9c2ff", strength=0.62), night=True, lights=1.0, sky=_SPACE)
+LOOKS["dome_night"] = dict(LOOKS["dome"], exposure=0.05,           # the same city with the lamps low (or no power)
+    sun=dict(energy=1.5, elev=40.0, az=30.0, color="#aebcff", angle=3.0),
+    ambient=dict(color="#5f74c8", strength=0.55), bloom=0.75, bloom_threshold=0.78)
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -1298,6 +1314,19 @@ def prop(p, fps=24):
             if len(key) > 6:                  # 7th value: scale (creatures that grow / shrink)
                 r.scale = (key[6],) * 3
                 r.keyframe_insert("scale", frame=f)
+        if p.get("spin"):                     # parts named "spin*" turn round their local y: [[t, deg per s], ...]
+            ks, ang = sorted(p["spin"]), 0.0
+            blades = [o for o in _all_children(r) if o.name.startswith("spin")]
+            for i in range(int(p.get("spin_len", 30.0) * fps) + 2):
+                t_, v_ = i / fps, ks[0][1]
+                for (ta, va), (tb, vb) in zip(ks, ks[1:] + [[1e9, ks[-1][1]]]):
+                    if ta <= t_:
+                        v_ = va + (vb - va) * min(1.0, (t_ - ta) / max(1e-6, tb - ta))
+                ang += v_ / fps
+                for o in blades:
+                    o.rotation_mode = "XYZ"
+                    o.rotation_euler = (0, math.radians(ang), 0)
+                    o.keyframe_insert("rotation_euler", frame=i + 1)
         wings = [o for o in _all_children(r) if o.name.startswith("bugwing")]
         if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
             t_end = p["path"][-1][0]

@@ -1,0 +1,3 @@
+{"use": "inside a Moon city under the glass dome: main square, city hall balcony, school, shopping centre, families, flying cars", "look": "dome", "surface": "tile", "ambience": null, "stage": [-14, -12, 14, 10],
+ "lanes": [[-60, -13.5, 60, -13.5, 1], [60, 10.5, -60, 10.5, 1], [-60, -11.5, 60, -11.5, 1]],
+ "spots": [[-20, -9, 30], [-22.5, -10.5, -60], [20, -8.5, -20], [23, -9.5, 60], [28, -12, 10], [-29, -12, 10]]}

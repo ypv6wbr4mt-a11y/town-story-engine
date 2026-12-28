@@ -561,6 +561,9 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    for name, st in dict(plan.p.get("helmets") or {}, **(b.get("helmets") or {})).items():   # bubble space helmets +
+        if name in actors and st:                       # air tank: {"jax": "#2563eb"} (trim colour; false = off)
+            actors[name].helmet = st
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     busy, falls, walkers, reactions = set(), [], [], []
@@ -707,7 +710,10 @@ def build_beat(plan, i):
             else:
                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False
-            done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
+            if d.get("already"):                     # "already": true = sat down before the cut (no drop to see)
+                done = SI.sit(a, t - 1.5, seat=st_, scene=S, face=d.get("face"))
+            else:
+                done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
             if on.startswith("swing"):
                 done = U.hold_ropes(a, done)
             SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
@@ -921,6 +927,9 @@ def build_beat(plan, i):
                 for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                     if len(lp["path"][k_]) == 4:
                         lp["path"][k_] = lp["path"][k_] + (pz,)
+            if pr.get("spin"):              # turning parts (a fan): [["w0", 200], ["w9", 0]] = degrees per second
+                lp["spin"] = [[at(k[0]), float(k[1])] for k in pr["spin"]]
+                lp["spin_len"] = dur + 0.2
             if pr.get("trail") in actors:   # pushed / carried along: {"trail": "banker", "ahead": 3.6} keeps the prop
                 src = actors[pr["trail"]]   # that far in front of the person, facing their way (a cart, a pram)
                 ah, sd, keys, n_ = pr.get("ahead", 3.0), pr.get("side", 0.0), [], int(dur * 12) + 1

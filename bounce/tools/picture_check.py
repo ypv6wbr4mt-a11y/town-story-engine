@@ -66,6 +66,8 @@ def _evidence(b):
         ev.add("verb:fly")
     if b.get("signs"):
         ev.add("sign")
+        for sg in b["signs"]:                            # a word spelled out on a sign counts as shown
+            ev.update("sign:" + w for w in str(sg.get("text", "")).lower().split())
     for tk in b.get("turkeys", []):
         style = str(tk.get("style", "turkey"))
         ev.add("creature:" + style)
@@ -76,6 +78,8 @@ def _evidence(b):
             ev.add("creature:bug")
     if b.get("bus") is not None:
         ev.add("bus")
+    if any(v for v in (b.get("helmets") or {}).values()):
+        ev.add("helmet")
     if b.get("timers"):                                  # glowing wrist timers (time_is_money)
         ev.add("timer")
     for fr in b.get("frames", []):                       # an invisible framing box names what it frames
@@ -122,6 +126,8 @@ def check_beat(b):
 def check_plan(plan):
     out = []
     for i, b in enumerate(plan["beats"]):
+        if plan.get("helmets"):                          # plan-level helmets: worn by whoever is in this beat
+            b = dict(b, helmets={**{k: v for k, v in plan["helmets"].items() if k in b.get("place", {})}, **(b.get("helmets") or {})})
         m, w, x = check_beat(b)
         out.append((i, m, w, x))
     return out

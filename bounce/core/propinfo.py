@@ -99,6 +99,26 @@ PROPS = {
     "wrist_timer":  dict(size=(1.3, 0.25, 0.8), hand=True),
     "glass_door":   dict(size=(3.4, 0.3, 7.8)),
     "hover_car":    dict(size=(2.6, 5.8, 2.4)),
+    # the 24-hour Moon race (2026-12-28)
+    "rover_blue":   dict(size=(6.4, 10.5, 5.6)),
+    "rover_dark":   dict(size=(6.4, 10.5, 5.6)),
+    "rover_gold":   dict(size=(6.4, 10.5, 5.6)),
+    "rover_red":    dict(size=(6.4, 10.5, 5.6)),
+    "rover_wheel":  dict(size=(1.3, 2.3, 2.3)),
+    "dome_city":    dict(size=(84.0, 84.0, 42.0)),
+    "dome_city_dark": dict(size=(84.0, 84.0, 42.0)),
+    "air_fan":      dict(size=(11.5, 2.4, 12.0)),
+    "spanner":      dict(size=(0.8, 0.2, 2.2), hand=True),
+    "kai_helmet":   dict(size=(2.0, 2.0, 1.95), hand=True),
+    "torch":        dict(size=(0.55, 1.4, 0.5), hand=True),
+    "suitcase":     dict(size=(1.7, 0.75, 1.9), hand=True),
+    "sofa":         dict(size=(7.6, 3.4, 3.0)),
+    "sofa_blue":    dict(size=(7.6, 3.4, 3.0)),
+    "steve":        dict(size=(5.6, 3.2, 3.6)),
+    "holo_map":     dict(size=(3.0, 3.0, 5.8)),
+    "hover_pod":    dict(size=(2.8, 5.6, 2.6)),
+    "hover_pod_teal": dict(size=(2.8, 5.6, 2.6)),
+    "hover_pod_white": dict(size=(2.8, 5.6, 2.6)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -122,6 +142,7 @@ SEATS = {
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
     "apartment": {"bed": (-6.6, -2.6, -90.0, 2.5)},
+    "dome_edge": {"ledge1": (-2.7, -4.9, 0.0, 1.4), "ledge2": (2.7, -4.9, 0.0, 1.4)},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

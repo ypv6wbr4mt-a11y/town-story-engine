@@ -27,6 +27,12 @@ SFX = {
     'rise': lambda: np.sin(2 * np.pi * np.cumsum(300 + 900 * (t_(0.5) / 0.5) ** 2) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,   # floating up, growing
     'fall': lambda: np.sin(2 * np.pi * np.cumsum(1100 - 800 * (t_(0.5) / 0.5)) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,
     'tick': lambda: tone(2400, 0.04, 0.001, (1,)) * 0.5,
+    # moon race: a rover engine, a cheering crowd, a city losing its power
+    'engine': lambda: smooth(sum(np.sign(np.sin(2 * np.pi * np.cumsum(f * (1 + 0.5 * np.sin(np.pi * t_(1.5) / 1.5))) / SR)) for f in (52, 78.5, 104)), 90)
+                      * np.sin(np.pi * t_(1.5) / 1.5) ** 0.7 * 0.7,
+    'cheer': lambda: (smooth(noise(2.4), 14) - smooth(noise(2.4), 60)) * (1 + 0.35 * smooth(noise(2.4), 2400) * 40) * np.sin(np.pi * t_(2.4) / 2.4) ** 0.6 * 1.2
+                     + sum(np.sin(2 * np.pi * np.cumsum(f * (1 + 0.12 * np.sin(2 * np.pi * r * t_(2.4)))) / SR) for f, r in ((420, .7), (560, .9), (610, 1.1), (760, .6))) * np.sin(np.pi * t_(2.4) / 2.4) * 0.05,
+    'powerdown': lambda: smooth(np.sign(np.sin(2 * np.pi * np.cumsum(320 * np.exp(-t_(1.1) * 2.6) + 28) / SR)), 40) * np.exp(-t_(1.1) * 1.6) * 0.8,
     # coins: a handful of bright metallic clinks, slightly detuned, scattered over 0.35 s (cash, payouts)
     # every clink is padded/trimmed to one fixed length so they add up (rounding made them differ by a sample)
     'coins': lambda: sum(np.pad(tone(f, 0.22, 0.0008, (1, 0.5, 0.35, 0.2)), (int(d * SR), int(0.62 * SR)))[:int(0.62 * SR)]

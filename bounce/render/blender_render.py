@@ -121,6 +121,8 @@ for name, avatar in data["actors"].items():
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
+    if rig["data"].get("body_scale"):               # a smaller kid (assets/avatars_classic/moon_boy)
+        rig["root"].scale = (rig["data"]["body_scale"],) * 3
     rigs[name] = rig
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
@@ -244,6 +246,41 @@ def _timer_kit(aname, rig, tm, fps):
 for aname, tm in (data.get("timers") or {}).items():
     if aname in rigs:
         _timer_kit(aname, rigs[aname], tm, data["fps"])
+
+# bubble space helmets (plan "helmets"): clear glass round the head, a collar ring and an air tank on the back
+def _helmet_kit(rig, color):
+    import moon_kit as MK
+    head, tor = rig["parts"]["Head"], rig["parts"]["Torso"]
+    out = []
+
+    def add(ob, parent, loc):
+        ob.parent = parent
+        ob.matrix_parent_inverse.identity()
+        ob.location = loc
+        for c in list(ob.users_collection):
+            c.objects.unlink(ob)
+        rig["collection"].objects.link(ob)
+        out.append(ob)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=36, ring_count=20, radius=1.0)
+    g = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    g.scale = (1.22, 1.22, 1.16)
+    g.data.materials.append(MK.glass("helmet_glass", "#d8f6ff", 0.03, 0.5, 1.0))
+    g.visible_shadow = False
+    add(g, head, (0, 0, 0.12))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.9, minor_radius=0.12, major_segments=36, minor_segments=10)
+    r = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    r.data.materials.append(bsets.mat("helmet_ring", color, 0.35))
+    add(r, tor, (0, 0, 1.0))
+    add(bsets.box("air_tank", (0, 0, 0), (1.5, 0.6, 1.7), bsets.mat("air_tank", "#64748b", 0.4), bevel=0.15), tor, (0, -0.8, 0.1))
+    add(bsets.box("air_tank_stripe", (0, 0, 0), (1.54, 0.64, 0.25), bsets.mat("helmet_ring2", color, 0.4), bevel=0.05), tor, (0, -0.8, 0.45))
+    return out
+
+
+for aname, col in (data.get("helmets") or {}).items():
+    if aname in rigs:
+        _helmet_kit(rigs[aname], col if isinstance(col, str) else "#2563eb")
 
 # glowing world texts (plan "texts": a giant clock face, a billboard caption)
 for tx in data.get("texts") or []:

@@ -887,6 +887,229 @@ def hover_car(k):
     k.box((2.0, 0.15, 0.3), (0, -2.82, 1.1), "#ff2d55", emit=6.0, bevel=0.05)
 
 
+# ------------------------------------------------------------------ the 24-hour Moon race (2026-12-28)
+
+def _rover(k, main, trim, glow="#4fe3ff", crew=("#eef2f7", "#eef2f7"), number="12", worn=False):
+    """A six-wheeled Moon racing rover, two suited drivers under a glass bubble (6.4 wide, 10.5 long, 5.8 tall)."""
+    import moon_kit as MK
+    dark = "#1f2633"
+    k.box((3.8, 8.6, 1.0), (0, 0, 1.9), main, bevel=0.3, rough=0.35)
+    k.box((4.2, 5.0, 0.35), (0, -0.4, 1.45), dark, bevel=0.1)
+    k.box((3.0, 2.2, 0.7), (0, 3.6, 2.5), main, rot=(-14, 0, 0), bevel=0.25, rough=0.35)          # nose
+    k.box((3.9, 0.35, 0.3), (0, 4.4, 1.9), trim, bevel=0.08)
+    k.box((0.7, 7.4, 0.12), (0, -0.2, 2.45), trim, bevel=0.03)
+    for sx in (-1, 1):
+        k.box((0.8, 0.3, 0.5), (sx * 1.2, 4.62, 2.3), "#fff6d8", emit=7.0, bevel=0.08)             # headlights
+        k.box((0.18, 7.0, 0.18), (sx * 1.98, -0.2, 2.05), glow, emit=3.5, bevel=0.03)
+        for y in (-3.3, 0.0, 3.3):
+            k.box((1.0, 0.3, 0.3), (sx * 2.1, y, 1.4), "#8a96a8", bevel=0.05)
+            k.cyl(1.15, 1.1, (sx * 2.65, y, 1.15), dark, rot=(0, 90, 0), sides=22, rough=0.85, bevel=0.12)
+            k.cyl(0.62, 1.16, (sx * 2.65, y, 1.15), trim, rot=(0, 90, 0), sides=14, rough=0.4, bevel=0.05)
+            for a in range(0, 360, 45):
+                k.box((1.16, 0.34, 0.2), (sx * 2.65, y + 1.12 * math.cos(math.radians(a)), 1.15 + 1.12 * math.sin(math.radians(a))),
+                      "#323c4e", rot=(a + 90, 0, 0), rough=0.9, bevel=0.03)                        # chunky treads
+        k.box((0.5, 0.5, 1.5), (sx * 1.3, -3.7, 3.0), "#8a96a8", bevel=0.05)
+        k.cyl(0.55, 1.4, (sx * 0.95, -4.6, 2.2), "#4b5668", rot=(90, 0, 0), sides=16, bevel=0.08)
+        k.cyl(0.4, 0.2, (sx * 0.95, -5.3, 2.2), glow, rot=(90, 0, 0), sides=16, emit=5.0, bevel=0.0)
+        x = sx * 0.85                                                                             # two drivers
+        k.box((1.1, 0.7, 1.2), (x, 0.1, 2.9), crew[(sx + 1) // 2], bevel=0.08)
+        k.box((0.72, 0.7, 0.72), (x, 0.15, 3.85), "#e8b48a", bevel=0.16)
+        k.box((0.8, 0.8, 0.3), (x, 0.1, 4.25), ("#e9cf8f", "#20242e")[(sx + 1) // 2], bevel=0.12)
+        for ex in (-0.14, 0.14):
+            k.box((0.09, 0.05, 0.16), (x + ex, 0.51, 3.92), "#15181f", bevel=0.0)
+    k.box((4.4, 1.0, 0.25), (0, -3.8, 3.85), trim, rot=(10, 0, 0), bevel=0.08)                     # spoiler
+    b = k.sphere(1.0, (0, 0.1, 2.5), "#ffffff")
+    b.scale = (2.0, 2.3, 2.45)
+    b.data.materials.clear()
+    b.data.materials.append(MK.glass("rover_glass", "#d8f6ff", 0.05, 0.42, 1.0))
+    b.visible_shadow = False
+    k.torus(1.0, 0.09, (0, 0.1, 2.52), "#aeb9ca").scale = (2.02, 2.32, 1.6)
+    k.cyl(0.05, 2.2, (-1.5, -3.0, 4.6), "#cbd5e1", sides=8, bevel=0.0)
+    k.sphere(0.17, (-1.5, -3.0, 5.75), "#ff3b4e", emit=5.0)
+    if worn:
+        r = random.Random(2)
+        for i in range(9):
+            k.box((r.uniform(.4, 1.0), r.uniform(.4, 1.2), 0.05), (r.uniform(-1.4, 1.4), r.uniform(-3.5, 1.5), 2.42), "#5b6577",
+                  rot=(0, 0, r.uniform(0, 90)), rough=0.9, bevel=0.0)
+        k.torus(0.62, 0.09, (0, 4.75, 2.75), "#7df9ff", rot=(76, 0, 0), emit=4.0)                  # Kai's symbol
+        k.sphere(0.2, (0, 4.75, 2.75), "#7df9ff", emit=4.0)
+
+
+def rover_blue(k):
+    _rover(k, "#2f6fed", "#ffd23f")
+
+
+def rover_dark(k):
+    _rover(k, "#2a3347", "#7df9ff", glow="#7df9ff", crew=("#293247", "#eef2f7"), worn=True)
+
+
+def rover_gold(k):
+    _rover(k, "#f0b323", "#fff3c4", glow="#ff9d2e", crew=("#3a2a10", "#3a2a10"))
+
+
+def rover_red(k):
+    _rover(k, "#e04444", "#f8fafc", glow="#ff8a5c")
+
+
+def rover_wheel(k):
+    """One loose rover wheel, lying on its tread (axis = x). Rolls with the path pitch."""
+    k.cyl(1.15, 1.1, (0, 0, 1.15), "#1f2633", rot=(0, 90, 0), sides=22, rough=0.85, bevel=0.12)
+    k.cyl(0.62, 1.2, (0, 0, 1.15), "#ffd23f", rot=(0, 90, 0), sides=14, rough=0.4, bevel=0.05)
+    for a in range(0, 360, 45):
+        k.box((1.16, 0.34, 0.2), (0, 1.12 * math.cos(math.radians(a)), 1.15 + 1.12 * math.sin(math.radians(a))), "#323c4e",
+              rot=(a + 90, 0, 0), rough=0.9, bevel=0.03)
+
+
+def dome_city(k, lit=True):
+    """A whole dome city seen from outside, 80 studs across. `dome_city_dark` = the power is off."""
+    import moon_kit as MK
+    for o in MK.city(0, 0, 40, random.Random(12), lit=lit):
+        o.parent = k.root
+
+
+def dome_city_dark(k):
+    dome_city(k, lit=False)
+
+
+def air_fan(k):
+    """A giant air fan in a round frame (11 wide, 12 tall). Its blades turn with the plan's "spin"."""
+    k.torus(5.2, 0.55, (0, 0, 6.2), "#e2e8f0", rot=(90, 0, 0), seg=48, rough=0.4)
+    k.torus(4.6, 0.14, (0, 0.5, 6.2), "#4fe3ff", rot=(90, 0, 0), seg=48, emit=3.0)
+    k.cyl(5.1, 0.3, (0, -0.9, 6.2), "#111827", rot=(90, 0, 0), sides=40, bevel=0.0)
+    k.box((7.0, 2.2, 1.1), (0, 0, 0.55), "#64748b", bevel=0.15)
+    hub = bpy.data.objects.new("spin_hub", None)
+    bpy.context.scene.collection.objects.link(hub)
+    hub.parent = k.root
+    hub.location = (0, 0, 6.2)
+    parts = [k.cyl(0.95, 1.0, (0, 0.1, 0), "#f59e0b", rot=(90, 0, 0), sides=24, bevel=0.15)]
+    for i in range(5):
+        a = math.radians(i * 72)
+        b = k.box((1.9, 0.16, 3.7), (math.sin(a) * 2.6, 0, math.cos(a) * 2.6), "#dbe4f0" if i else "#f59e0b", bevel=0.05)
+        b.rotation_mode = "XYZ"
+        b.rotation_euler = (0, a, 0)
+        b.rotation_euler.rotate_axis("Z", math.radians(24))
+        parts.append(b)
+    for p in parts:
+        p.parent = hub
+
+
+def spanner(k):
+    """A big steel spanner (upright)."""
+    k.box((0.3, 0.16, 1.7), (0, 0, 0.95), "#cbd5e1", rough=0.25, bevel=0.05)
+    for z, s in ((0.1, -1), (1.8, 1)):
+        k.box((0.75, 0.18, 0.32), (0, 0, z), "#cbd5e1", rough=0.25, bevel=0.06)
+        for sx in (-1, 1):
+            k.box((0.22, 0.18, 0.42), (sx * 0.27, 0, z + s * 0.28), "#cbd5e1", rough=0.25, bevel=0.05)
+
+
+def kai_helmet(k):
+    """Kai's old scratched helmet: dark shell, gold visor and the glowing ring symbol nobody knows (faces +y)."""
+    k.sphere(0.95, (0, 0, 0.95), "#39445c", rough=0.45)
+    k.sphere(0.86, (0, 0.2, 0.98), "#c9922c", scale=(0.92, 1.0, 0.66), rough=0.12)
+    k.torus(0.72, 0.13, (0, 0, 0.13), "#8a96a8", rough=0.4)
+    k.torus(0.26, 0.05, (0, 0.78, 1.62), "#7df9ff", rot=(50, 0, 0), emit=6.0)
+    k.sphere(0.09, (0, 0.78, 1.62), "#7df9ff", emit=6.0)
+    for sx in (-1, 1):
+        k.cyl(0.28, 0.2, (sx * 0.95, 0, 0.95), "#7df9ff", rot=(0, 90, 0), sides=16, emit=1.2, bevel=0.03)
+        k.torus(0.2, 0.045, (sx * 1.07, 0, 0.95), "#7df9ff", rot=(0, 90, 0), emit=6.0)
+    for (x, z, a) in ((-0.5, 1.5, 30), (0.45, 1.25, -25), (0.6, 0.5, 50)):
+        k.box((0.4, 0.04, 0.05), (x, 0.74, z), "#aab4c5", rot=(0, a, 0), bevel=0.0)
+
+
+def torch(k):
+    """The little brother's tiny yellow torch, switched on (light shines toward +y)."""
+    k.cyl(0.17, 0.85, (0, 0, 0.25), "#facc15", rot=(90, 0, 0), sides=16, bevel=0.04)
+    k.cyl(0.27, 0.32, (0, 0.52, 0.25), "#f59e0b", rot=(90, 0, 0), sides=16, bevel=0.04)
+    k.cyl(0.22, 0.05, (0, 0.7, 0.25), "#fff3bf", rot=(90, 0, 0), sides=16, emit=16.0, bevel=0.0)
+    k.box((0.12, 0.2, 0.08), (0, -0.05, 0.44), "#ef4444", bevel=0.02)
+
+
+def suitcase(k):
+    k.box((1.7, 0.7, 1.5), (0, 0, 0.85), "#e0593e", bevel=0.14)
+    for x in (-0.5, 0.5):
+        k.box((0.18, 0.74, 1.52), (x, 0, 0.85), "#8a2f1f", bevel=0.03)
+    k.box((0.7, 0.16, 0.14), (0, 0, 1.85), "#2b2f3a", bevel=0.04)
+    for x in (-0.28, 0.28):
+        k.box((0.12, 0.14, 0.3), (x, 0, 1.7), "#2b2f3a", bevel=0.03)
+
+
+def sofa(k, col="#e46a4e"):
+    """A long sofa to sleep on (6.6 wide). Lie on it at z 1.6, head toward -x: turn the sleeper with yaw 90."""
+    k.box((6.6, 2.6, 0.9), (0, 0, 0.75), col, rough=0.9, bevel=0.2)
+    k.box((6.6, 0.8, 2.6), (0, -1.3, 1.7), col, rough=0.9, bevel=0.25)
+    for sx in (-1, 1):
+        k.box((0.8, 2.8, 1.7), (sx * 3.4, 0, 1.0), col, rough=0.9, bevel=0.25)
+        for y in (-1, 1):
+            k.box((0.3, 0.3, 0.35), (sx * 3.2, y, 0.17), "#5b3a22", bevel=0.03)
+    for x in (-1.5, 1.5):
+        k.box((2.9, 2.2, 0.45), (x, 0.15, 1.35), "#f4a48f" if col == "#e46a4e" else "#9cc4ee", rough=0.95, bevel=0.18)
+
+
+def sofa_blue(k):
+    sofa(k, "#3f7fd0")
+
+
+def steve(k):
+    """Steve, the rock with a painted smile (and his own name sign)."""
+    r = random.Random(8)
+    k.box((3.4, 2.8, 2.8), (0, 0, 1.3), "#8b8f9a", rot=(4, -5, 8), rough=0.95, bevel=0.6)
+    k.box((2.2, 2.0, 1.4), (-0.3, -0.3, 2.7), "#7f838e", rot=(-5, 9, 20), rough=0.95, bevel=0.4)
+    for i in range(5):
+        k.box((r.uniform(.5, .9),) * 3, (r.uniform(-2.6, 2.6), r.uniform(-1.6, .4), 0.2), "#747883", rot=(20, 10, i * 30), rough=0.95, bevel=0.15)
+    for x in (-0.62, 0.62):
+        k.sphere(0.27, (x, 1.44, 1.9), "#ffffff", rough=0.4)
+        k.sphere(0.15, (x, 1.66, 1.9), "#15181f", rough=0.3)
+    for i in range(9):
+        a = math.radians(200 + i * 17.5)
+        k.sphere(0.09, (math.cos(a) * 0.85, 1.5, 1.5 + math.sin(a) * 0.6), "#ffd23f", emit=0.4)
+    k.box((0.16, 0.16, 2.6), (2.7, 0.7, 1.3), "#cbd5e1", bevel=0.03)
+    k.box((2.5, 0.16, 1.0), (2.7, 0.8, 2.8), "#ffd23f", bevel=0.08)
+    import sets_school
+    t = sets_school.text("STEVE", (2.7, 0.92, 2.8), 0.68, "#15181f", extrude=0.02)
+    t.parent = k.root
+
+
+def holo_map(k):
+    """A round projector table with a glowing 3D map of the Moon: a ball of light, craters, pins and a race line."""
+    k.cyl(1.5, 0.3, (0, 0, 2.3), "#334155", sides=30, bevel=0.06)
+    k.cyl(0.5, 2.2, (0, 0, 1.1), "#64748b", sides=20, bevel=0.05)
+    k.cyl(1.1, 0.25, (0, 0, 0.12), "#334155", sides=24, bevel=0.05)
+    k.torus(1.25, 0.07, (0, 0, 2.48), "#4fe3ff", emit=5.0)
+    import moon_kit as MK
+    b = k.sphere(1.35, (0, 0, 4.4), "#ffffff")
+    b.data.materials.clear()
+    b.data.materials.append(MK.glass("holo_ball", "#4fe3ff", 0.28, 0.85, 1.2))
+    b.visible_shadow = False
+    for e in (-40, 0, 40):
+        k.torus(1.36 * math.cos(math.radians(e)), 0.02, (0, 0, 4.4 + 1.36 * math.sin(math.radians(e))), "#bdf6ff", emit=3.0, ring=5)
+    r = random.Random(6)
+    for i in range(34):
+        a, e = r.uniform(0, 6.28), r.uniform(-1.1, 1.1)
+        p = (1.38 * math.cos(e) * math.cos(a), 1.38 * math.cos(e) * math.sin(a), 4.4 + 1.38 * math.sin(e))
+        k.sphere(r.uniform(.05, .12), p, r.choice(("#ffffff", "#ffd23f", "#ff6fb5")), emit=4.0)
+    k.torus(1.42, 0.045, (0, 0, 4.4), "#ffd23f", rot=(24, 10, 0), emit=5.0)
+
+
+def hover_pod(k, col="#ff7f50"):
+    """A little flying family car: round body, glass roof, blue glow underneath."""
+    k.box((2.8, 5.4, 1.3), (0, 0, 1.0), col, rough=0.3, bevel=0.5)
+    k.box((2.3, 2.7, 1.1), (0, -0.2, 2.0), "#a8ecff", emit=0.5, rough=0.1, bevel=0.45)
+    k.box((2.2, 4.6, 0.15), (0, 0, 0.3), "#4fe3ff", emit=6.0, bevel=0.05)
+    k.box((2.0, 0.15, 0.3), (0, 2.72, 1.1), "#fff4d6", emit=6.0, bevel=0.05)
+    k.box((2.0, 0.15, 0.3), (0, -2.72, 1.1), "#ff3b4e", emit=6.0, bevel=0.05)
+
+
+def hover_pod_teal(k):
+    hover_pod(k, "#2bb7a3")
+
+
+def hover_pod_white(k):
+    hover_pod(k, "#f1f5fb")
+
+
+MOON = ("rover_blue rover_dark rover_gold rover_red rover_wheel dome_city dome_city_dark air_fan spanner kai_helmet torch suitcase "
+        "sofa sofa_blue steve holo_map hover_pod hover_pod_teal hover_pod_white").split()
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike bike_old "
@@ -894,7 +1117,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "coin coin_pile coin_burst coin_cart ledger ledger_open stink_bomb stink_cloud trash_can statue statue_mustache "
-    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car").split()}
+    "paintbrush donut donut_box broom hammer mitten lunch fence vault_door vault_lever bread wrist_timer glass_door hover_car").split() + MOON}
 
 
 def build(name, parent=None):
