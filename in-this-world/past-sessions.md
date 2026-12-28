@@ -2,6 +2,11 @@
 
 Newest first. Open a link to see the whole conversation.
 
+## 6. Every Child Is Born With a Curse, Part 1 (28 Dec 2026)
+- A six-minute story: ten new gothic places in Ravenwood, a new character (Kael), curse effects (glowing marks,
+  dark energy, lightning, rain, chains, crystal), big crowds, moving "drone" cameras, original music and sounds.
+- https://claude.ai/code/session_01B15VspqweCx5v8pPGRMW1u
+
 ## 5. "In this world information folder" (18 Dec 2026)
 - Made this folder and gathered everything into it.
 - https://claude.ai/code/session_01B15VstqYSAdP2dt2d3Xwfs

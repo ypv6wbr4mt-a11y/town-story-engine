@@ -17,6 +17,7 @@ All your story ideas, scripts, prompts and past sessions live here.
 | Lie Count | `stories/lie-count.md` | the `jessica-voice-and-lie-story` branch |
 | The Case of the Shrinking Coins | `stories/shrinking-coins.md` | the `jessica-voice-and-lie-story` branch |
 | In This Town, Time Is Money | `stories/time-is-money.md` | the `time-is-money` branch |
+| In This Town, Every Child Is Born With a Curse (Part 1) | `stories/every-child-cursed.md` | the `claude/gracious-brown-lymua2` branch |
 
 A "branch" is a saved version of the whole project. The drawings and plans for each video stay on their branch.
 

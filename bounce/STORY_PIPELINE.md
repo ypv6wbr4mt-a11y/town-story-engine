@@ -367,6 +367,16 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
 
+**Ravenwood kit (Every Child Is Born With a Curse, 2026-12-28)**: dark gothic town, purple light.
+- **Sets**: `raven_square` (city, statue, fountain), `raven_yard` (academy front), `raven_class`, `raven_hall` (crystal
+  and ranking board), `raven_corridor`, `raven_study` (painting), `raven_home`, `raven_past` (500 years ago),
+  `raven_crypt`, `raven_void` (plain black).
+- **Free camera**: a shot with `"cam": [[x,y,z, look_x,look_y,look_z], ...]`, `dur`, `fov`, `ease`, `roll`, `shake`
+  flies through those points (drone shots). Camera is on the +y side; +x is the viewer's left.
+- **Effects**: a beat's `"fx"` list (eyes, marks, aura, orb, bolt, cracks, chains, rain, mob, light, swap...). All kinds
+  are listed at the top of `bounce/render/curse_fx.py`.
+- **Example**: `examples/every_child_cursed/` (`make_plan.py` writes the plan, `make_score.py` writes the music).
+
 ## 4. Render
 
 ```
@@ -374,6 +384,17 @@ python bounce/tools/story_render.py bounce/clips/<name> --res 540x960 --samples 
 python bounce/tools/story_render.py bounce/clips/<name> --res 1080x1920 --samples 32 --quality final --jobs 3
 python bounce/tools/story_render.py bounce/clips/<name> --only-post        # re-grade / re-caption / re-mix only
 ```
+
+**No graphics card (cloud, old laptop)?** Draw smaller and simpler, every 2nd picture, then scale up. About 2x-5x
+faster, still sharp (the words are added after the scaling):
+
+```
+python bounce/tools/story_render.py <clip> --res 720x1280 --samples 4 --quality lite --twos --jobs 2 --upscale 1080x1920
+```
+
+It redraws only the beats whose staging or timing changed, and carries on where it stopped if interrupted. If you change
+a *set* or an *effect* instead of plan.json, delete `segs/<beat>/rendered.ok` for the beats that use it.
+`run.py --stills` draws one small picture per shot: the fastest way to check framing.
 
 Steps, in order:
 
