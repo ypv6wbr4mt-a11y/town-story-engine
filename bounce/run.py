@@ -95,6 +95,15 @@ def main():
         if getattr(args, f):
             cmd.append("--" + f)
     r = subprocess.run(cmd, capture_output=True, text=True)
+    # On computers without a graphics card Blender can quit after ~60 pictures (it runs out of memory maps): carry on
+    # from the last picture for as long as each try adds new ones.
+    done = -1
+    while "RENDERED" not in r.stdout and len(os.listdir(fdir)) > max(done, 0) and (args.twos or args.quality == "lite"):
+        done = len(os.listdir(fdir))
+        for f in sorted(glob.glob(os.path.join(fdir, "*.png")), key=os.path.getmtime)[-1:]:
+            os.remove(f)                      # the last one may be half written
+            done -= 1
+        r = subprocess.run(cmd + ([] if "--resume" in cmd else ["--resume"]), capture_output=True, text=True)
     if "RENDERED" not in r.stdout:
         print(r.stdout[-4000:])
         print(r.stderr[-4000:])
