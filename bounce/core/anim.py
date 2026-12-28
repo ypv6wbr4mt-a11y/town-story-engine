@@ -676,13 +676,21 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["bug"] = round(g, 4)
+                if getattr(a, "scar_keys", None):                     # visible scars 0..12 (plan_story scar/heal)
+                    n = 0
+                    for (t0, val) in sorted(a.scar_keys):
+                        if t >= t0:
+                            n = val
+                    fr["actors"][a.name]["scar"] = n
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}
         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
                     actors={a.name: a.avatar for a in self.actors},
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
-                    held={a.name: a.held for a in self.actors if getattr(a, "held", None)})
+                    held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
+                    timers={a.name: a.timers for a in self.actors if getattr(a, "timers", None)},
+                    texts=getattr(self, "texts", []))
 
     def collisions(self, fps=12, shrink=0.35, min_overlap=0.25, skip_extras=True):
         """Body-overlap check: pairs of visible actors whose posed boxes (shrunk by `shrink` studs) overlap by more

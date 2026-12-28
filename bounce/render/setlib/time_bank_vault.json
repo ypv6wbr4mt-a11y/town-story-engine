@@ -1,0 +1,9 @@
+{
+  "use": "inside the Time Bank: the vault hall, the open round vault door, the empty vault, at night",
+  "look": "neon_room",
+  "surface": "tile",
+  "ambience": null,
+  "stage": [-10, -9, 10, 7],
+  "lanes": [],
+  "spots": []
+}
