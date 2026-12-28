@@ -75,7 +75,7 @@ def ground_mat(name="moon_dust", c1="#a9abb3", c2="#85888f"):
 
 def _h(x, y, craters, flat, bumps):
     z = 0.0
-    r = math.hypot(x, y)
+    r = math.hypot(x, max(0.0, y - 75) if y > 0 else y)          # flat runway toward the camera (+y)
     k = min(1.0, max(0.0, (r - flat) / 30.0))
     for (a, b, c, d) in bumps:
         z += d * math.sin(x * a + c) * math.cos(y * b - c)
@@ -95,6 +95,8 @@ def ground(flat=30.0, craters=(), size=420.0, n=150, seed=4, amp=1.0):
     cr = list(craters)
     for _ in range(60):
         a, d, r = rng.uniform(0, 6.28), rng.uniform(flat + 14, size * .9), rng.uniform(3, 15)
+        if math.sin(a) * d > -5 and abs(math.cos(a) * d) < 50 + r and math.sin(a) * d < 95 + r:
+            continue                                                # none where the camera stands
         cr.append((math.cos(a) * d, math.sin(a) * d, r, r * .28))
     # finer cells near the middle: x = s * |u|^1.5
     ax = [math.copysign(abs(u) ** 1.6 * size, u) for u in [(-1 + 2 * i / n) for i in range(n + 1)]]
@@ -111,7 +113,7 @@ def ground(flat=30.0, craters=(), size=420.0, n=150, seed=4, amp=1.0):
     for _ in range(170):
         a, d = rng.uniform(0, 6.28), rng.uniform(flat * .75, flat + 150)
         x, y, s = math.cos(a) * d, math.sin(a) * d, rng.choice((.5, .8, 1.2, 2.2, 3.4)) * rng.uniform(.7, 1.2)
-        if (abs(x) < 11 and y > -90) or (8 < x < 30 and -20 < y < 14):      # keep the race lane and the airlock clear
+        if (abs(x) < 11 and y > -90) or (8 < x < 30 and -20 < y < 14) or (abs(x) < 40 and 4 < y < 95):      # keep the race lane and the airlock clear
             continue
         if d < flat + 8:
             s = min(s, .8)

@@ -56,15 +56,15 @@ def build(rng, lk):
         for x in (-9.3, 9.3):
             B.box((x, -25.9, 15), (3.6, .2, 14), MK.m("hall_flag", "#5b35c9", .8))
             B.cone((x, -25.7, 17), 0, 0, 0, white, 3)
-            K.text("12", (x, -25.7, 17), 2.6, "#ffffff", extrude=.03)
-        MK.sign("DOME TWELVE", (0, -25.6, 21), 2.1, MK.CYAN, lit=on)
+            K.text(lk.get("number", "12"), (x, -25.7, 17), 2.6, "#ffffff", extrude=.03)
+        MK.sign(lk.get("title", "DOME TWELVE"), (0, -25.6, 21), 2.1, MK.CYAN, lit=on)
     B.build()
     W.build(shadows=False)
-    for (x, y) in ((-13, -14), (13, -14), (-24, 9), (24, 9), (-40, 8), (40, 8), (-14, -28.5), (14.5, -28.5)):
+    for (x, y) in ((-13, -14), (13, -14), (-52, 8), (52, 8), (-46, -11), (46, -11), (-14, -28.5), (14.5, -28.5)):
         T = Batch("dome_tree")
         MK.tree(T, x, y, 1.05, rng)
         S.occluder(T.build())
-    for (x, y) in ((-19, -11), (19, -11), (-30, 11), (30, 11)):
+    for (x, y) in ((-19, -11), (19, -11), (-43, 11), (43, 11)):
         P = Batch("dome_lamp")
         P.box((x, y, 4), (.35, .35, 8), grey)
         P.box((x, y, 8.3), (1.3, 1.3, .7), MK.em("dome_lamp", "#fff2cf", 5) if on else grey)

@@ -102,6 +102,9 @@ PROPS = {
     # the 24-hour Moon race (2026-12-28)
     "rover_blue":   dict(size=(6.4, 10.5, 5.6)),
     "rover_dark":   dict(size=(6.4, 10.5, 5.6)),
+    "rover_blue_parked": dict(size=(6.4, 10.5, 5.6)),
+    "rover_dark_parked": dict(size=(6.4, 10.5, 5.6)),
+    "kai_helmet_side": dict(size=(2.0, 2.0, 1.95), hand=True, grip=(-0.1, 0.85, -2.35), hold_rot=(0.0, 0.0, 0.0)),
     "rover_gold":   dict(size=(6.4, 10.5, 5.6)),
     "rover_red":    dict(size=(6.4, 10.5, 5.6)),
     "rover_wheel":  dict(size=(1.3, 2.3, 2.3)),

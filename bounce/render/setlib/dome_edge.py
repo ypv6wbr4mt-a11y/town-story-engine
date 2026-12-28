@@ -46,5 +46,5 @@ def build(rng, lk):
     S.point((0, -4, 7), "#9fd8ff", 500, 2)
     C, W = Batch("de_city"), Batch("de_citywin")                          # the city behind the camera
     for i in range(9):
-        MK.tower(C, W, -72 + i * 18, 60 + (i % 2) * 8, 14, 12, 26 + (i * 31) % 34, rng, faces=("-y",), lit=True, share=.45)
+        MK.tower(C, W, -72 + i * 18, 150 + (i % 2) * 8, 14, 12, 26 + (i * 31) % 34, rng, faces=("-y",), lit=True, share=.45)
     C.build(); W.build(shadows=False)

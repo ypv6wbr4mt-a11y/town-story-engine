@@ -120,6 +120,7 @@ LOOKS["dome"] = dict(          # inside a dome city: bright lamps, black space b
 LOOKS["dome_night"] = dict(LOOKS["dome"], exposure=0.05,           # the same city with the lamps low (or no power)
     sun=dict(energy=1.5, elev=40.0, az=30.0, color="#aebcff", angle=3.0),
     ambient=dict(color="#5f74c8", strength=0.55), bloom=0.75, bloom_threshold=0.78)
+LOOKS["moon_hall"] = dict(LOOKS["hall"], night=True, sky=_SPACE)          # rooms on the Moon: space outside, not blue sky
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

@@ -912,6 +912,9 @@ def _rover(k, main, trim, glow="#4fe3ff", crew=("#eef2f7", "#eef2f7"), number="1
         k.cyl(0.55, 1.4, (sx * 0.95, -4.6, 2.2), "#4b5668", rot=(90, 0, 0), sides=16, bevel=0.08)
         k.cyl(0.4, 0.2, (sx * 0.95, -5.3, 2.2), glow, rot=(90, 0, 0), sides=16, emit=5.0, bevel=0.0)
         x = sx * 0.85                                                                             # two drivers
+        if not crew:
+            k.box((1.2, 0.9, 1.6), (x, -0.5, 3.1), "#1f2633", bevel=0.15)                         # empty seats
+            continue
         k.box((1.1, 0.7, 1.2), (x, 0.1, 2.9), crew[(sx + 1) // 2], bevel=0.08)
         k.box((0.72, 0.7, 0.72), (x, 0.15, 3.85), "#e8b48a", bevel=0.16)
         k.box((0.8, 0.8, 0.3), (x, 0.1, 4.25), ("#e9cf8f", "#20242e")[(sx + 1) // 2], bevel=0.12)
@@ -923,6 +926,12 @@ def _rover(k, main, trim, glow="#4fe3ff", crew=("#eef2f7", "#eef2f7"), number="1
     b.data.materials.clear()
     b.data.materials.append(MK.glass("rover_glass", "#d8f6ff", 0.05, 0.42, 1.0))
     b.visible_shadow = False
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(b.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.12], context="VERTS")             # a dome, not a ball
+    bm.to_mesh(b.data)
+    bm.free()
     k.torus(1.0, 0.09, (0, 0.1, 2.52), "#aeb9ca").scale = (2.02, 2.32, 1.6)
     k.cyl(0.05, 2.2, (-1.5, -3.0, 4.6), "#cbd5e1", sides=8, bevel=0.0)
     k.sphere(0.17, (-1.5, -3.0, 5.75), "#ff3b4e", emit=5.0)
@@ -943,6 +952,19 @@ def rover_dark(k):
     _rover(k, "#2a3347", "#7df9ff", glow="#7df9ff", crew=("#293247", "#eef2f7"), worn=True)
 
 
+def rover_blue_parked(k):
+    _rover(k, "#2f6fed", "#ffd23f", crew=None)
+
+
+def rover_dark_parked(k):
+    _rover(k, "#2a3347", "#7df9ff", glow="#7df9ff", crew=None, worn=True)
+
+
+def kai_helmet_side(k):
+    """The same helmet carried at the hip."""
+    kai_helmet(k)
+
+
 def rover_gold(k):
     _rover(k, "#f0b323", "#fff3c4", glow="#ff9d2e", crew=("#3a2a10", "#3a2a10"))
 
@@ -952,11 +974,11 @@ def rover_red(k):
 
 
 def rover_wheel(k):
-    """One loose rover wheel, lying on its tread (axis = x). Rolls with the path pitch."""
-    k.cyl(1.15, 1.1, (0, 0, 1.15), "#1f2633", rot=(0, 90, 0), sides=22, rough=0.85, bevel=0.12)
-    k.cyl(0.62, 1.2, (0, 0, 1.15), "#ffd23f", rot=(0, 90, 0), sides=14, rough=0.4, bevel=0.05)
+    """One loose rover wheel, origin in its MIDDLE (put it at z 1.15). Rolls with the path pitch."""
+    k.cyl(1.15, 1.1, (0, 0, 0), "#1f2633", rot=(0, 90, 0), sides=22, rough=0.85, bevel=0.12)
+    k.cyl(0.62, 1.2, (0, 0, 0), "#ffd23f", rot=(0, 90, 0), sides=14, rough=0.4, bevel=0.05)
     for a in range(0, 360, 45):
-        k.box((1.16, 0.34, 0.2), (0, 1.12 * math.cos(math.radians(a)), 1.15 + 1.12 * math.sin(math.radians(a))), "#323c4e",
+        k.box((1.16, 0.34, 0.2), (0, 1.12 * math.cos(math.radians(a)), 1.12 * math.sin(math.radians(a))), "#323c4e",
               rot=(a + 90, 0, 0), rough=0.9, bevel=0.03)
 
 
@@ -1107,7 +1129,7 @@ def hover_pod_white(k):
     hover_pod(k, "#f1f5fb")
 
 
-MOON = ("rover_blue rover_dark rover_gold rover_red rover_wheel dome_city dome_city_dark air_fan spanner kai_helmet torch suitcase "
+MOON = ("rover_blue_parked rover_dark_parked kai_helmet_side rover_blue rover_dark rover_gold rover_red rover_wheel dome_city dome_city_dark air_fan spanner kai_helmet torch suitcase "
         "sofa sofa_blue steve holo_map hover_pod hover_pod_teal hover_pod_white").split()
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (

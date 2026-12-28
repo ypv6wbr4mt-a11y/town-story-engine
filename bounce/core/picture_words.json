@@ -1006,6 +1006,7 @@
     "prop:finish_ribbon",
     "prop:rover_blue",
     "prop:rover_dark",
+    "prop:rover_dark_parked",
     "sign:race"
    ]
   },
@@ -1230,7 +1231,8 @@
    ],
    "need": [
     "helmet",
-    "held:kai_helmet"
+    "held:kai_helmet",
+    "held:kai_helmet_side"
    ]
   },
   {

@@ -566,6 +566,10 @@ def build_beat(plan, i):
             actors[name].helmet = st
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
+    for name, a_ in actors.items():                    # everyone has a face from the very first frame (was: one frame
+        fs = sorted((at(d.get("at", 0.0)), d.get("face")) for d in b.get("do", [])   # of the default smile per cut)
+                    if d.get("who") == name and d.get("face") and d.get("face") != "talk")
+        a_.face(0.0, fs[0][1] if fs and fs[0][0] < 0.35 else "happy")
     busy, falls, walkers, reactions = set(), [], [], []
     for d in b.get("do", []):
         verb = d["do"]
@@ -726,6 +730,8 @@ def build_beat(plan, i):
             else:
                 lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                 lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
+            if d.get("already"):                     # "already": true = lay there before the cut
+                t = t - 1.5
             done = U.lie(a, t, lx, ly, lz, lyaw, dur=float(d.get("dur", 0.45)),
                          face="sleep" if verb == "sleep" else d.get("face"))
             if verb == "sleep":

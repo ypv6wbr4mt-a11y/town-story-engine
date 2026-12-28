@@ -75,16 +75,16 @@ def rover(kind, name, path):
 # =================================================================== SCENE 1: the city that can't lose
 # HOOK: the rover is already flying over the crater, straight at us, the glass city behind it
 t = "In this universe, everyone lives on the Moon."
-p = hop_path(-0.45, 1.15, -1.5, -50, 0.4, -9, 8.5, 0) + drive(1.2, 1.9, 0.4, -7.5, 2.5, 13, 0, n=6)
-p2 = hop_path(0.7, 2.1, -7, -52, -6.5, -14, 7.5, 0) + drive(2.15, 3.0, -6.5, -12, -7, 12, 0, n=6)
-clean = lambda q: [k for k in q if k[0] >= 0] if q[0][0] >= 0 else [[0.0] + min(q, key=lambda k: abs(k[0]))[1:]] + [k for k in q if k[0] > 0.05]
+p = hop_path(-0.45, 1.15, -1.5, -50, 0.4, -9, 8.5, 0) + drive(1.2, 1.7, 0.4, -7.5, 3.5, -1, -12, n=6)
+p2 = hop_path(0.7, 2.1, -7, -52, -6.5, -14, 7.5, 0) + drive(2.15, 3.0, -6.5, -12, -7, -4, 0, n=6)
+clean = lambda q: [[0.0] + q[0][1:]] * (q[0][0] > 0) + [k for k in q if k[0] >= 0] if q[0][0] >= 0 else [[0.0] + min(q, key=lambda k: abs(k[0]))[1:]] + [k for k in q if k[0] > 0.05]
 beat(t, set="moon_surface", look={"domes": False}, place={},
      props=[rover("blue", "racing rover", clean(p)), rover("red", "red rover", clean(p2)),
             {"prop": "dome_city", "name": "moon city", "pos": [6, -170, -2], "scale": 1.35}],
      frames=[box("landing", 0, -13, 0, 9, 4, 9), box("crater", -3, -33, 0, 18, 6, 17)],
      sfx=[["whoosh", 0.0, 0.7], ["engine", 0.0, 0.6], ["thud", 1.12, 0.9], ["engine", 1.0, 0.5]],
      shots=[shot(0, "prop:landing", 0.42, "ground", 0, world_az=True, amount=0.12, kick=1.13),
-            shot(1.42, "prop:crater", "wide", "ground", 38, world_az=True, amount=0.12)])
+            shot(1.3, "prop:crater", 0.5, "ground", 38, world_az=True, amount=0.12)])
 
 t = "There are 12 enormous cities,"
 beat(t, set="moon_surface", look={"domes": False}, place={},
@@ -103,7 +103,7 @@ beat(t, set="dome_city", place={"mum": [-5, 2, 10], "lily": [0, 1, 0], "gran": [
 t = "and one competition that decides which city gets to survive in luxury."
 rows = [("blue", -5.8, 0.0, 6.2), ("gold", 1.6, 0.18, 8.0), ("red", 8.6, 0.34, 6.8)]
 beat(t, set="moon_surface", place={},
-     props=[rover(c, c + " rover", clean(hop_path(0.05 + d, 2.0 + d, x, -54, x, -13, h, 0) + drive(2.05 + d, 3.6 + d, x, -11, x * 1.15, 30, 0, n=8)))
+     props=[rover(c, c + " rover", clean(hop_path(0.05 + d, 2.0 + d, x, -54, x, -13, h, 0) + drive(2.05 + d, 3.6 + d, x, -11, x * 1.1, 0, 0, n=8)))
             for c, x, d, h in rows],
      frames=[box("race", 1.4, -20, 0, 20, 8, 14)],
      sfx=[["engine", 0.0, 0.6], ["engine", 1.0, 0.6], ["thud", 2.02, 0.7], ["thud", 2.2, 0.6], ["thud", 2.36, 0.6]],
@@ -137,10 +137,10 @@ beat(t, set="moon_surface", place={"jax_s": [0, 0, 0]},
 
 t = "So every city is built under a giant glass dome."
 beat(t, set="moon_surface", look={"domes": False}, place={},
-     props=[{"prop": "dome_city", "name": "glass dome", "pos": [0, -84, -2]}],
-     frames=[box("dome top", 0, -84, 4, 70, 60, 40)],
+     props=[{"prop": "dome_city", "name": "glass dome", "pos": [0, -84, 0.6]}],
+     frames=[box("dome top", 0, -84, 0, 48, 60, 44)],
      sfx=[["sparkle", W(t, "glass"), 0.35]],
-     shots=[shot(0, "prop:dome top", "wide", "chest", -26, world_az=True, amount=0.22)])
+     shots=[shot(0, "prop:dome top", 0.55, "chest", -26, world_az=True, amount=0.22)])
 
 t = "Inside, you can breathe."
 beat(t, set="dome_city", place={"boy": [-3.4, 3, 0], "dad": [0.2, 1.6, 0], "mum": [4, 2.6, 0]},
@@ -160,26 +160,26 @@ beat(t, set="dome_city", place={"lily": [-25, -4.5, -20], "theo": [-34, -5, 20],
             shot(W(t, "shopping", off=-0.05), "prop:mall", "wide", "chest", -12, world_az=True, amount=0.15)])
 
 t = "and football stadiums."
-beat(t, set="moon_stadium", place={"theo": [-2, 0, 160], "dex": [5, -4, 150]},
-     do=[do("theo", "run", 0, to=[-0.6, -6]), do("dex", "wave", 0.1)],
-     props=[{"prop": "soccer_ball", "name": "ball", "pos": [0, -8, 0]}], frames=[box("stadium", 0, -24, 0, 44, 6, 40)],
+beat(t, set="moon_stadium", place={"theo": [-2, -9, 160], "dex": [5, -12, 20]},
+     do=[do("theo", "run", 0, to=[-1.4, -14]), do("dex", "wave", 0.1)],
+     props=[{"prop": "soccer_ball", "name": "ball", "pos": [0, -16, 0]}], frames=[box("stadium", 0, -22, 0, 26, 4, 20)],
      sfx=[["cheer", 0.0, 0.5, 1.4]],
-     shots=[shot(0, "prop:stadium", "wide", "chest", 0, world_az=True, amount=0.2)])
+     shots=[shot(0, "prop:stadium", 0.62, "chest", 0, world_az=True, amount=0.2)])
 
 t = "Although with Moon gravity, a goal kick comes down after half-time."
 kick = W(t, "gravity", off=-0.15)
-ball = [[0, 0.9, 1.6, 0, 0, 0], [kick, 0.9, 1.6, 0, 0, 0]] + [["w3%+g" % (-0.15 + 0.3 * i), 0.9 + 0.2 * i, 1.6 - 0.5 * i, 40 * i, 1.0 + 25 * (1 - math.exp(-0.16 * i)), -60 * i] for i in range(1, 19)]
+ball = [[0, 0.5, 1.3, 0, 0, 0], [kick, 0.5, 1.3, 0, 0, 0]] + [["w3%+g" % (-0.15 + 0.3 * i), 0.5 + 0.2 * i, 1.3 - 0.45 * i, 40 * i, 1.0 + 25 * (1 - math.exp(-0.16 * i)), -60 * i] for i in range(1, 19)]
 beat(t, set="moon_stadium", place={"theo": [0, -1.2, 0], "dex": [-5.5, -5.4, 0], "milo": [6, -5, 0]},
      do=[do("theo", "pose", W(t, "with"), pose={"rleg.swing": -45, "torso.pitch": 8}, keep=True),
          do("theo", "pose", kick, pose={"rleg.swing": 82, "torso.pitch": -14, "larm.swing": 60}, face="grin", hold=0.35),
          do("theo", "pose", W(t, "kick"), pose={"head.nod": -34, "torso.pitch": -8, "rarm.swing": 150, "rarm.raise": -10}, face="neutral", keep=True),
          do("dex", "pose", W(t, "goal"), pose={"head.nod": -34, "torso.pitch": -8}, face="shock", keep=True),
          do("milo", "pose", W(t, "goal", off=0.1), pose={"head.nod": -34, "torso.pitch": -8}, face="shock", keep=True)],
-     props=[{"prop": "soccer_ball", "name": "ball", "pos": [0.9, 1.6, 0], "path": ball}],
+     props=[{"prop": "soccer_ball", "name": "ball", "pos": [0.5, 1.3, 0], "path": ball}],
      signs=[{"text": "HALF-TIME", "pos": [0, -7, 10.6], "color": AMBER, "show": W(t, "half-time"), "size": 1.1}],
-     frames=[box("sky ball", 1.6, -2, 0, 14, 3, 17)],
+     frames=[box("sky ball", 1.0, -2, 0, 13, 3, 20)],
      sfx=[["thud", kick, 0.7], ["rise", kick, 0.45], ["cheer", W(t, "half-time"), 0.35, 1.5]],
-     shots=[shot(0, "theo", "medium", "ground", 25, amount=0.12), shot(W(t, "goal", off=-0.05), "prop:sky ball", "wide", "ground", 0, world_az=True, move="pull", amount=0.12),
+     shots=[shot(0, "theo", "medium", "ground", 6, amount=0.12), shot(W(t, "goal", off=-0.05), "prop:sky ball", 0.6, "ground", 0, world_az=True, move="pull", amount=0.12),
             shot(W(t, "half-time", off=-0.1), ["dex", "theo", "milo"], "wide", "ground", 0, world_az=True, move="pull", amount=0.2)])
 
 t = "But step outside, and you need a helmet and a tank."
@@ -205,14 +205,14 @@ beat(t, set="fan_hall", place={"doc": [-3.5, -1, 170]},
      do=[do("doc", "walk", 0, to=[-3.5, -3.5]), do("doc", "turn", 0.9, yaw=20)],
      props=[{"prop": "air_fan", "name": "fans", "pos": [x, y, 0], "spin": [[0, 420]]} for x, y in FANS],
      frames=[box("fan wall", 0, -13, 0, 17, 2, 14)], sfx=[["engine", 0.0, 0.3], ["engine", 0.9, 0.3]],
-     shots=[shot(0, "prop:fan wall", "wide", "chest", 14, world_az=True, amount=0.2)])
+     shots=[shot(0, "prop:fan wall", 0.62, "chest", 14, world_az=True, amount=0.2)])
 
 t = "The fans need electricity."
 beat(t, set="fan_hall", place={"doc": [6.6, -4.5, -15]},
      do=[do("doc", "look", 0.1, turn=30, nod=-10), do("doc", "face", W(t, "electricity"), face="worried"), do("doc", "shock", W(t, "electricity", off=0.35))],
      props=[{"prop": "air_fan", "name": "fans", "pos": [x, y, 0], "spin": [[0, 420], [W(t, "need"), 420], [W(t, "electricity", off=0.6), 40]]} for x, y in FANS],
      frames=[box("one fan", 0, -13, 0, 12, 2, 13)], sfx=[["powerdown", W(t, "electricity"), 0.6]],
-     shots=[shot(0, "prop:one fan", "wide", "ground", -14, world_az=True, amount=0.2)])
+     shots=[shot(0, "prop:one fan", 0.66, "ground", -14, world_az=True, amount=0.2)])
 
 t = "So when a city loses the race, everyone has to pack up and leave."
 fam = [("dad", -2.6, -5, 0), ("mum", 1.4, -6, 0), ("lily", 5.0, -7.4, 0), ("gran", -6.6, -7.6, 0), ("teach", -0.6, -10.2, 0)]
@@ -233,8 +233,8 @@ beat(t, set="moon_surface", look={"domes": False}, place={"gran": [-1.9, 0, 0], 
 t = "A whole city slept on other people's sofas."
 sl = [("dad", -4.2, 3), ("lily", 4.2, 3), ("mum", -4.2, -3), ("teach", 4.2, -3), ("doc", -4.2, -9), ("zoe", 4.2, -9)]
 beat(t, set="dome_city", look="dome_night", place=dict({w: [x, y, 0] for w, x, y in sl}, gran=[9.8, 5.4, 35]),
-     do=[do(w, "sleep", 0, x=x + 1.4, y=y + 0.1, z=1.75, yaw=90, dur=0.05) for w, x, y in sl]
-        + [do("gran", "hold", 0, item="mug"), do("gran", "face", 0, face="angry"), do("gran", "look", W(t, "other"), turn=-40), do("gran", "nod", W(t, "sofas"))],
+     do=[do(w, "sleep", 0, x=x + 1.4, y=y + 0.1, z=1.75, yaw=90, already=True) for w, x, y in sl]
+        + [do("gran", "hold", 0, item="mug"), do("gran", "face", 0, face="angry"), do("gran", "look", W(t, "other"), turn=-22), do("gran", "nod", W(t, "sofas"))],
      props=[{"prop": "sofa" if i % 3 else "sofa_blue", "name": "sofas", "pos": [x, y, 0], "yaw": 0} for i, (w, x, y) in enumerate(sl)],
      frames=[box("all sofas", 0, -2, 0, 17, 12, 4)],
      sfx=[["whoosh", 0.0, 0.4], ["cloth", 0.2, 0.5]],
@@ -248,7 +248,7 @@ beat(t, set="dome_city", place=dict({w: [x, y, 180] for w, x, y in crowd}, mayor
         + [do(w, "pose", W(t, "tomorrow", off=0.35 + 0.03 * i), pose="both_arms_up", keep=True) for i, (w, *_) in enumerate(crowd)]
         + [do(w, "hop", W(t, "tomorrow", off=0.55 + 0.11 * i)) for i, (w, *_) in enumerate(crowd)],
      frames=[box("cheering crowd", 0, 7, 0, 13, 7, 7)],
-     signs=[{"text": "MOON RACE", "pos": [0, -19.6, 17.2], "color": AMBER, "show": W(t, "moon"), "size": 0.9}],
+     signs=[{"text": "MOON RACE", "pos": [0, -19.2, 9.75], "color": AMBER, "show": 0.0, "size": 0.6}],
      confetti=[{"at": W(t, "tomorrow", off=0.3), "area": [-10, -4, 10, 14], "z": 15, "n": 170, "dur": 2.6}],
      sfx=[["ding", 0.0, 0.3], ["cheer", W(t, "tomorrow", off=0.25), 0.7, 2.0]], life=[0, 0],
      shots=[shot(0, "mayor", "medium", "chest", 0, amount=0.15), shot(W(t, "moon", off=-0.05), "mayor", "close", "chest", 12, amount=0.12),
@@ -275,7 +275,7 @@ beat(t, set="moon_surface", place={},
      props=[{"prop": "finish_ribbon", "name": "finish", "pos": [-3.8, -9, 0], "scale": 2.0},
             rover("blue", "blue rover", drive(0, 1.5, -4.4, -52, -4.2, -7, 0) + drive(1.55, 3.4, -4.2, -5, -6, 22, 0, n=8)),
             rover("red", "red rover", drive(0, 2.3, 5.5, -74, -0.5, -8, 5) + drive(2.35, 3.6, -0.5, -7, 2, 16, 0, n=6))],
-     signs=[{"text": "+4 SEC", "pos": [-1, -7, 13], "color": AMBER, "show": W(t, "four"), "size": 1.2}],
+     signs=[{"text": "+4 SEC", "pos": [-1, -7, 13], "color": AMBER, "show": W(t, "four"), "size": 2.2}],
      frames=[box("finish line", -3.8, -9, 0, 17, 3, 12)], sfx=[["engine", 0.0, 0.6], ["cheer", 1.2, 0.35, 1.4], ["engine", 1.3, 0.5]],
      shots=[shot(0, "prop:finish line", "wide", "ground", 0, world_az=True, amount=0.12), shot(W(t, "place", off=0.0), "prop:finish line", "wide", "chest", 26, world_az=True, amount=0.12)])
 
@@ -289,20 +289,20 @@ beat(t, set="fan_hall", look={"power": "off"}, place={"mayor": [-2, -3, -10], "d
 t = "If they come last, Dome Twelve goes dark for good."
 beat(t, set="moon_surface", look={"domes": False}, place={},
      props=[{"prop": "dome_city", "name": "home city", "pos": [0, -86, -2], "hide": W(t, "dark")}, {"prop": "dome_city_dark", "name": "home dark", "pos": [0, -86, -2], "show": W(t, "dark")}],
-     signs=[{"text": "DOME 12", "pos": [0, -30, 27], "color": CYAN, "show": W(t, "dome", off=-0.05), "size": 2.6, "hide": W(t, "dark")}],
+     signs=[{"text": "DOME 12", "pos": [0, -36, 40], "color": CYAN, "show": W(t, "dome", off=-0.05), "size": 5.5, "hide": W(t, "dark")}],
      frames=[box("whole city", 0, -86, -2, 84, 60, 44)], sfx=[["powerdown", W(t, "dark"), 0.9]],
      shots=[shot(0, "prop:whole city", "wide", "chest", 14, world_az=True, amount=0.1), shot(W(t, "twelve", off=0.25), "prop:whole city", "wide", "chest", 0, world_az=True, move="pull", amount=0.1)])
 
 # =================================================================== SCENE 2: the team
-R1 = {"prop": "rover_blue", "name": "vehicle", "pos": [-12, -7.5, 0], "yaw": -18}
-R2 = {"prop": "rover_dark", "name": "dark rover", "pos": [12, -7.5, 0], "yaw": 18}
+R1 = {"prop": "rover_blue_parked", "name": "vehicle", "pos": [-12, -7.5, 0], "yaw": -18}
+R2 = {"prop": "rover_dark_parked", "name": "dark rover", "pos": [12, -7.5, 0], "yaw": 18}
 t = "Their only hope was four teenagers."
 hero = [("jax_s", -2.0, 0), ("mia_s", 2.0, 0), ("zane_s", -5.8, -1.6), ("kai_s", 5.8, -1.6)]
-beat(t, set="moon_surface", look={"domes": False}, lead=0.35, place={w: [x, y - 9, 0] for w, x, y in hero},
+beat(t, set="moon_surface", look={"domes": False}, lead=0.35, place={w: [x, y - 6, 0] for w, x, y in hero},
      props=[{"prop": "dome_city", "name": "home", "pos": [0, -105, -2]}],
      do=[do(w, "walk", 0, to=[x, y + 1], stop=False) for w, x, y in hero] + [do(w, "face", 0, face="smug") for w, *_ in hero],
      sfx=[["whoosh", 0.0, 0.5], ["rise", 0.1, 0.4]],
-     shots=[shot(0, [w for w, *_ in hero], "wide", "ground", 0, world_az=True, move="hold", pose_at=1.4)])
+     shots=[shot(0, [w for w, *_ in hero], "medium", "ground", 0, world_az=True, move="hold", pose_at=1.4)])
 
 t = "Jax, the fastest driver."
 beat(t, set="moon_garage", place={"jax": [-3.2, 0.6, -10]}, props=[R1, R2],
@@ -332,20 +332,20 @@ t = "Technical difficulties!"
 beat(t, set="moon_garage", place={"mia": [4.6, 3.0, 40], "jax": [-1.2, 3.2, -10]}, lead=0.1,
      props=[dict(R1, pos=[-9.5, -7.0, 0]), R2,
             {"prop": "rover_wheel", "name": "wheel", "pos": [-6.6, -4.2, 0], "yaw": -18, "show": W(t, "difficulties", off=0.75),
-             "path": [[W(t, "difficulties", off=0.75), -6.4, -4.0, -24, 1.6, 0], [W(t, "difficulties", off=0.95), -5.8, -2.6, -28, 0, -60],
-                      [W(t, "difficulties", off=1.15), -5.2, -1.2, -34, 0.7, -110], [W(t, "difficulties", off=1.35), -4.4, 0.4, -40, 0, -170],
-                      [W(t, "difficulties", off=2.3), 4.6, 8.0, -52, 0, -640]]}],
+             "path": [[W(t, "difficulties", off=0.75), -6.4, -4.0, -24, 2.75, 0], [W(t, "difficulties", off=0.95), -5.8, -2.6, -28, 1.15, -60],
+                      [W(t, "difficulties", off=1.15), -5.2, -1.2, -34, 1.85, -110], [W(t, "difficulties", off=1.35), -4.4, 0.4, -40, 1.15, -170],
+                      [W(t, "difficulties", off=2.3), 4.6, 8.0, -52, 1.15, -640]]}],
      do=talk("jax", t, "worried") + [do("jax", "pose", 0.05, pose="shrug", keep=True), do("jax", "look", W(t, "difficulties", off=0.95), turn=70),
          do("jax", "face", W(t, "difficulties", off=1.2), face="shock"), do("mia", "pose", W(t, "difficulties", off=1.2), pose="facepalm", face="sad", keep=True)],
      sfx=[["metal_heavy", W(t, "difficulties", off=0.75), 0.8], ["thud", W(t, "difficulties", off=0.95), 0.7], ["boing", W(t, "difficulties", off=1.15), 0.4], ["metal", W(t, "difficulties", off=1.35), 0.5]],
-     frames=[box("wheel scene", -3.2, -1, 0, 14, 8, 8)],
-     shots=[shot(0, "jax", "close", "chest", 6, amount=0.15), shot(W(t, "difficulties", off=0.6), "prop:wheel scene", "wide", "chest", 0, world_az=True, amount=0.12)])
+     frames=[box("wheel scene", -4.6, -1, 0, 12, 6, 7)],
+     shots=[shot(0, "jax", "close", "chest", 6, amount=0.15), shot(W(t, "difficulties", off=0.6), "prop:wheel scene", 0.34, "chest", 0, world_az=True, amount=0.12)])
 
 t = "Zane, the strategist, who had a map of every rock on the Moon."
 MAP = {"prop": "holo_map", "name": "map", "pos": [3.6, 1.6, 0]}
 beat(t, set="moon_garage", place={"zane": [0.0, 1.2, -25]}, props=[R1, R2, MAP], lead=0.12,
-     do=[do("zane", "hop", 0.05), do("zane", "face", 0, face="smug"), do("zane", "pose", W(t, "strategist"), pose="think", hold=0.9),
-         do("zane", "pose", W(t, "map"), pose={"larm.swing": 70, "larm.raise": 62, "head.turn": -12}, face="happy", keep=True)],
+     do=[do("zane", "hop", 0.05), do("zane", "face", 0, face="smug"), do("zane", "pose", W(t, "strategist"), pose="hips", hold=0.9),
+         do("zane", "pose", W(t, "map"), pose={"rarm.swing": 20, "rarm.raise": 74, "larm.swing": 0, "head.turn": 14}, face="happy", keep=True)],
      signs=[{"text": "ZANE", "over": "zane", "color": "#22c55e", "show": 0.15, "size": 1.0, "z": 7.8}], sfx=[["whoosh", 0, 0.5], ["sparkle", W(t, "map"), 0.4]],
      shots=[shot(0, "zane", "medium", "ground", 14, amount=0.15), shot(W(t, "map", off=-0.1), ["zane", "prop:map"], "medium", "chest", 0, world_az=True, amount=0.2)])
 
@@ -358,11 +358,11 @@ beat(t, set="moon_surface", place={"zane_s": [-5.4, 0.6, -20]},
      props=[{"prop": "steve", "name": "steve", "pos": [0.6, 0, 0], "yaw": 0}],
      do=talk("zane_s", t, "happy") + [do("zane_s", "point", W(t, "that"), xy=[0.6, 1.5]), do("zane_s", "wave", W(t, "steve", off=0.1), side="l")],
      sfx=[["ding", W(t, "steve"), 0.5]],
-     shots=[shot(0, ["zane_s", "prop:steve"], "medium", "chest", 0, world_az=True, amount=0.15), shot(W(t, "steve", off=-0.05), "prop:steve", 0.42, "chest", 0, world_az=True, amount=0.12)])
+     shots=[shot(0, ["zane_s", "prop:steve"], "medium", "chest", 0, world_az=True, amount=0.15), shot(W(t, "steve", off=-0.05), "prop:steve", 0.3, "chest", 0, world_az=True, amount=0.12)])
 
 t = "And then there was Kai. He'd arrived three days ago. Nobody knew from where."
 beat(t, set="moon_garage", lead=0.45, look={"exposure": -0.35}, place={"kai": [9.4, -9.6, 40], "zane": [-7.4, 5.6, -120], "jax": [-2.4, 6.2, -150]}, props=[R1],
-     do=[do("kai", "walk", 0.1, to=[2.0, -1.2]), do("kai", "hold", 0, item="kai_helmet", arm="down"), do("kai", "face", 0, face="blank"), do("kai", "turn", W(t, "arrived"), yaw=5),
+     do=[do("kai", "walk", 0.1, to=[2.0, -1.2]), do("kai", "hold", 0, item="kai_helmet_side", arm="down"), do("kai", "face", 0, face="blank"), do("kai", "turn", W(t, "arrived"), yaw=5),
          do("zane", "face", 0, face="sus"), do("jax", "face", 0, face="sus"), do("zane", "turn", W(t, "nobody", off=-0.2), yaw=-25), do("jax", "turn", W(t, "nobody", off=-0.15), yaw=25),
          do("jax", "pose", W(t, "knew"), pose="shrug", keep=True), do("zane", "pose", W(t, "knew", off=0.1), pose="shrug", keep=True)],
      sfx=[["whoosh", 0, 0.4], ["sparkle", W(t, "kai"), 0.4]],
@@ -372,7 +372,7 @@ beat(t, set="moon_garage", lead=0.45, look={"exposure": -0.35}, place={"kai": [9
 team = {"jax": [-5.6, 0.2, -50], "mia": [-3.4, 4.0, -70], "zane": [-7.6, 4.0, -65]}
 t = "I know a shortcut nobody else knows."
 beat(t, set="moon_garage", place={"kai": [2.0, 1.2, 10], "zane": [-3.2, 1.6, -40]}, props=[R1, R2], lead=0.45,
-     do=[do("kai", "hold", 0, item="kai_helmet", arm="down"), do("zane", "face", 0, face="sus")] + talk("kai", t, "smug") + [do("kai", "pose", W(t, "shortcut"), pose={"larm.swing": 96, "larm.twist": 20, "head.tilt": 6}, hold=0.9)],
+     do=[do("kai", "hold", 0, item="kai_helmet_side", arm="down"), do("zane", "face", 0, face="sus")] + talk("kai", t, "smug") + [do("kai", "pose", W(t, "shortcut"), pose={"larm.swing": 40, "larm.raise": 30, "head.tilt": 8}, hold=0.9)],
      shots=[shot(0, "kai", "medium", "chest", -8, amount=0.2), shot(W(t, "shortcut", off=-0.05), "kai", "close", "chest", 10, amount=0.15)])
 
 t = "And why should we trust you?"
@@ -382,7 +382,7 @@ beat(t, set="moon_garage", place={"zane": [-2.6, 2.0, -15], "kai": [3.4, 2.4, 40
 
 t = "Because I've already won this race."
 beat(t, set="moon_garage", place={"kai": [2.0, 1.6, 0]}, props=[R1, R2], lead=0.35,
-     do=[do("kai", "hold", 0, item="kai_helmet", arm="down")] + talk("kai", t, "smug") + [do("kai", "look", 0.05, turn=-10, nod=8), do("kai", "look", W(t, "already"), turn=0, nod=-3)],
+     do=[do("kai", "hold", 0, item="kai_helmet_side", arm="down")] + talk("kai", t, "smug") + [do("kai", "look", 0.05, turn=-10, nod=8), do("kai", "look", W(t, "already"), turn=0, nod=-3)],
      sfx=[["rise", 0.0, 0.3]],
      shots=[shot(0, "kai", "close", "chest", 6, amount=0.45), shot(W(t, "won", off=-0.05), "kai", "xclose", "chest", 0, amount=0.12)])
 
@@ -397,20 +397,21 @@ beat("", dur=1.95, after=0.2, set="moon_garage", place={"jax": [-3.6, 1.0, 0], "
 
 t = "I've got a list of every winner ever. You're not on it."
 beat(t, set="moon_garage", place={"zane": [-2.4, 1.8, -12], "kai": [3.6, 1.8, 30]}, props=[R1, R2], lead=0.12,
-     do=[do("zane", "hold", 0, item="homework")] + talk("zane", t, "sus") + [do("zane", "look", W(t, "list"), nod=14), do("zane", "look", W(t, "you're"), turn=-28), do("kai", "hold", 0, item="kai_helmet", arm="down"), do("kai", "face", 0, face="smug")],
+     do=[do("zane", "hold", 0, item="homework")] + talk("zane", t, "sus") + [do("zane", "look", W(t, "list"), nod=10), do("zane", "look", W(t, "you're"), turn=-28), do("kai", "hold", 0, item="kai_helmet_side", arm="down"), do("kai", "face", 0, face="smug")],
+     signs=[{"text": "ALL WINNERS", "over": "zane", "color": AMBER, "show": W(t, "list"), "hide": W(t, "you're", off=-0.05), "size": 0.42, "z": 7.0}],
      sfx=[["cloth", 0.05, 0.6], ["ui_error", W(t, "not"), 0.35]],
      shots=[shot(0, "zane", "medium", "chest", 8, amount=0.15), shot(W(t, "you're", off=-0.05), ["zane", "kai"], "medium", "chest", 0, world_az=True, amount=0.12)])
 
 t = "Then you need an older list."
 beat(t, set="moon_garage", place={"kai": [2.0, 1.6, 0]}, props=[R1, R2], lead=0.2,
-     do=[do("kai", "hold", 0, item="kai_helmet", arm="down")] + talk("kai", t, "smug") + [do("kai", "look", W(t, "older"), turn=14)],
+     do=[do("kai", "hold", 0, item="kai_helmet_side", arm="down")] + talk("kai", t, "smug") + [do("kai", "look", W(t, "older"), turn=14)],
      shots=[shot(0, "kai", "close", "chest", -8, amount=0.2)])
 
 t = "This isn't from any dome I know. Where did you get it?"
 beat(t, set="moon_garage", not_shown={"dome": "she only mentions other domes; the strange helmet is the picture"}, place={"mia": [-1.8, 2.0, -15], "kai": [3.0, 1.4, 35]}, props=[R1, R2], lead=0.55,
-     do=[do("mia", "hold", 0, item="kai_helmet")] + talk("mia", t, "worried") + [do("mia", "look", 0, nod=14), do("mia", "look", W(t, "where"), turn=-35), do("kai", "face", 0, face="blank")],
+     do=[do("mia", "hold", 0, item="kai_helmet_side", arm="down"), do("mia", "pose", 0.03, pose={"rarm.swing": 34, "rarm.raise": 6}, keep=True)] + talk("mia", t, "worried") + [do("mia", "look", 0, nod=14), do("mia", "look", W(t, "where"), turn=-35), do("kai", "face", 0, face="blank")],
      sfx=[["sparkle", 0.1, 0.45]],
-     shots=[shot(0, "mia", "medium", "chest", -14, amount=0.25), shot(W(t, "from", off=0.1), "mia", "close", "chest", 6, amount=0.15),
+     shots=[shot(0, "mia", "medium", "chest", 4, amount=0.25), shot(W(t, "from", off=0.1), "mia", 0.72, "chest", 10, amount=0.15),
             shot(W(t, "where", off=-0.05), ["mia", "kai"], "medium", "chest", 0, world_az=True, amount=0.12)])
 
 t = "It was first prize."
@@ -418,24 +419,25 @@ beat(t, set="moon_garage", place={"kai": [2.0, 1.6, 5]}, props=[R1, R2], lead=0.
      do=talk("kai", t, "smug"), shots=[shot(0, "kai", "close", "chest", 0, amount=0.35)])
 
 t = "Nobody trusted him. But the race needs four drivers, and they only had three."
-beat(t, set="moon_garage", place={"jax": [-7.0, 1.0, -10], "zane": [-2.4, 1.4, -4], "mia": [2.2, 1.0, 4], "kai": [7.6, -0.6, 10]}, props=[R1, R2], lead=0.35,
-     do=[do("jax", "pose", 0, pose="arms_crossed", face="sus", keep=True), do("zane", "pose", 0.05, pose="arms_crossed", face="sus", keep=True), do("mia", "pose", 0.1, pose="hips", face="sus", keep=True),
-         do("kai", "face", 0, face="blank"), do("kai", "hold", 0, item="kai_helmet", arm="down"), do("jax", "look", 0.2, turn=-40), do("zane", "look", 0.25, turn=-40), do("mia", "look", 0.3, turn=-45),
-         do("kai", "walk", W(t, "four", off=-0.2), to=[6.9, 1.4]), do("kai", "turn", W(t, "drivers", off=0.3), yaw=5), do("kai", "face", W(t, "only"), face="smug")]
-        + [do(w, "face", W(t, "only"), face="worried") for w in ("jax", "zane", "mia")],
-     signs=[{"text": n, "over": w, "color": CYAN if w != "kai" else AMBER, "show": W(t, "four", off=0.12 * i), "size": 0.9, "z": 7.2, "sfx": "ui_pop"} for i, (w, n) in enumerate((("jax", "1"), ("zane", "2"), ("mia", "3")))]
-           + [{"text": "4", "pos": [6.9, 1.4, 7.2], "color": AMBER, "show": W(t, "drivers", off=0.1), "size": 0.9, "sfx": "ding"}],
-     shots=[shot(0, ["jax", "zane", "mia"], "medium", "chest", 0, world_az=True, amount=0.12), shot(W(t, "race", off=-0.1), ["jax", "zane", "mia", "kai"], "wide", "chest", 0, world_az=True, amount=0.12)])
+beat(t, set="moon_garage", place={"jax": [-5.4, 1.0, -8], "zane": [-0.8, 1.6, 0], "mia": [3.8, 1.0, 8], "kai": [11.2, 1.0, 10]}, props=[R1, R2], lead=0.35,
+     do=[do("jax", "pose", 0, pose="arms_crossed", face="sus", keep=True), do("zane", "pose", 0.05, pose="hips", face="sus", keep=True), do("mia", "pose", 0.1, pose="arms_crossed", face="sus", keep=True),
+         do("kai", "face", 0, face="blank"), do("kai", "hold", 0, item="kai_helmet_side", arm="down"), do("jax", "look", 0.2, turn=-28), do("zane", "look", 0.25, turn=-28), do("mia", "look", 0.3, turn=-28),
+         do("kai", "face", W(t, "only"), face="smug")]
+        + [do(w, "look", W(t, "race"), turn=0) for w in ("jax", "zane", "mia")] + [do(w, "face", W(t, "four"), face="worried") for w in ("jax", "zane", "mia")],
+     signs=[{"text": n, "over": w, "color": CYAN, "show": W(t, "four", off=0.12 * i), "size": 0.9, "z": 7.2, "sfx": "ui_pop"} for i, (w, n) in enumerate((("jax", "1"), ("zane", "2"), ("mia", "3")))]
+           + [{"text": "4?", "over": "kai", "color": AMBER, "show": W(t, "three", off=-0.15), "size": 0.9, "z": 7.2, "sfx": "ding"}],
+     shots=[shot(0, ["jax", "zane", "mia"], "medium", "chest", 0, world_az=True, amount=0.12), shot(W(t, "race", off=-0.1), ["jax", "zane", "mia"], "medium", "ground", 0, world_az=True, amount=0.12),
+            shot(W(t, "only", off=-0.05), "kai", "medium", "chest", 0, amount=0.2)])
 
 # =================================================================== SCENE 3: the night before
 SEATED = {"boy": [-2.7, -4.9, 0], "jax": [2.7, -4.9, 0]}
 SIT = [do("boy", "sit", 0, on="ledge1", already=True), do("jax", "sit", 0, on="ledge2", already=True)]
-EARTH = [box("night window", 0, -6, 0, 13, 3, 15)]
+EARTH = [box("night window", 0, -6, 0, 12, 3, 14)]
 t = "Jax? If we lose, where do we sleep?"
 beat(t, set="dome_edge", lead=1.15, not_shown={"sleep": "a worried question; the sofas showed it in scene 1"}, place=SEATED, frames=EARTH,
      do=SIT + talk("boy", t, "sad") + [do("boy", "look", 1.0, turn=-34), do("boy", "look", W(t, "where"), nod=14), do("jax", "look", W(t, "lose"), turn=32), do("jax", "face", W(t, "lose"), face="worried")],
      sfx=[["whoosh", 0, 0.3]],
-     shots=[shot(0, "prop:night window", "wide", "chest", 0, world_az=True, amount=0.2), shot(W(t, "if", off=-0.05), "boy", "close", "chest", 10, amount=0.15)])
+     shots=[shot(0, "prop:night window", 0.62, "chest", 0, world_az=True, amount=0.2), shot(W(t, "if", off=-0.05), "boy", "close", "chest", 10, amount=0.15)])
 
 t = "We're not going to lose."
 beat(t, set="dome_edge", lead=0.25, place=SEATED, do=SIT + talk("jax", t, "happy") + [do("jax", "look", 0, turn=30), do("boy", "face", 0, face="sad"), do("boy", "look", 0, turn=-20)],
@@ -446,7 +448,7 @@ beat(t, set="dome_edge", lead=0.15, place=SEATED, do=SIT + talk("boy", t, "sus")
      shots=[shot(0, "boy", "close", "chest", 14, amount=0.15)])
 
 t = "Eleventh is basically tenth."
-beat(t, set="dome_edge", lead=0.15, place=SEATED, do=SIT + talk("jax", t, "grin") + [do("jax", "pose", W(t, "basically"), pose="shrug", hold=0.7), do("boy", "face", W(t, "tenth"), face="joy")],
+beat(t, set="dome_edge", lead=0.15, place=SEATED, do=SIT + talk("jax", t, "grin") + [do("jax", "pose", W(t, "basically"), pose={"arms.raise": [48, 48], "head.tilt": 14}, hold=0.7), do("boy", "face", W(t, "tenth"), face="joy")],
      sfx=[["ui_confirm", W(t, "tenth"), 0.3]], shots=[shot(0, "jax", "close", "chest", -10, amount=0.15)])
 
 t = "Take my torch. In case it gets dark out there."
@@ -461,15 +463,15 @@ beat(t, set="dome_edge", lead=0.6, look={"exposure": -0.5}, place={"boy": SEATED
      do=SIT + [do("jax", "hold", 0, item="torch"), do("jax", "face", 0, face="neutral"), do("jax", "look", 0.1, nod=12), do("boy", "look", 0.1, turn=-24), do("boy", "face", 0, face="happy"),
                do("jax", "look", W(t, "remember"), nod=-6)],
      frames=EARTH, sfx=[["sparkle", W(t, "remember", off=0.5), 0.45]],
-     shots=[shot(0, "jax", "medium", "chest", 12, amount=0.35), shot(W(t, "moon", off=0.1), ["boy", "jax"], "medium", "chest", 0, world_az=True, move="pull", amount=0.12),
-            shot(W(t, "remember", off=0.75), "prop:night window", "wide", "chest", 0, world_az=True, move="pull", amount=0.25)])
+     shots=[shot(0, "jax", 0.5, "chest", -16, amount=0.3), shot(W(t, "moon", off=0.1), ["boy", "jax"], "medium", "chest", 0, world_az=True, move="pull", amount=0.12),
+            shot(W(t, "remember", off=0.75), "prop:night window", 0.62, "chest", 0, world_az=True, move="pull", amount=0.25)])
 
 for b in beats:                                                        # city blackout beats keep their own look
     b.pop("followers", None) if not b.get("followers") else None
     if b.pop("power_off", None):
-        b["look"] = {"power": "off", "exposure": -0.1, "sun": {"energy": 1.1, "color": "#aebcff"}, "ambient": {"color": "#5f74c8", "strength": 0.5}}
+        b["look"] = {"power": "off", "title": "DOME NINE", "number": "9", "exposure": 0.12, "sun": {"energy": 1.3, "color": "#aebcff"}, "ambient": {"color": "#5f74c8", "strength": 0.5}}
     if b.get("look") == "dome_night":
-        b["look"] = {"exposure": 0.0, "sun": {"energy": 1.4, "color": "#aebcff"}, "ambient": {"color": "#5f74c8", "strength": 0.55}}
+        b["look"] = {"exposure": 0.4, "sun": {"az": -25.0, "energy": 1.9, "color": "#aebcff"}, "ambient": {"color": "#5f74c8", "strength": 0.55}}
 plan = {
     "cast": {"jax": "jax", "mia": "mia", "zane": "zane", "kai": "kai_moon", "boy": "moon_boy", "dad": "dad", "mayor": "mayor", "mum": "mom",
              "gran": "grandma", "lily": "lily", "teach": "teacher", "doc": "doctor", "theo": "theo", "dex": "dex", "milo": "milo", "zoe": "zoe",
