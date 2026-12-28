@@ -653,10 +653,10 @@ b.put(original=(0, -9.4, 0)).do("original", "face", 0, face="sleep").prop("stone
 b.cam(0, (4, 10, 14, 0, -10, 4), (2, 8, 9, 0, -10, 4.4), dur=2, fov=54).snd("stone", 0.3, 0.8)
 b = B(53, "square", part=("that", "tall"), look={"wide": 1})
 b.put(ben=(0, -8, 0))
-b.cam(0, (0, 50, 4, 0, -80, 26), (2, 66, 80, 0, -90, 40), (0, 72, 190, 0, -90, 30), dur=2.6, fov=58).cam("that's", (-8, 40, 3, 14, -80, 36), (-10, 34, 3, 24, -80, 58), dur=2.6, fov=66)
+b.cam(0, (0, 50, 4, 0, -80, 26), (2, 66, 80, 0, -90, 40), (0, 72, 190, 0, -90, 30), dur=2.6, fov=58).cam("that's", (-8, 38, 14, 12, -80, 52), (-10, 32, 16, 20, -80, 72), dur=2.6, fov=66)
 b.mob((-20, -10, 20, 30), 60, face_to=[0, -22]).bolt("down", 60, -220, 240).snd("boom", "whole", 0.6)
 b = B(53, "square", part=("they#3", "weights"))
-b.put(ben=(2.0, 6, 0), tess=(-2.2, 5, -8)).do("ben", "look", 0, nod=-12).do("ben", "shock", "weights").do("tess", "face", "weights", face="terror")
+b.put(ben=(2.0, 6, 0), tess=(-2.2, 5, -8)).do("ben", "face", 0, face="worried").do("tess", "face", 0, face="worried").do("ben", "shock", "weights").do("tess", "face", "weights", face="terror")
 b.cam(0, (1.4, 17, 2.4, 0, 5, 6.4), (0.4, 18.4, 2.2, 0, 5, 7.0), dur=2.6, fov=60, shake=0.03).snd("boom", "weights", 0.9)
 
 b = B(54, "study", part=("the", "page"))
