@@ -364,13 +364,18 @@ def _rain(it, rigs):
     it["obs"] = [ob]
 
 
-def _template(av, pose, marks):
+def _template(av, pose, marks, face=None):
     """One person -> one joined mesh (posed), plus an optional glowing-marks mesh."""
     import rbx_import
-    key = (av, pose, marks)
+    key = (av, pose, marks, face)
     if key in _MESH:
         return _MESH[key]
     rig = rbx_import.import_avatar(os.path.join(S.ROOT, "assets", "avatars_classic", av), "mob_" + av + pose)
+    if face:
+        import raven_kit
+        for sl in rig["parts"]["Head"].material_slots:
+            sl.material = sl.material.copy()
+        raven_kit.face_swap(rig, face)
     J = rig["joints"]
     sw = dict(down=(4, -4, 0), up=(165, 165, 14), one=(8, 150, 0), point=(5, 88, 0), step=(-30, 30, 0), scared=(120, 120, -18))[pose]
     # limb euler order in this engine is XZY: swing about X (positive = forward / up)
@@ -430,6 +435,9 @@ def _mob(it, rigs):
     mood = it.get("mood", "idle")
     poses = dict(idle=["down"], laugh=["down", "point", "down", "one"], scared=["scared", "down"], cheer=["up", "one", "up"],
                  run=["step"], float=["up", "scared"])[mood]
+    faces = dict(idle=[None], laugh=["joy", "grin"], scared=["terror", "shock"], cheer=["joy", "happy"], run=["terror", "scream"],
+                 float=["shock", "terror"])[mood]
+    faces = [it["face"]] if it.get("face") else faces
     cells = []
     nx, ny = max(1, int((x1 - x0) / gap)), max(1, int((y1 - y0) / gap))
     for i in range(nx):
@@ -442,7 +450,7 @@ def _mob(it, rigs):
     P, obs = [], []
     for (x, y) in cells[:n]:
         a = rng.choice(av)
-        me, mk = _template(a, rng.choice(poses), it.get("marks"))
+        me, mk = _template(a, rng.choice(poses), it.get("marks"), rng.choice(faces))
         if "face_to" in it:
             fx, fy = it["face_to"]
             yaw = math.atan2(-(fx - x), fy - y)

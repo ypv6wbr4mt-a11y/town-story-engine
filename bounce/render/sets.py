@@ -118,7 +118,7 @@ LOOKS["raven_in"] = dict(LOOKS["raven"], haze=None, dof=((16.0, 0.8), (10.0, 3.0
 LOOKS["raven_past"] = dict(LOOKS["raven"], haze=dict(color="#7a2a3a", start=40.0, scale=130.0, max=0.8),   # 500 years ago
     sun=dict(energy=2.6, elev=26.0, az=-40.0, color="#ffb08a", angle=3.0), ambient=dict(color="#a8648a", strength=0.62),
     sky=[(0.0, "#ff8a4a"), (0.07, "#c8433f"), (0.3, "#5c1f3f"), (1.0, "#1c0c22")], clouds=[(0.5, "#4a1a30"), (0.75, "#e0603f")])
-LOOKS["raven_void"] = dict(LOOKS["raven_in"], bloom=0.9, sky=[(0.0, "#030206"), (1.0, "#000000")], night=True,
+LOOKS["raven_void"] = dict(LOOKS["raven_in"], stars=False, bloom=0.9, sky=[(0.0, "#030206"), (1.0, "#000000")], night=True,
     ambient=dict(color="#5a4a90", strength=0.35), sun=dict(energy=0.5, elev=60.0, az=20.0, color="#c9b8ff", angle=4.0))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
@@ -613,7 +613,7 @@ def sky(scene, kind, lk):
         keep = math("GREATER_THAN", cs.outputs[0], 0.78)
         star = math("MULTIPLY", star, keep)
         star = math("MULTIPLY", star, math("ADD", 0.45, math("MULTIPLY", cs.outputs[1], 0.5)))
-        above = math("GREATER_THAN", z, 0.06)
+        above = math("GREATER_THAN", z, 0.06 if lk.get("stars", True) else 2.0)    # stars=False: plain black
         star = math("MULTIPLY", star, above)
         col = mixc(star, col, hexcol("#8a90b8"))
         # tiny dots
