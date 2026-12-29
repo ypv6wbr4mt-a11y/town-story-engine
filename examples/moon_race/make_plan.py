@@ -243,7 +243,7 @@ beat("are the", set="dome_city", look=OFF, place=HOME, do=talk("boy", "are the",
 beat("lights", set="dome_city", place=HOME, do=talk("boy", "lights", "shock") + [do("boy", "look", 0, nod=-22), do("dad", "face", 0, face="shock"), do("dad", "look", 0, nod=-18)], sfx=[["ui_toggle", 0, .7]], shots=HS())
 beat("flickering?", set="dome_city", look=OFF, place=HOME, do=talk("boy", "flickering?", "shock") + [do("boy", "look", 0, turn=-26), do("dad", "face", 0, face="worried")], sfx=[["powerdown", 0, .6]], shots=HS())
 t = "Because we're in last place, son. Hold my hand."
-beat(t, set="dome_city", lead=.12, place={"boy": [-2.1, 3, -8], "dad": [2.1, 2.8, 8]}, signs=[{"text": "12TH PLACE", "pos": [0, -4, 11.4], "color": RED, "show": 0.0, "size": .95}],
+beat(t, set="dome_city", lead=.12, place={"boy": [-2.1, 3, -8], "dad": [2.1, 2.8, 8]}, signs=[{"text": "12TH PLACE", "pos": [0, -4, 11.4], "color": RED, "show": "w6", "size": .95}],
      do=talk("dad", t, "sad") + [do("dad", "look", 0, turn=22, nod=10), do("dad", "pose", W(t, "hold"), pose={"rarm.swing": 10, "larm.raise": 26, "larm.swing": 12}, keep=True), do("boy", "pose", W(t, "my"), pose={"rarm.raise": 40, "rarm.swing": 14}, keep=True), do("boy", "face", 0, face="sad"), do("boy", "face", W(t, "hand"), face="teary")],
      life=[0, 1], shots=[shot(0, "dad", "close", "chest", -8, amount=.15), shot(W(t, "hold", off=-.06), ["boy", "dad"], "medium", "chest", 0, world_az=True, move="pull", amount=.15)])
 
@@ -279,7 +279,7 @@ beat("There are no air stations out here!", set="moon_surface", lead=.75, look=d
      frames=[sd("alone", 1, -18, 0, 26, 8, 22)], sfx=[["whoosh", 0, .4], ["engine", 0, .4]], shots=[shot(0, "prop:alone", "wide", "high", 10, world_az=True, el=16, move="pull", amount=.15)])
 cabin("We have forty minutes left!", "zane_s", "scream", alarm=True, others="worried", acts=[do("zane_s", "pose", 0, pose="hands_on_head", keep=True)], signs=[{"text": "AIR 0:40", "pos": [0, -5, 9.7], "color": AMBER, "show": .05, "size": .9, "sfx": "ui_error"}])
 t = "Dad? Where did Jax go?"
-beat(t, set="dome_city", lead=1.0, look=OFF, place=HOME, signs=[{"text": "JAX: ON TRACK", "pos": [0, -4, 11.4], "color": CYAN, "show": 0.0, "hide": .55, "size": .8}, {"text": "SIGNAL LOST", "pos": [0, -4, 11.4], "color": RED, "show": .55, "size": .9, "sfx": "ui_error"}],
+beat(t, set="dome_city", lead=1.0, look=OFF, place=HOME, signs=[{"text": "JAX: ON TRACK", "pos": [0, -4, 11.4], "color": CYAN, "show": 0.0, "hide": .55, "size": .8}, {"text": "SIGNAL LOST", "pos": [-1.7, -4, 10.6], "color": RED, "show": .55, "size": .66, "sfx": "ui_error"}],
      do=[do("boy", "turn", 0, yaw=170), do("dad", "turn", 0, yaw=-170)] * 0 + talk("boy", t, "teary") + [do("boy", "face", 0, face="happy"), do("boy", "face", .6, face="shock"), do("dad", "face", 0, face="neutral"), do("dad", "face", .65, face="shock"), do("boy", "look", W(t, "where"), turn=-26), do("dad", "pose", W(t, "jax"), pose="hands_on_head", keep=True)],
      shots=[shot(0, ["boy", "dad"], "medium", "ground", 0, world_az=True, amount=.1), shot(W(t, "where", off=-.05), "boy", "close", "chest", 8, amount=.15)])
 
