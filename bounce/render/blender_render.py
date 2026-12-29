@@ -281,6 +281,62 @@ def _helmet_kit(rig, color):
     return out
 
 
+def _kit_add(rig, ob, parent, loc, rot=(0, 0, 0)):
+    ob.parent = parent
+    ob.matrix_parent_inverse.identity()
+    ob.location, ob.rotation_euler = loc, tuple(math.radians(a) for a in rot)
+    for c in list(ob.users_collection):
+        c.objects.unlink(ob)
+    rig["collection"].objects.link(ob)
+    return ob
+
+
+def _eye(r, scale=(1, .5, 1), color="#9dfcff", strength=9.0):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=r)
+    o = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    o.scale = scale
+    o.data.materials.append(bsets.emit_mat("kit_eye_%s_%g" % (color.strip("#"), strength), color, strength))
+    o.visible_shadow = False
+    return o
+
+
+def _alien_kit(rig):
+    """The alien (moon_race): a tall silver head with three glowing eyes over the normal head, and a second pair of arms."""
+    head, tor = rig["parts"]["Head"], rig["parts"]["Torso"]
+    sil = bsets.mat("alien_silver", "#b9c2da", 0.28, 0.0, 0.7)
+    dark = bsets.mat("alien_dark", "#39406a", 0.4)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=1.0)
+    o = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    o.scale = (0.92, 0.88, 1.18)
+    o.data.materials.append(sil)
+    _kit_add(rig, o, head, (0, 0, 0.36))
+    for (x, z) in ((-0.38, 0.28), (0.38, 0.28), (0, 0.8)):
+        _kit_add(rig, _eye(0.25, (1, .5, 1.1), "#39406a", 0.01), head, (x, 0.74, z))
+        _kit_add(rig, _eye(0.18, (1, .5, 1.1)), head, (x, 0.82, z))
+    _kit_add(rig, bsets.box("alien_mouth", (0, 0, 0), (0.42, 0.1, 0.07), dark, bevel=0.02), head, (0, 0.8, -0.2))
+    for sx in (-1, 1):
+        _kit_add(rig, bsets.box("alien_arm2", (0, 0, 0), (0.62, 0.62, 1.7), sil, bevel=0.12), tor, (sx * 1.25, 0.35, -0.62), (38, -sx * 16, 0))
+        for j in (-1, 0, 1):
+            _kit_add(rig, bsets.box("alien_finger", (0, 0, 0), (0.16, 0.2, 0.5), sil, bevel=0.04), tor, (sx * 1.48 + j * 0.21, 0.98, -1.44), (38, 0, 0))
+        arm = rig["parts"].get("Right Arm" if sx > 0 else "Left Arm")
+        for j in (-1, 0, 1):
+            _kit_add(rig, bsets.box("alien_finger", (0, 0, 0), (0.22, 0.26, 0.6), sil, bevel=0.05), arm, (sx * 0 + j * 0.3, 0, min(v.co.z for v in arm.data.vertices) - 0.2))
+    ring = bpy.ops.mesh.primitive_torus_add(major_radius=0.36, minor_radius=0.05, major_segments=30, minor_segments=8)
+    ring = bpy.context.object
+    ring.data.materials.append(bsets.emit_mat("alien_ring", "#7df9ff", 6.0))
+    _kit_add(rig, ring, tor, (0, 0.54, 0.15), (90, 0, 0))
+
+
+for aname, col in list((data.get("helmets") or {}).items()):     # "alien" = the alien body; "eyes:#7df9ff" = helmet + glowing silver eyes
+    if aname in rigs and isinstance(col, str) and col == "alien":
+        _alien_kit(rigs[aname])
+        data["helmets"].pop(aname)
+    elif aname in rigs and isinstance(col, str) and col.startswith("eyes:"):
+        for x in (-0.24, 0.24):
+            _kit_add(rigs[aname], _eye(0.17, (1, .5, 1.2), "#e6f6ff", 7.0), rigs[aname]["parts"]["Head"], (x, 0.62, 0.12))
+        data["helmets"][aname] = col[5:]
 for aname, col in (data.get("helmets") or {}).items():
     if aname in rigs:
         _helmet_kit(rigs[aname], col if isinstance(col, str) else "#2563eb")

@@ -121,6 +121,13 @@ LOOKS["dome_night"] = dict(LOOKS["dome"], exposure=0.05,           # the same ci
     sun=dict(energy=1.5, elev=40.0, az=30.0, color="#aebcff", angle=3.0),
     ambient=dict(color="#5f74c8", strength=0.55), bloom=0.75, bloom_threshold=0.78)
 LOOKS["moon_hall"] = dict(LOOKS["hall"], night=True, sky=_SPACE)          # rooms on the Moon: space outside, not blue sky
+LOOKS["moon_cave"] = dict(LOOKS["moon"], exposure=0.1, bloom=0.6,          # lava tunnel: crystals light the rock
+    sun=dict(energy=0.0, elev=34.0, az=-42.0, color="#fff6e6", angle=2.0, shadow=False),
+    ambient=dict(color="#9a96d4", strength=1.0))
+LOOKS["moon_alien"] = dict(LOOKS["moon"], exposure=0.08, bloom=0.6,         # alien city: low blue starlight
+    sun=dict(energy=1.9, elev=36.0, az=-34.0, color="#c3ccff", angle=2.0),
+    ambient=dict(color="#7478c8", strength=0.62))
+LOOKS["card"] = dict(LOOKS["moon"], sky=[(0.0, "#000000"), (1.0, "#000000")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

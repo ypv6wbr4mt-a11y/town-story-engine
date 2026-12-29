@@ -4,6 +4,7 @@ core/propinfo.py. Every builder makes its parts around a root empty: base at z =
     root = build("cookie_jar")            # -> empty with the parts parented to it
 """
 import math
+import os
 import random
 
 import bmesh
@@ -1129,8 +1130,389 @@ def hover_pod_white(k):
     hover_pod(k, "#f1f5fb")
 
 
+def _crew_rover(k, main, trim, glow, crew, worn=False):
+    """The same rover with a chosen crew: [(x, y, suit, hair)]."""
+    _rover(k, main, trim, glow=glow, crew=None, worn=worn)
+    for (x, y, suit, skin, hair) in crew:
+        k.box((1.1, 0.7, 1.2), (x, y + .1, 2.9), suit, bevel=0.08)
+        k.box((0.72, 0.7, 0.72), (x, y + .15, 3.85), skin, bevel=0.16)
+        k.box((0.82, 0.8, 0.34), (x, y + .06, 4.25), hair, bevel=0.12)
+        for ex in (-0.14, 0.14):
+            k.box((0.09, 0.05, 0.16), (x + ex, y + .51, 3.92), "#15181f", bevel=0.0)
+
+
+def rover_team(k):
+    """Jax (left), Mia (right) and Zane (back middle)."""
+    _crew_rover(k, "#2f6fed", "#ffd23f", "#4fe3ff", [(-0.85, .1, "#eef2f7", "#f0c9a0", "#e9cf8f"), (0.85, .1, "#eef2f7", "#a8683e", "#1d1a1c"), (0, -1.0, "#eef2f7", "#c68a5e", "#6b4a33")])
+
+
+def rover_kai(k):
+    _crew_rover(k, "#2a3347", "#7df9ff", "#7df9ff", [(0, 0, "#293247", "#7a4a2c", "#16161a")], worn=True)
+
+
+def rover_vex(k):
+    _crew_rover(k, "#f0b323", "#2a2116", "#ff9d2e", [(0, 0, "#2a2116", "#f2c9a0", "#7a1fa2")])
+
+
+def rover_green(k):
+    _rover(k, "#22a35a", "#f8fafc", glow="#7dffb0")
+
+
+def rover_white(k):
+    _rover(k, "#e8edf5", "#ef4444", glow="#ff8a5c")
+
+
+def rover_purple(k):
+    _rover(k, "#7c3aed", "#facc15", glow="#d7a8ff")
+
+
+def rover_orange(k):
+    _rover(k, "#f97316", "#1f2937", glow="#ffd23f")
+
+
+def rover_pink(k):
+    _rover(k, "#ec4899", "#f8fafc", glow="#ff9ad5")
+
+
+def rover_teal(k):
+    _rover(k, "#0ea5a4", "#fde68a", glow="#7df9ff")
+
+
+def rover_alien(k):
+    """An alien racer: a black hovering wedge with a purple glow and a three-eyed driver (7 wide, 11 long)."""
+    k.box((5.4, 9.0, 1.1), (0, 0, 2.0), "#1d1b33", rough=0.2, bevel=0.45)
+    k.box((3.0, 4.2, 0.9), (0, 5.0, 1.9), "#2b2850", rot=(-7, 0, 0), rough=0.2, bevel=0.4)
+    k.box((4.6, 8.0, 0.2), (0, 0, 1.3), "#b07bff", emit=6.0, bevel=0.05)
+    for sx in (-1, 1):
+        k.box((1.1, 6.4, 1.7), (sx * 3.0, -0.8, 1.9), "#2b2850", rot=(0, sx * 16, 0), rough=0.2, bevel=0.4)
+        k.box((0.18, 6.0, 0.18), (sx * 3.55, -0.6, 2.2), "#7df9ff", emit=5.0, bevel=0.03)
+        k.box((0.5, 2.2, 3.0), (sx * 2.7, -4.0, 3.3), "#1d1b33", rot=(-22, 0, 0), rough=0.2, bevel=0.15)
+        k.box((0.9, 0.2, 0.35), (sx * 1.0, 7.0, 1.95), "#d7a8ff", emit=9.0, bevel=0.05)
+    k.box((1.7, 1.1, 1.6), (0, -0.6, 3.1), "#aab4cc", rough=0.25, bevel=0.2)
+    k.sphere(0.85, (0, -0.5, 4.6), "#c3cbe0", scale=(0.95, 0.95, 1.15), rough=0.2)
+    for ex, ez in ((-0.36, 4.55), (0.36, 4.55), (0, 5.02)):
+        k.sphere(0.2, (ex, 0.24, ez), "#9dfcff", emit=9.0)
+
+
+def alien_fleet(k):
+    """Hundreds of alien racers in rows (110 wide, y 0 .. -110), all looking at the camera."""
+    src = Kit("fleet_src")
+    rover_alien(src)
+    parts = [o for o in src.root.children]
+    bpy.context.view_layer.update()
+    for r in range(9):
+        for c in range(13):
+            x, y = (c - 6) * 8.6 + (r % 2) * 4.3, -r * 12.0
+            for p in parts:
+                q = p.copy()
+                q.parent = k.root
+                q.location = (p.location.x + x, p.location.y + y, p.location.z)
+                bpy.context.scene.collection.objects.link(q)
+    for p in parts:
+        bpy.data.objects.remove(p)
+    bpy.data.objects.remove(src.root)
+
+
+def hall_door(k):
+    """Half of the launch hall's giant door (22 wide, 16 high)."""
+    k.box((22, 1.0, 16), (0, 0, 8), "#b7c3d6", rough=0.4, bevel=0.2)
+    for i in range(3):
+        k.box((20, 0.3, 0.5), (0, 0.6, 3 + i * 5), "#8593aa", bevel=0.08)
+    for i in range(11):
+        k.box((1.0, 0.2, 1.6), (-10 + i * 2, 0.6, 1.0), "#ffc21f" if i % 2 else "#171a22", bevel=0.0)
+
+
+def speed_track(k):
+    """Rocks and beacons that rush past a rover: slide it along y (300 long, from y +10 to -290)."""
+    r = random.Random(5)
+    for i in range(16):
+        for sx in (-1, 1):
+            y = 8 - i * 19
+            k.box((0.5, 0.5, 5), (sx * 13, y, 0.1), "#dfe5ee", bevel=0.05)
+            k.box((1.3, 1.3, 1.0), (sx * 13, y, 3.0), "#ffb84d" if sx > 0 else "#4fe3ff", emit=5.0, bevel=0.1)
+            s = r.uniform(1.4, 4.2)
+            k.box((s * 1.3, s, s), (sx * r.uniform(17, 40), y - 8, s * .2 - 2), r.choice(("#8b8f9a", "#747883")), rot=(r.uniform(-9, 9), 8, r.uniform(0, 90)), rough=0.95, bevel=0.3)
+
+
+def speed_tunnel(k):
+    """Crystals and rock ribs that rush past inside the lava tunnel (300 long)."""
+    r = random.Random(6)
+    for i in range(20):
+        for sx in (-1, 1):
+            y, col = 6 - i * 15 + sx * 3, ("#4fe3ff", "#b07bff", "#ff7ac8")[(i + (sx > 0)) % 3]
+            for j in range(4):
+                h = r.uniform(3, 9)
+                k.cyl(0.9, h, (sx * r.uniform(11, 15), y + r.uniform(-2, 2), h / 2 - 2), col, rot=(0, -sx * r.uniform(0, 16), 0), r2=0.06, sides=6, emit=1.8, bevel=0.0)
+
+
+def sandwich(k):
+    for z, c, h in ((0.1, "#d9a566", 0.16), (0.24, "#7bc96f", 0.08), (0.33, "#f3c64b", 0.08), (0.42, "#e06b5a", 0.1), (0.55, "#d9a566", 0.16)):
+        k.box((0.95, 0.9, h), (0, 0, z), c, rough=0.8, bevel=0.04)
+
+
+def track_barrier(k):
+    """A striped track barrier (12 wide)."""
+    for sx in (-1, 1):
+        k.box((0.6, 0.6, 3.2), (sx * 5, 0, 1.6), "#dfe5ee", bevel=0.05)
+    for i in range(8):
+        k.box((1.5, 0.4, 1.3), (-5.25 + i * 1.5, 0.2, 2.2), "#ef4444" if i % 2 else "#f8fafc", bevel=0.05)
+    k.box((1.6, 0.2, 0.5), (0, 0.45, 3.3), "#ff3b4e", emit=5.0, bevel=0.05)
+
+
+def barrier_bit(k):
+    k.box((2.8, 0.4, 1.3), (0, 0, 0), "#ef4444", bevel=0.05)
+    k.box((1.2, 0.45, 1.32), (0.2, 0, 0), "#f8fafc", bevel=0.05)
+
+
+def cliff(k):
+    """A giant rock cliff with a hidden tunnel mouth (hole 40 wide, 44 high). cliff_slab_l / _r cover the hole."""
+    r = random.Random(9)
+    for i in range(46):
+        x = r.uniform(-95, 95)
+        z = r.uniform(4, 70)
+        if abs(x) < 34 and z < 58:
+            continue
+        s = r.uniform(18, 32)
+        k.box((s, r.uniform(16, 26), s), (x, r.uniform(-12, -6), z), r.choice(("#7c7f8a", "#6c6f7a", "#8a8d98")), rot=(r.uniform(-14, 14), r.uniform(-14, 14), r.uniform(-20, 20)), rough=0.95, bevel=2.0)
+    for sx in (-1, 1):
+        k.box((16, 22, 62), (sx * 28.5, -8, 26), "#747782", rot=(0, sx * 5, sx * 8), rough=0.95, bevel=2.5)
+    k.box((64, 22, 20), (0, -8, 54), "#7c7f8a", rot=(3, 2, 0), rough=0.95, bevel=2.5)
+    k.box((44, 1, 48), (0, -26, 22), "#1b1830", emit=0.0, rough=1.0, bevel=0.0)
+    for i in range(12):
+        sx = -1 if i % 2 else 1
+        k.cyl(1.1, 8, (sx * r.uniform(14, 18), -12 - r.uniform(0, 10), 3), ("#4fe3ff", "#b07bff")[i % 2 == 0], r2=0.1, sides=6, emit=2.2, bevel=0.0)
+    k.torus(17, 0.5, (0, -24, 22), "#7df9ff", rot=(90, 0, 0), emit=4.0, seg=48)
+    k.sphere(4, (0, -24, 22), "#7df9ff", emit=4.0)
+
+
+def cliff_slab(k):
+    """Half of the rock door in front of the hidden tunnel (21 wide, 46 high)."""
+    k.box((21.5, 6, 47), (0, 0, 22), "#7f828d", rough=0.95, bevel=1.4)
+    r = random.Random(4)
+    for i in range(9):
+        k.box((r.uniform(5, 10), 4, r.uniform(6, 12)), (r.uniform(-7, 7), 2.4, 4 + i * 4.6), r.choice(("#747782", "#8a8d98")), rot=(r.uniform(-12, 12), r.uniform(-20, 20), 0), rough=0.95, bevel=1.0)
+
+
+def _alien_towers(k, share):
+    """The alien city: curved black towers and twisted bridges, 170 wide. share = part of the windows that are lit."""
+    import moon_kit as MK
+    r = random.Random(33)
+    body, body2 = MK.m("at_a", "#2f3352", .25, spec=.7), MK.m("at_b", "#3d4268", .25, spec=.7)
+    on = [MK.em("at_w1", "#7df9ff", 3.2), MK.em("at_w2", "#c9a2ff", 3.0), MK.em("at_w3", "#ffe08a", 2.8)]
+    off = MK.m("at_off", "#171a2c", .15, spec=.8)
+    edge = MK.em("at_edge", "#7df9ff", 3.0) if share >= 1 else MK.m("at_edge0", "#596089", .4)
+    spots = [(-70, -30, 74), (-46, -8, 50), (-26, -30, 92), (0, -52, 124), (24, -26, 84), (46, -6, 56), (72, -34, 78), (-90, -60, 60), (92, -64, 66), (-12, -10, 34), (13, -8, 40)]
+    count = [0]
+    tops = []
+    for ti, (x, y, h) in enumerate(spots):
+        n, w = int(h / 6.2), 13 * (1 if h > 45 else .72)
+        lean = (1 if x < 0 else -1) * h * .15 if abs(x) > 5 else 0
+        for i in range(n):
+            u = i / max(1, n - 1)
+            sc = (1 - .62 * u ** 1.6) * w
+            cx = x + lean * u * u
+            z = i * 6.2
+            b = k.box((sc, sc, 6.1), (cx, y, z + 3.05), "#2f3352", rot=(0, math.degrees(math.atan2(2 * lean * u, h)), u * 24), bevel=0.0)
+            b.data.materials[0] = body if i % 2 else body2
+            for c in (-1, 0, 1):
+                count[0] += 1
+                lit = (share >= 1 and r.random() < .8) or (share == 1 / 2 and count[0] % 23 == 5) or (share == 1 / 4 and ti == 10 and i == 3 and c == 0)
+                a = math.radians(u * 24)
+                fx, fy = c * sc * .29, sc / 2 + .08
+                q = k.box((sc * .17, .16, 3.0), (cx + fx * math.cos(a) - fy * math.sin(a), y + fx * math.sin(a) + fy * math.cos(a), z + 3), "#171a2c", rot=(0, 0, u * 24), bevel=0.0)
+                q.data.materials[0] = r.choice(on) if lit else off
+                q.visible_shadow = False
+        tops.append((x + lean, y, h))
+        t = k.cyl(w * .19, 9, (x + lean, y, h + 4), "#2f3352", r2=0.05, sides=8, bevel=0.0)
+        t.data.materials[0] = edge
+    for (a, b, z) in ((0, 2, 32), (2, 3, 58), (3, 4, 50), (4, 6, 30), (1, 9, 20), (10, 5, 24)):       # twisted bridges
+        p, q = tops[a], tops[b]
+        for i in range(9):
+            u = i / 8
+            c = k.box((abs(q[0] - p[0]) / 8 + 1, 2.2, 1.0), (spots[a][0] + (spots[b][0] - spots[a][0]) * u, p[1] + (q[1] - p[1]) * u, z + 7 * math.sin(math.pi * u)),
+                      "#3d4268", rot=(u * 180, -40 * math.cos(math.pi * u) * (1 if q[0] > p[0] else -1), 0), bevel=0.1)
+            if i % 2 == 0:
+                c.data.materials[0] = edge
+    if share >= 1:
+        for (x, y, c) in ((-40, 14, "#7df9ff"), (40, 14, "#b07bff"), (0, 10, "#9fe8ff")):
+            o = S.point((x, y, 20), c, 26000, 8)
+            o.parent = k.root
+
+
+def alien_towers_0(k):
+    _alien_towers(k, 0)
+
+
+def alien_towers_1(k):
+    _alien_towers(k, 1 / 4)
+
+
+def alien_towers_2(k):
+    _alien_towers(k, 1 / 2)
+
+
+def alien_towers_3(k):
+    _alien_towers(k, 1)
+
+
+def alien_bubble(k):
+    """The shimmering air bubble over the alien city."""
+    import moon_kit as MK
+    for o in MK.dome_shell(0, 0, 150, squash=.9, ribs=20, rings=6, rib=.7, glow="#c9a2ff", strength=1.0, a0=.05, a1=.3):
+        o.parent = k.root
+
+
+def kai_statue(k):
+    """A giant golden statue of Kai holding up a trophy (18 tall, on a round base)."""
+    import rbx_import
+    import moon_kit as MK
+    gold, gold2 = MK.m("st_gold", "#f2b632", .22, emit=.12, spec=.9), MK.m("st_gold2", "#8a5a10", .4)
+    k.cyl(6.5, 1.6, (0, 0, .8), "#4a4f73", sides=36, bevel=0.2)
+    k.cyl(5.0, 1.6, (0, 0, 2.4), "#626a96", sides=36, bevel=0.2)
+    k.torus(5.1, .12, (0, 0, 3.2), "#7df9ff", emit=5.0, seg=48)
+    rig = rbx_import.import_avatar(os.path.join(rbx_import_root(), "assets", "avatars_classic", "kai_moon"), "kai_gold")
+    hold = bpy.data.objects.new("statue", None)
+    bpy.context.scene.collection.objects.link(hold)
+    hold.parent = k.root
+    rig["root"].parent = hold
+    for o in rig["collection"].objects:
+        if o.type == "MESH":
+            if "face" in o.name.lower():
+                o.hide_render = True
+                continue
+            o.data = o.data.copy()
+            for i in range(max(1, len(o.data.materials))):
+                if o.data.materials:
+                    o.data.materials[i] = gold
+                else:
+                    o.data.materials.append(gold)
+    arm = rig["parts"].get("Right Arm")
+    arm.rotation_mode = "XYZ"
+    arm.rotation_euler = (math.radians(172), 0, 0)
+    bpy.context.view_layer.update()
+    zs = [(o.matrix_world @ v.co).z for o in rig["collection"].objects if o.type == "MESH" and "Leg" in o.name for v in o.data.vertices] or [0]
+    S_ = 2.7
+    hold.scale = (S_,) * 3
+    hold.location = (0, 0, 3.2 - min(zs) * S_)
+    hd = rig["parts"]["Head"]
+    for x in (-.24, .24):                                          # Kai's half-closed eyes and smirk
+        for (sz, loc) in (((.26, .1, .26), (x, .62, .1)), ((.34, .13, .1), (x, .62, .25))):
+            o = S.box("st_eye", (0, 0, 0), sz, gold2 if sz[2] > .2 else gold, bevel=.03)
+            o.parent = hd
+            o.matrix_parent_inverse.identity()
+            o.location = loc
+    o = S.box("st_mouth", (0, 0, 0), (.36, .1, .06), gold2, yaw=0, bevel=.01)
+    o.parent = hd
+    o.matrix_parent_inverse.identity()
+    o.location, o.rotation_euler = (.05, .62, -.27), (0, math.radians(-14), 0)
+    X = 1.5 * S_
+    k.cyl(1.0, 2.2, (X, .4, 19.6), "#ffd76a", r2=1.7, sides=24, rough=.2, emit=.5)
+    k.cyl(.3, 1.4, (X, .4, 18.0), "#ffd76a", sides=16, rough=.2, emit=.5)
+    k.torus(1.6, .14, (X, .4, 20.7), "#7df9ff", emit=5.0)
+
+
+def rbx_import_root():
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def _screen(k, on, figure=False):
+    k.box((34, 1.2, 25), (0, -.8, 14.5), "#2b2850", rough=.3, bevel=.5)
+    k.box((31, .3, 22), (0, 0, 14.5), "#7be0ea" if on else "#0b0d18", emit=1.1 if on else 0.0, rough=.1, bevel=.1)
+    if on:
+        r = random.Random(3)
+        for i in range(46):                                         # static
+            k.box((r.uniform(3, 16), .1, r.uniform(.08, .3)), (r.uniform(-8, 8), .2, r.uniform(4, 25)), r.choice(("#e9feff", "#2f8f9e", "#b7f6ff")), emit=1.2, bevel=0.0)
+    for sx in (-1, 1):
+        k.box((1.0, .5, 25), (sx * 16.6, .2, 14.5), "#7df9ff" if on else "#596089", emit=4.0 if on else 0.0, bevel=.1)
+    if figure:
+        d = "#0d1430"
+        k.box((7, .4, 11), (0, .4, 8.5), d, rough=.9, bevel=1.4)
+        k.sphere(3.0, (0, .4, 18), d, scale=(.95, .2, 1.2), rough=.9)
+        for sx in (-1, 1):
+            k.box((1.7, .4, 11), (sx * 5.4, .4, 10.5), d, rot=(0, -sx * 18, 0), rough=.9, bevel=.5)
+            k.box((1.5, .4, 9), (sx * 4.8, .4, 6.8), d, rot=(0, -sx * 44, 0), rough=.9, bevel=.5)
+        for ex, ez in ((-1.15, 17.8), (1.15, 17.8), (0, 19.6)):
+            k.sphere(.55, (ex, 1.0, ez), "#eaffff", emit=10.0)
+
+
+def alien_screen_off(k):
+    _screen(k, False)
+
+
+def alien_screen_static(k):
+    _screen(k, True)
+
+
+def alien_screen_figure(k):
+    _screen(k, True, True)
+
+
+def alien_hand(k):
+    """A long silver arm with three fingers reaching toward +y (origin at the shoulder)."""
+    c = "#c3cbe0"
+    k.box((2.0, 13, 2.0), (0, -6.5, 0), c, rough=.22, bevel=.5)
+    k.box((2.3, .6, 2.3), (0, -2.4, 0), "#7df9ff", emit=3.0, bevel=.1)
+    k.box((3.4, 3.0, 1.3), (0, 1.2, 0), c, rough=.22, bevel=.4)
+    for x, a in ((-1.25, 9), (0, 0), (1.25, -9)):
+        k.box((.85, 3.4, .85), (x * 1.15, 4.0, .1), c, rot=(-10, 0, a), rough=.22, bevel=.3)
+        k.box((.75, 2.2, .75), (x * 1.42, 6.4, -.6), c, rot=(-34, 0, a), rough=.22, bevel=.3)
+
+
+def _dome_map(k, lit):
+    """A glowing map of the Moon: 12 domes in a ring, 12 cables back to the alien city in the middle. lit = domes still on."""
+    k.box((22, .4, 22), (0, -.6, 12.5), "#101427", rough=.2, bevel=.6)
+    k.cyl(9.6, .3, (0, -.3, 12.5), "#3a4060", rot=(90, 0, 0), sides=60, bevel=0.0)
+    k.torus(9.7, .14, (0, 0, 12.5), "#7df9ff", rot=(90, 0, 0), emit=4.0, seg=60)
+    k.sphere(1.5, (0, 0, 12.5), "#c9a2ff", emit=4.0, scale=(1, .3, 1))
+    k.torus(2.0, .13, (0, .1, 12.5), "#7df9ff", rot=(90, 0, 0), emit=5.0)
+    for i in range(12):
+        a = math.radians(90 - i * 30)
+        x, z = math.cos(a) * 7.6, 12.5 + math.sin(a) * 7.6
+        on = i < lit
+        k.box((5.0, .15, .2), (math.cos(a) * 4.4, .1, 12.5 + math.sin(a) * 4.4), "#7df9ff" if on else "#2a2f47", rot=(0, -math.degrees(a), 0), emit=4.0 if on else 0.0, bevel=0.0)
+        k.sphere(1.0, (x, .1, z), "#ffe08a" if on else "#23273c", emit=3.0 if on else 0.0, scale=(1, .4, 1))
+
+
+def dome_map_12(k):
+    _dome_map(k, 12)
+
+
+def dome_map_9(k):
+    _dome_map(k, 9)
+
+
+def dome_map_6(k):
+    _dome_map(k, 6)
+
+
+def dome_map_3(k):
+    _dome_map(k, 3)
+
+
+def dome_map_0(k):
+    _dome_map(k, 0)
+
+
+def glyph_big(k):
+    """The glowing ring symbol (5 wide), centred on its origin."""
+    import moon_kit as MK
+    MK.glyph((0, 0, 0), 5.3, parent=k.root)
+
+
+def air_station(k):
+    """A glowing air station beside the track."""
+    k.box((9, 7, 8), (0, 0, 4), "#e8edf5", bevel=.3)
+    k.box((5, .3, 6), (0, 3.6, 3), "#9ff5c9", emit=2.0, bevel=.1)
+    for sx in (-1, 1):
+        k.cyl(1.4, 7, (sx * 6.2, 0, 3.5), "#3ddc84", sides=20, bevel=.3)
+    import sets_school
+    t = sets_school.text("AIR", (0, 3.8, 9.4), 2.6, "#3ddc84", emit=5.0, extrude=.05)
+    t.parent = k.root
+
+
 MOON = ("rover_blue_parked rover_dark_parked kai_helmet_side rover_blue rover_dark rover_gold rover_red rover_wheel dome_city dome_city_dark air_fan spanner kai_helmet torch suitcase "
-        "sofa sofa_blue steve holo_map hover_pod hover_pod_teal hover_pod_white").split()
+        "sofa sofa_blue steve holo_map hover_pod hover_pod_teal hover_pod_white "
+        "rover_team rover_kai rover_vex rover_green rover_white rover_purple rover_orange rover_pink rover_teal rover_alien alien_fleet hall_door speed_track speed_tunnel sandwich track_barrier barrier_bit cliff cliff_slab alien_towers_0 alien_towers_1 alien_towers_2 alien_towers_3 alien_bubble kai_statue alien_screen_off alien_screen_static alien_screen_figure alien_hand dome_map_12 dome_map_9 dome_map_6 dome_map_3 dome_map_0 air_station glyph_big").split()
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "

@@ -36,6 +36,7 @@ ap.add_argument("--ambience", action="store_true", help="add per-set ambience be
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
 ap.add_argument("--music-db", default="15", help="music bed level under the voice, dB")
+ap.add_argument("--mark", action="store_true", help="mark --segs as already drawn (after copying their frames in)")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
 
@@ -58,9 +59,30 @@ def _upscale(job):
 if not args.only_post:
     from concurrent.futures import ThreadPoolExecutor
 
+    import hashlib
+    PL = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8")) if os.path.exists(os.path.join(clip, "plan.json")) else {}
+    TM = json.load(open(os.path.join(clip, "timings.json")))["times"] if PL else []
+
+    def seg_tag(i):
+        """Same tag = the finished pictures are still right: this beat's staging, its word times, length and the cast."""
+        if not PL:
+            return "%s %s %s" % (args.res, args.samples, os.path.getmtime(os.path.join(clip, "story.py")))
+        b, t0, t1 = PL["beats"][i], story.SEGMENTS[i][1], story.SEGMENTS[i][2]
+        k = sum(len(x["text"].split()) for x in PL["beats"][:i])
+        tm = [[round(u - t0, 2), round(v - t0, 2)] for u, v in TM[k:k + len(b["text"].split())]]
+        f = story.frames_of(t0, t1)
+        who = json.dumps(b)
+        cast = {r: a for r, a in PL.get("cast", {}).items() if '"%s"' % r in who}
+        return "%s %s %s" % (args.res, args.samples, hashlib.sha1(json.dumps([i, b, tm, f[1] - f[0], cast], sort_keys=True).encode()).hexdigest())
+
+    if args.mark:                                         # adopt pictures that are already right (moved from another clip)
+        for i in segs:
+            open(os.path.join(clip, "segs", str(i), "rendered.ok"), "w").write(seg_tag(i))
+        sys.exit("marked %d segments as drawn" % len(segs))
+
     def render_seg(i):
         out = os.path.join(clip, "segs", str(i))
-        tag = "%s %s %s" % (args.res, args.samples, os.path.getmtime(os.path.join(clip, "plan.json")))
+        tag = seg_tag(i)
         marker = os.path.join(out, "rendered.ok")      # finished earlier with the same plan and settings: keep it
         if os.path.exists(marker) and open(marker).read() == tag:
             print("segment %d %s ok (already drawn)" % (i, story.SEGMENTS[i][0]), flush=True)

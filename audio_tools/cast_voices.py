@@ -3,7 +3,7 @@
     python audio_tools/cast_voices.py <clip_dir> <voices.json> [--redo jax,kai]
 
 voices.json: {"voices": {who: {voice, stability, style, speed, pitch (semitones), tempo}}, "lines": [[who, text(, gap
-seconds before)]], "tail"}. Each line is recorded once (kept in <clip>/audio/lines/, re-recorded only when its text or
+seconds before(, exact seconds long))]], "tail"}. Each line is recorded once (kept in <clip>/audio/lines/, re-recorded only when its text or
 recording settings change), then trimmed, pitched, sped up, levelled and joined.
 Writes audio/vo.wav (48 kHz), script.txt and timings.json (word times + "lines": [[who, start, end]]), so
 `make_video.py voice` and vo_gaps.py are not needed.
@@ -78,6 +78,17 @@ def main():
         af = "rubberband=pitch=%.4f:tempo=%.4f" % (2 ** (v.get("pitch", 0) / 12.0), v.get("tempo", 1.0))
         x = load(path, SR, af)
         x = N.tidy(trim(x, SR), SR, 0.22)
+        if len(ln) > 3 and ln[3]:                            # 4th value: make the line last exactly this long (s)
+            k = len(x) / SR / ln[3]
+            if abs(k - 1) > .15:
+                print("  line %d has to change speed x%.2f" % (i, k))
+            q = os.path.join(d, "_fit.wav")
+            with wave.open(q, "w") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+                w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+            x = load(q, SR, "rubberband=tempo=%.5f" % k)
+            n = int(round(ln[3] * SR))
+            x = np.pad(x, (0, max(0, n - len(x))))[:n]
         x = level(x)
         tmp = os.path.join(d, "_tmp.wav")
         with wave.open(tmp, "w") as w:

@@ -290,3 +290,91 @@ def sign(text, loc, size, color=CYAN, yaw=0.0, lit=True, panel="#16223a"):
           yaw=yaw, bevel=.12)
     return K.text(text, (x + fx * .02, y + fy * .02, z), size, color if lit else "#4b5568", rot=(math.radians(90), 0, math.radians(180 + yaw)),
                   emit=4.0 if lit else 0, extrude=.04)
+
+
+def ring(loc, r, w, mat):
+    """A thin flat ring on the floor."""
+    vs, fs, N = [], [], 64
+    for i in range(N):
+        a = 2 * math.pi * i / N
+        for q in (r - w, r + w):
+            vs.append((loc[0] + q * math.cos(a), loc[1] + q * math.sin(a), loc[2]))
+    for i in range(N):
+        j = (i + 1) % N
+        fs.append((2 * i, 2 * i + 1, 2 * j + 1, 2 * j))
+    me = bpy.data.meshes.new("mk_ring")
+    me.from_pydata(vs, [], fs)
+    me.materials.append(mat)
+    return S._link(bpy.data.objects.new("mk_ring", me))
+
+
+def tube(r, y0, y1, seed=3, crack=None):
+    """A rocky lava tunnel along y with a flat floor (z 0). crack=(ya, yb): a bottomless gap in the floor."""
+    rng = random.Random(seed)
+    A, st = 22, 5.0
+    n = int((y1 - y0) / st)
+    vs, fs = [], []
+    for j in range(n + 1):
+        for i in range(A + 1):
+            a = math.pi * i / A
+            q = r * (1 + rng.uniform(-.09, .07)) if 0 < i < A else r
+            vs.append((math.cos(a) * q, y0 + j * st + rng.uniform(-1, 1), math.sin(a) * q * .95 - .3))
+    for j in range(n):
+        for i in range(A):
+            k = j * (A + 1) + i
+            fs.append((k, k + 1, k + A + 2, k + A + 1))
+    me = bpy.data.meshes.new("lava_tube")
+    me.from_pydata(vs, [], fs)
+    me.materials.append(m("lava_rock", "#5b5670", .85))
+    S._link(bpy.data.objects.new("lava_tube", me))
+    fl = S._noise_mat("lava_floor", "#5a566c", "#474358", scale=14, rough=.8)
+    spans = [(y0, crack[0]), (crack[1], y1)] if crack else [(y0, y1)]
+    for (a, b) in spans:
+        S.plane("lava_floor", -r, a, r, b, 0, fl)
+    if crack:
+        B = Batch("lava_pit")
+        for y, s in ((crack[0], -1), (crack[1], 1)):
+            B.box((0, y + s * 1.0, -20), (2 * r, 2, 40), m("lava_rock", "#5b5670", .85))
+        B.box((0, (crack[0] + crack[1]) / 2, -40), (2 * r, crack[1] - crack[0], .5), em("lava_deep", "#ff5a1f", 1.4))
+        B.build()
+        S.point((0, (crack[0] + crack[1]) / 2, -14), "#ff7a3c", 9000, 3)
+
+
+def glyph(loc, s, yaw=0.0, seed=0, on=True, parent=None):
+    """Alien writing: seed 0 = the ring symbol on Kai's helmet, others = strange signs. Glows when on."""
+    r = random.Random(seed * 7 + 1)
+    mt = em("glyph_on", "#7df9ff", 5.0) if on else m("glyph_off", "#7d88b4", .4)
+    root = bpy.data.objects.new("glyph", None)
+    bpy.context.scene.collection.objects.link(root)
+    root.location, root.rotation_euler = loc, (0, 0, math.radians(yaw))
+    obs = []
+
+    def add(ob):
+        ob.parent = root
+        ob.visible_shadow = False
+        ob.data.materials.clear()
+        ob.data.materials.append(mt)
+        obs.append(ob)
+
+    def tor(R, w, x=0, z=0):
+        bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=w, major_segments=40, minor_segments=8, location=(x, 0, z), rotation=(math.pi / 2, 0, 0))
+        add(bpy.context.object)
+
+    def bx(x, z, w, h, a=0):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0, z), rotation=(0, math.radians(a), 0))
+        o = bpy.context.object
+        o.scale = (w, .2, h)
+        add(o)
+    if seed == 0:
+        tor(s * .5, s * .06)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=s * .16)
+        add(bpy.context.object)
+    else:
+        if r.random() < .6:
+            tor(s * .32, s * .045, 0, s * .12)
+        for i in range(3):
+            bx((i - 1) * s * .3, -s * .3, s * .08, s * r.uniform(.2, .55), r.choice((0, 0, 25, -25)))
+        bx(0, s * r.uniform(-.1, .5), s * r.uniform(.5, .9), s * .08, r.choice((0, 0, 20)))
+    if parent:
+        root.parent = parent
+    return obs

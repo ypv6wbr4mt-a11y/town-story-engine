@@ -112,10 +112,24 @@ def vest(skin):
     return fn
 
 
+def alien(part, face, u, v):
+    if part == "Torso":
+        if v < .07 or v > .93: return "#5a6390"
+        if abs(u - .5) > .36 and face in ("front", "back"): return "#8f9ac0"
+        return "#b9c2da"
+    if "Arm" in part: return "#7df9ff" if .72 < v < .76 else "#b9c2da"
+    if "Leg" in part: return "#5a6390" if v < .2 else ("#7df9ff" if .5 < v < .53 else "#a3adca")
+    return "#b9c2da"
+
+
 def make(name, base, hair, fn, height, role, body=None):
     av = json.load(open(os.path.join(A, base, "avatar.json")))
+    bald = hair is None
+    hair = hair or base
     hv = json.load(open(os.path.join(A, hair, "avatar.json")))
     sp, hs = (json.load(open(os.path.join(SPEC, n + ".json"))) for n in (base, hair))
+    if bald:
+        hv["accessories"], hs["accessories"] = [], []
     out = os.path.join(A, name)
     os.makedirs(out, exist_ok=True)
     av.update(name=name, height=height, accessories=hv["accessories"])
@@ -145,6 +159,8 @@ def main():
         ("mia_suit", "mia", "mia", suit("#eef2f7", "#eab308"), 1.0, "Mia in her space suit"),
         ("zane_suit", "ben", "ben", suit("#eef2f7", "#12806a"), 1.0, "Zane in his space suit"),
         ("kai_suit", "kai", "kai", suit("#293247", "#7df9ff"), 1.0, "Kai in his old dark space suit"),
+        ("vex_suit", "tess", "tess", suit("#2a2116", "#f0b323"), 1.0, "Vex, champion of Dome One, in black and gold"),
+        ("alien", "kai", None, alien, 1.0, "The silver alien (needs the plan's helmets: {role: \"alien\"})"),
     ]
     for t in todo:
         if len(sys.argv) < 2 or t[0] in sys.argv[1:]:
