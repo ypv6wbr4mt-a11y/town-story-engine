@@ -1,11 +1,137 @@
 # The 24-Hour Moon Race
-length: about 5:58 | spoken words: 903 | wordless action: 46.5 s
+length: 6:23 (one whole video) | spoken words: 1093 | voice: Adam reads every line
 rule: 12 cities race across the Moon every year. The winner gets everything. The loser gets switched off.
 loophole: the race was never about the track -> it was a test to find the one team brave enough to leave it
 cast: Jax = jax, Mia = mia, Kai = kai, Boy (Jax's little brother) = theo, Dad = dad, Mayor = mayor; NEW: Zane, Vex, the alien
 
 The user's own story, expanded. Lines marked ★ are the user's original words: never change them.
 Names, stage directions and stars are not spoken. "(1.5 s)" means that much action with no talking.
+
+## Final words (exactly what Adam says in the video)
+
+★ = the user's own words. The longer script below has the picture notes; where a line differs, this list is right.
+
+- NARRATOR: ★ In this universe, everyone lives on the Moon. There are 12 enormous cities, millions of people and one competition that decides which city gets to survive in luxury.
+- NARRATOR: The winner gets unlimited power for a year. The loser gets switched off.
+- NARRATOR: There's no air on the Moon. None. So every city is built under a giant glass dome. Inside, you can breathe.
+- NARRATOR: There are schools, shopping centres and football stadiums. Although with Moon gravity, a goal kick comes down after half-time.
+- NARRATOR: But step outside, and you need a helmet and a tank. One tank lasts six hours.
+- NARRATOR: The air is made by giant fans. The fans need electricity. So when a city loses the race, everyone has to pack up and leave.
+- NARRATOR: Last year, it was Dome Nine. A whole city slept on other people's sofas.
+- MAYOR: ★ Citizens! The annual Moon Race begins tomorrow!
+- BOY: ★ Dad, we're actually going to win this year, right?
+- DAD: ★ We haven't won in 40 years, son.
+- NARRATOR: This is Dome Twelve. Last year, they avoided last place by four seconds.
+- NARRATOR: This year, their batteries are empty. If they come last, Dome Twelve goes dark for good.
+- NARRATOR: Their only hope was four teenagers. Jax, the fastest driver.
+- JAX: ★ Nobody can beat me on the lunar track.
+- NARRATOR: Mia, the engineer.
+- MIA: ★ Your vehicle broke down three times yesterday.
+- JAX: ★ Technical difficulties!
+- NARRATOR: Zane, the strategist, who had a map of every rock on the Moon.
+- ZANE: Every rock. I named that one Steve.
+- NARRATOR: And then there was Kai. He'd arrived three days ago. Nobody knew from where.
+- KAI: ★ I know a shortcut nobody else knows.
+- ZANE: ★ And why should we trust you?
+- KAI: ★ Because I've already won this race.
+- ZANE: I've got a list of every winner ever. You're not on it.
+- KAI: Then you need an older list.
+- MIA: This isn't from any dome I know. Where did you get it?
+- KAI: It was first prize.
+- NARRATOR: Nobody trusted him. But the race needs four drivers, and they only had three.
+- BOY: Jax? If we lose, where do we sleep?
+- JAX: We're not going to lose.
+- BOY: You came eleventh last year.
+- JAX: Eleventh is basically tenth.
+- BOY: Take my torch. In case it gets dark out there.
+- NARRATOR: It was the smallest light on the Moon. Remember it.
+- NARRATOR: 12 cities. 24 hours. One lap of the Moon. And every six hours, an air station, where you refill your tank. Miss one, and you're out.
+- NARRATOR: That's Vex, from Dome One. She's won nine years in a row.
+- VEX: Enjoy the dark, Dome Twelve.
+- CROWD: ★ 3… 2… 1…
+- NARRATOR: There's no sound on the Moon. So the drivers talk by radio, and the only engine you hear is your own.
+- NARRATOR: Things weigh six times less here. So when you jump, you really jump.
+- ZANE: I've got time for a sandwich.
+- NARRATOR: They passed one team on a ridge, two in a crater, and three in a cloud of dust.
+- ZANE: Left at Steve!
+- NARRATOR: By hour five, only one rover was still ahead of them. A gold one.
+- VEX: You're a long way from the back, little dome.
+- JAX: I got lost.
+- JAX: ★ WE'RE IN FIRST PLACE!
+- MIA: ★ LOOK OUT! THERE'S A CRATER!
+- ZANE: Is everybody okay?
+- MIA: We are. The back wheel isn't.
+- NARRATOR: One by one, eleven teams flew over their heads. First place to last place, in nine seconds.
+- BOY: Dad... why are the lights flickering?
+- DAD: Because we're in last place, son. Hold my hand.
+- MIA: Fixed! But we'll never catch them now.
+- ZANE: ★ KAI! WHERE ARE YOU GOING?
+- KAI: ★ To win.
+- NARRATOR: Jax had one second to choose. Follow the rules and finish last. Or follow Kai.
+- JAX: Hold on to something.
+- ZANE: There are no air stations out here! We have forty minutes left!
+- BOY: Dad? Where did Jax go?
+- MIA: Kai, that's a wall. Kai, that's a wall!
+- NARRATOR: Long ago, rivers of lava carved tunnels under the Moon. This one wasn't on any map.
+- MIA: Twenty minutes of air.
+- NARRATOR: And then the floor stopped.
+- JAX: How deep is that?
+- ZANE: I dropped my sandwich in. I'm still waiting for it to land.
+- JAX: Hold on to something. Again.
+- ZANE: Lava doesn't write.
+- JAX: Kai. How did you know this was here?
+- KAI: I helped dig it.
+- NARRATOR: Kai was fourteen. The tunnel was older than every city on the Moon.
+- MIA: Ten minutes. Kai, if you're wrong, we can't get back.
+- KAI: I'm not wrong.
+- NARRATOR: Mia checked the tanks. Hers was nearly empty. Kai's was still full.
+- MIA: Kai, have you been holding your breath?
+- KAI: Something like that.
+- NARRATOR: Nine minutes. Six. Four. And then, at the end of the tunnel, stars.
+- MIA: ★ Wait… this city isn't on the map.
+- KAI: ★ That's because this is where the first Moon Race took place.
+- ZANE: The first Moon Race was in Dome One. Everyone knows that.
+- KAI: That was the first one with humans in it.
+- NARRATOR: The doors were three times too tall. The stairs were too big to climb. And every handle was shaped for a hand with three fingers.
+- JAX: Who used to live here?
+- KAI: Used to?
+- MIA: Two minutes of air.
+- NARRATOR: It was too dark to see. So Jax switched on his brother's tiny yellow torch.
+- JAX: Guys? That symbol just blinked at me.
+- NARRATOR: One window lit up. Then ten. Then ten thousand.
+- MIA: There's air. Somebody just turned on the air. For us.
+- NARRATOR: They took off their helmets, and breathed. And right in front of them stood a giant golden statue of a winner.
+- ZANE: This statue is ten thousand years old.
+- MIA: Then why does it have Kai's face?
+- KAI: I told you. I've already won this race.
+- FIGURE: ★ Congratulations. You've finally found us.
+- ZANE: That is not a person.
+- JAX: That's an alien.
+- ALIEN: Welcome home, champion.
+- ALIEN: You live in our domes. You breathe our air. Did you never ask who built them?
+- MIA: The electricity. It all comes from here.
+- ALIEN: Every year, we gave you a race. And every year, you drove round in a circle. We were waiting for one team brave enough to leave the track.
+- ZANE: But Vex has won nine years in a row!
+- ALIEN: Nine years in a row, she missed the door.
+- JAX: So... we won?
+- ALIEN: No. You qualified.
+- MIA: Qualified for what?
+- ALIEN: This race also lasts 24 hours. The winner keeps the Moon.
+- JAX: We already live on the Moon!
+- ALIEN: You were borrowing it.
+- ZANE: And the loser?
+- BOY: Jax? The lights went out. All of them. The Mayor says we have air until tomorrow.
+- NARRATOR: It was the smallest light on the Moon. And now it was the only one they had.
+- JAX: Leave it with me.
+- NARRATOR: Four teenagers. Two broken rovers. Millions of people holding their breath. And drivers with three eyes, four arms, and ten thousand years of practice.
+- JAX: Zane, do we have a map?
+- ZANE: ★ No.
+- JAX: Mia, will the rovers hold?
+- MIA: ★ No.
+- JAX: Kai, do you know a shortcut?
+- KAI: I know all of them.
+- KAI: ★ Guys… I think we've just started another race.
+- ON SCREEN: ★ THE REAL MOON RACE BEGINS.
 
 ## Script
 
