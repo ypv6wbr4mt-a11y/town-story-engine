@@ -10,6 +10,7 @@ A clip folder with plan.json gets this story.py (make_video.py writes it):
 plan.json
 {
   "cast": {"leo": "red", "mia": "mia"},                 role -> avatar (assets/avatars_classic/<avatar> preferred)
+  "caption_base": 0.72,                                 optional: caption height, 0 top to 1 bottom (default 0.61)
   "beats": [
     {"text": "In this world, when you fall for someone, you literally fall.",   exact script words, in order
      "set": "school_front",                                                     render/sets.py, sets_school, setlib

@@ -473,6 +473,7 @@ for b in beats:                                                        # city bl
     if b.get("look") == "dome_night":
         b["look"] = {"exposure": 0.4, "sun": {"az": -25.0, "energy": 1.9, "color": "#aebcff"}, "ambient": {"color": "#5f74c8", "strength": 0.55}}
 plan = {
+    "caption_base": 0.72,      # a little lower than usual: clear of the eyes in close-ups
     "cast": {"jax": "jax", "mia": "mia", "zane": "zane", "kai": "kai_moon", "boy": "moon_boy", "dad": "dad", "mayor": "mayor", "mum": "mom",
              "gran": "grandma", "lily": "lily", "teach": "teacher", "doc": "doctor", "theo": "theo", "dex": "dex", "milo": "milo", "zoe": "zoe",
              "jax_s": "jax_suit", "mia_s": "mia_suit", "zane_s": "zane_suit", "kai_s": "kai_suit",

@@ -139,6 +139,10 @@ for k, w in enumerate(words):
     if text:
         caps.append([t0, t1, text, "word"])
 data = dict(fps=FPS, captions=caps, effects=[])
+base = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8")).get("caption_base") \
+    if os.path.exists(os.path.join(clip, "plan.json")) else None
+if base:                                       # plan "caption_base": this story's caption height (0 top, 1 bottom)
+    post.STYLES["word"]["base"] = float(base)
 post.captions(fdir, data)
 
 # ------------------------------------------------------------------ 4. audio + encode

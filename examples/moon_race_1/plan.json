@@ -1,4 +1,5 @@
 {
+ "caption_base": 0.72,
  "cast": {
   "jax": "jax",
   "mia": "mia",
