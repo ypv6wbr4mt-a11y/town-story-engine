@@ -10938,7 +10938,7 @@
     {
      "text": "OUT",
      "pos": [
-      4.6,
+      2.3,
       -3,
       10.2
      ],
@@ -18118,7 +18118,7 @@
      "pos": [
       0,
       -5,
-      9.6
+      10.7
      ],
      "color": "#3ddc84",
      "show": 0.1,
@@ -18789,11 +18789,10 @@
      "height": "ground",
      "az": 20,
      "world_az": true,
-     "amount": 0.1,
-     "kick": 1.4
+     "amount": 0.1
     },
     {
-     "at": 1.75,
+     "at": 1.4,
      "on": "prop:landing",
      "size": 0.335,
      "height": "ground",

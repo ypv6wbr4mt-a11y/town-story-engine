@@ -110,7 +110,7 @@ beat(t, set="moon_surface", look=NOD, lead=.1, place={"mia_s": [-1.2, -1, 25], "
 t = "Miss one, and you're out."
 beat(t, set="moon_surface", look=NOD, lead=.08, place={"dex": [-1.6, .5, 0]}, helmets={"dex": "#94a3b8"},
      props=[park("red", 3.6, -7, -20, name="stopped rover")], do=[do("dex", "face", 0, face="shock"), do("dex", "pose", W(t, "miss"), pose="hands_on_head", face="shock", keep=True)],
-     frames=[sd("out view", 1.4, -2, 0, 9.5, 5, 11)], signs=[{"text": "OUT", "pos": [4.6, -3, 10.2], "color": RED, "show": W(t, "out", off=-.05), "size": 2.1, "sfx": "ui_error"}],
+     frames=[sd("out view", 1.4, -2, 0, 9.5, 5, 11)], signs=[{"text": "OUT", "pos": [2.3, -3, 10.2], "color": RED, "show": W(t, "out", off=-.05), "size": 2.1, "sfx": "ui_error"}],
      shots=[shot(0, "prop:out view", "wide", "chest", 0, world_az=True, amount=.15)])
 
 t = "That's Vex, from Dome One."
@@ -197,7 +197,7 @@ t = "WE'RE IN FIRST PLACE!"
 beat("", dur=.78, after=.06, set="moon_surface", place={}, props=[rv("vex", drive(0, 1.0, -4.0, -17, -4, -8, 0, n=6), name="gold rover"), rv("team", drive(0, 1.0, 3.6, -26, 3.8, 0, 0, n=8), name="team rover")],
      frames=[sd("overtake", 0, -8, 0, 13, 6, 11)], sfx=[["whoosh", 0, .9], ["engine", 0, .8]], shots=[shot(0, "prop:overtake", "wide", "ground", 8, world_az=True, amount=.1)])
 cabin(t, "jax_s", "joy", lead=.15, others="joy", acts=[do("jax_s", "pose", .05, pose="both_arms_up", face="joy", keep=True), do("mia_s", "pose", .1, pose="both_arms_up", face="joy", keep=True), do("zane_s", "pose", .15, pose="both_arms_up", face="joy", keep=True)],
-      signs=[{"text": "1ST", "pos": [0, -5, 9.6], "color": GREEN, "show": .1, "size": 1.3}], sfx=[["cheer", .1, .5, 1.4], ["engine", 0, .4]],
+      signs=[{"text": "1ST", "pos": [0, -5, 10.7], "color": GREEN, "show": .1, "size": 1.3}], sfx=[["cheer", .1, .5, 1.4], ["engine", 0, .4]],
       shots=[shot(0, ["jax_s", "mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.15)])
 
 beat("", dur=.62, after=.06, set="moon_surface", place={}, props=[rv("team", [[0, 3.4, -13, 0, 0, 0], [.32, 3.2, -8, 0, .1, 0], [.62, 6.0, -3, -34, .4, -5]], name="team rover"), rv("vex", [[0, -5, -25, 4, 0, 0], [.32, -1.8, -17.6, -24, 0, 0], [.62, -3.5, -12, 6, 0, 0]], name="gold rover")],
@@ -210,7 +210,7 @@ beat("", dur=3.0, after=.05, set="moon_surface", look=NOD, place={},            
             {"prop": "rover_wheel", "name": "wheel", "pos": [1, -36, 2], "show": 1.42, "path": [[1.42, 1, -36, 20, 3, 0], [1.8, 5, -28, 30, 8, -200], [2.3, 8, -18, 40, 1.2, -400], [2.5, 8.6, -15.5, 44, 2.6, -470], [2.7, 9, -13, 50, 1.15, -560], [3, 9.4, -10, 60, 1.15, -650]]}],
      confetti=[{"at": 1.4, "area": [-8, -42, 10, -30], "z": 6, "n": 170, "dur": 1.8, "colors": ["#c9ccd4", "#a9abb3", "#8d9099"]}, {"at": 2.2, "area": [-10, -22, 10, -8], "z": 5, "n": 170, "dur": 1.6, "colors": ["#c9ccd4", "#a9abb3"]}],
      frames=[sd("tumble", 1.5, -40, 0, 14, 8, 15), sd("landing", 3, -15, 0, 15, 8, 10)], sfx=[["whoosh", 0, .8], ["metal_heavy", 1.4, 1.0], ["thud", 1.4, 1.0], ["whoosh", 1.5, .5], ["metal_heavy", 2.2, .8], ["thud", 2.2, 1.0]],
-     shots=[shot(0, "prop:tumble", "wide", "ground", 20, world_az=True, amount=.1, kick=1.4), shot(1.75, "prop:landing", "wide", "ground", 0, world_az=True, amount=.1, kick=2.2)])
+     shots=[shot(0, "prop:tumble", "wide", "ground", 20, world_az=True, amount=.1), shot(1.4, "prop:landing", "wide", "ground", 0, world_az=True, amount=.1, kick=2.2)])
 
 WRECK = [park("team", -5.5, -7, 24, name="broken rover"), {"prop": "rover_wheel", "name": "back wheel", "pos": [6.0, -1.5, .7], "yaw": 60}]
 t = "Is everybody okay?"
