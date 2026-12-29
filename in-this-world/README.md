@@ -17,6 +17,7 @@ All your story ideas, scripts, prompts and past sessions live here.
 | Lie Count | `stories/lie-count.md` | the `jessica-voice-and-lie-story` branch |
 | The Case of the Shrinking Coins | `stories/shrinking-coins.md` | the `jessica-voice-and-lie-story` branch |
 | In This Town, Time Is Money | `stories/time-is-money.md` | the `time-is-money` branch |
+| The 24-Hour Moon Race (part 1 made) | `stories/moon-race.md` | the `claude/nice-noether-x7fn4g` branch (`examples/moon_race_1`) |
 
 A "branch" is a saved version of the whole project. The drawings and plans for each video stay on their branch.
 
