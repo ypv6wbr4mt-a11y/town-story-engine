@@ -338,7 +338,7 @@ beat(t, set="lava_tunnel", look=SYM, lead=.6, place={"kai_s": [0, .6, 0]}, props
      signs=[{"text": "14", "over": "kai_s", "color": CYAN, "show": W(t, "fourteen"), "hide": W(t, "tunnel", off=-.1), "size": 1.2, "z": 7.4}, {"text": "10,000", "pos": [0, -10, 13], "color": AMBER, "show": W(t, "older"), "size": 1.4}],
      frames=[sd("old tunnel", 0, -8, 0, 15, 5, 17)], sfx=[["rise", 0, .4]], shots=[shot(0, "kai_s", "medium", "chest", 0, amount=.15), shot(W(t, "the", off=-.05), "prop:old tunnel", "wide", "ground", 0, world_az=True, move="pull", amount=.2)])
 t = "Ten minutes. Kai, if you're wrong, we can't get back."
-cabin(t, "mia_s", "worried", lead=.45, out="tunnel", alarm=True, others="worried", signs=AIR("AIR 0:10"), shots=[shot(0, ["mia_s", "jax_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.15), shot(W(t, "if", off=-.05), "mia_s", "close", "chest", -8, amount=.2)])
+cabin(t, "mia_s", "worried", lead=.45, out="tunnel", alarm=True, others="worried", signs=[dict(AIR("AIR 0:10")[0], hide=W(t, "if", off=-.05))], shots=[shot(0, ["mia_s", "jax_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.15), shot(W(t, "if", off=-.05), "mia_s", "close", "chest", -8, amount=.2)])
 cabin("I'm not wrong.", "kai_s", "neutral", lead=.25, out="tunnel", size="close")
 cabin("Mia checked the tanks. Hers was nearly empty.", "mia_s", "worried", mute=True, lead=.4, out="tunnel", alarm=True, others="worried", acts=[do("mia_s", "face", 0, face="worried"), do("mia_s", "look", .2, turn=30), do("mia_s", "look", "w4", turn=0, nod=16), do("mia_s", "face", "w6", face="shock")],
       signs=[{"text": "MIA 0:09", "pos": [2.3, -4, 8.6], "color": RED, "show": "w4", "size": .7, "sfx": "ui_error"}], shots=[shot(0, "mia_s", "medium", "chest", -6, amount=.2)])
