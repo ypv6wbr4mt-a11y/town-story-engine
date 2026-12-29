@@ -146,26 +146,26 @@ beat("", dur=3.0, after=.12, set="moon_start", place={},                        
      shots=[shot(0, "prop:launch", "wide", "ground", 0, world_az=True, amount=.15, kick=.1), shot(1.05, "prop:launch side", "wide", "ground", 32, world_az=True, amount=.15, kick=1.4)])
 
 t = "There's no sound on the Moon."
-beat(t, set="moon_surface", place={}, props=[rv("team", drive(0, 3, -7, -58, 4, -4, 12, n=14), name="team rover"), rv("orange", drive(0, 3, 9, -78, 13, -22, 6, n=12)), rv("teal", drive(0, 3, -14, -90, -10, -30, 6, n=12))],
-     frames=[sd("run", 0, -20, 0, 20, 8, 12)], sfx=[["whoosh", 0, .3]], shots=[shot(0, "prop:run", "wide", "ground", 18, world_az=True, amount=.15)])
+beat(t, set="moon_surface", place={}, props=[rv("team", drive(0, 3, -4, -30, 3, -5, 12, n=14), name="team rover"), rv("orange", drive(0, 3, 6, -52, 10, -19, 6, n=12)), rv("teal", drive(0, 3, -9, -66, -8, -28, 6, n=12))],
+     frames=[sd("run", 0, -12, 0, 14, 8, 10)], sfx=[["whoosh", 0, .3]], shots=[shot(0, "prop:run", "wide", "ground", 18, world_az=True, amount=.15)])
 t = "So the drivers talk by radio, and the only engine you hear is your own."
 cabin(t, "jax_s", "smug", mute=True, others="happy", lead=.06, sfx=[["ui_toggle", W(t, "radio"), .5], ["engine", W(t, "only"), .7], ["engine", W(t, "your"), .7]],
       acts=[do("mia_s", "look", .3, turn=30), do("mia_s", "face", W(t, "drivers"), face="talk"), do("mia_s", "face", W(t, "talk"), face="happy"), do("zane_s", "look", W(t, "radio"), turn=-20), do("jax_s", "face", W(t, "engine"), face="grin")],
       shots=[shot(0, ["jax_s", "mia_s"], "medium", "chest", 0, world_az=True, amount=.2), shot(W(t, "only", off=-.05), "jax_s", "close", "chest", 10, amount=.2)])
 
 t = "Things weigh six times less here. So when you jump, you really jump."
-J = hop_path(1.35, 4.4, -4, -70, 2, -8, 15, 6, tilt=20, n=22)
-beat(t, set="moon_surface", look=NOD, lead=.4, place={}, props=[rv("team", drive(0, 1.3, -5, -112, -4, -70, 6, n=8) + J, name="jump rover"), rv("green", drive(0, 1.6, 9, -120, 10, -76, 0, n=8) + hop_path(1.7, 4.4, 10, -76, 13, -14, 11, 0, tilt=16, n=18))],
+J = hop_path(1.35, 4.4, -4, -56, 2, -8, 15, 6, tilt=20, n=22)
+beat(t, set="moon_surface", look=NOD, lead=.4, place={}, props=[rv("team", drive(0, 1.3, -5, -86, -4, -56, 6, n=8) + J, name="jump rover"), rv("green", drive(0, 1.6, 9, -98, 10, -66, 0, n=8) + hop_path(1.7, 4.4, 10, -66, 13, -14, 11, 0, tilt=16, n=18))],
      frames=[sd("air time", 1, -34, 0, 22, 10, 26)], sfx=[["engine", 0, .6], ["rise", 1.4, .6], ["whoosh", W(t, "jump"), .6]],
      shots=[shot(0, "prop:air time", "wide", "ground", 20, world_az=True, amount=.15), shot(W(t, "jump", 1, .1), "prop:air time", "wide", "ground", -30, world_az=True, move="pull", amount=.15)])
 
 t = "I've got time for a sandwich."
 cabin(t, "zane_s", "happy", lead=.75, speed=14, acts=[do("zane_s", "hold", 0, item="sandwich"), do("jax_s", "look", W(t, "time"), turn=-20), do("jax_s", "face", W(t, "sandwich"), face="sus")], others="happy",
-      shots=[shot(0, "zane_s", "close", "chest", 4, amount=.18), shot(W(t, "sandwich", off=-.08), ["jax_s", "mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.12)])
+      shots=[shot(0, "zane_s", "medium", "chest", 4, amount=.18), shot(W(t, "sandwich", off=-.08), ["jax_s", "mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.12)])
 
 t = "They passed one team on a ridge,"
-beat(t, set="moon_surface", look=NOD, lead=.7, place={}, props=[rv("team", drive(0, 2.2, 6, -70, 4, -2, 0, n=14), name="team rover"), rv("purple", drive(0, 2.2, -6, -42, -7, -18, 0, n=10))],
-     signs=[{"text": "11TH", "pos": [0, -10, 14], "color": AMBER, "show": W(t, "passed"), "size": 1.9, "sfx": "ui_pop"}], frames=[sd("pass one", 0, -16, 0, 17, 8, 15)], sfx=[["whoosh", .3, .6], ["engine", .2, .6]],
+beat(t, set="moon_surface", look=NOD, lead=.7, place={}, props=[rv("team", drive(0, 2.2, 5, -46, 4, -3, 0, n=14), name="team rover"), rv("purple", drive(0, 2.2, -5, -28, -5.5, -14, 0, n=10))],
+     signs=[{"text": "11TH", "pos": [0, -10, 11.5], "color": AMBER, "show": W(t, "passed"), "size": 1.9, "sfx": "ui_pop"}], frames=[sd("pass one", 0, -9, 0, 14, 8, 15)], sfx=[["whoosh", .3, .6], ["engine", .2, .6]],
      shots=[shot(0, "prop:pass one", "wide", "ground", -14, world_az=True, amount=.12)])
 t = "two in a crater,"
 beat(t, set="moon_surface", place={}, look=NOD, props=[rv("team", clean(hop_path(-.4, 1.25, -2, -58, 3, -8, 9, 4, n=12)), name="team rover"), rv("green", drive(0, 1.6, -7, -38, -8, -33, 0, z0 := 6) if False else [[0, -8, -36, 20, -5.6, 8], [1.5, -7, -31, 20, -5.4, 8]]), rv("white", [[0, 8, -37, -14, -5.6, 6], [1.5, 7, -32, -14, -5.5, 6]])] if False else
@@ -173,43 +173,43 @@ beat(t, set="moon_surface", place={}, look=NOD, props=[rv("team", clean(hop_path
      signs=[{"text": "9TH", "pos": [0, -12, 16], "color": AMBER, "show": 0.05, "size": 1.9, "sfx": "ui_pop"}], frames=[sd("crater hop", 0, -24, -3, 20, 10, 22)], sfx=[["whoosh", 0, .7]],
      shots=[shot(0, "prop:crater hop", "wide", "high", 16, world_az=True, el=18, amount=.1)])
 t = "and three in a cloud of dust."
-beat(t, set="moon_surface", place={}, look=NOD, props=[rv("team", drive(0, 2, 0, -60, -1, 2, 0, n=12), name="team rover")] + [rv(n, drive(0, 2, x, -38, x, -20 - i * 3, 0, n=9)) for i, (n, x) in enumerate((("orange", -9), ("pink", 8.5), ("teal", 15.5)))],
+beat(t, set="moon_surface", place={}, look=NOD, props=[rv("team", drive(0, 2, 0, -40, -.6, -3, 0, n=12), name="team rover")] + [rv(n, drive(0, 2, x * .8, -30, x * .8, -14 - i * 3, 0, n=9)) for i, (n, x) in enumerate((("orange", -9), ("pink", 8.5), ("teal", 15.5)))],
      confetti=[{"at": 0.0, "area": [-14, -26, 16, -8], "z": 5, "n": 260, "dur": 2.4, "colors": ["#c9ccd4", "#a9abb3", "#8d9099"]}],
-     signs=[{"text": "2ND", "pos": [0, -10, 14.5], "color": GREEN, "show": W(t, "cloud"), "size": 1.9, "sfx": "ding"}], frames=[sd("dust pass", 1, -14, 0, 19, 8, 15)], sfx=[["engine", 0, .7], ["whoosh", .3, .6]],
+     signs=[{"text": "2ND", "pos": [0, -10, 11.5], "color": GREEN, "show": W(t, "cloud"), "size": 1.9, "sfx": "ding"}], frames=[sd("dust pass", 0, -8, 0, 14.5, 8, 14)], sfx=[["engine", 0, .7], ["whoosh", .3, .6]],
      shots=[shot(0, "prop:dust pass", "wide", "ground", 10, world_az=True, amount=.12)])
 
 t = "Left at Steve!"
 cabin(t, "zane_s", "happy", lead=.35, others="happy", acts=[do("zane_s", "point", W(t, "left"), xy=[-6, 6])], not_shown={"steve": "Steve is the very next picture"})
 beat("", dur=1.0, after=.08, set="moon_surface", look=NOD, place={}, props=[{"prop": "steve", "name": "steve", "pos": [3.6, -1, 0], "scale": 1.5},
-     rv("team", [[0, 6, -44, 0, 0, 0], [.35, 3, -28, -24, .1, 0], [.65, -5, -14, -22, 0, 1], [1.0, -7, 2, 10, .1, 0]], name="team rover")],
-     frames=[sd("round steve", .5, -3, 0, 11, 6, 9)], sfx=[["whoosh", 0, .8], ["engine", .1, .7], ["ding", .35, .5]], shots=[shot(0, "prop:round steve", "wide", "ground", 0, world_az=True, amount=.1)])
+     rv("team", [[0, 3, -30, 0, 0, 0], [.35, 0, -21, -24, .1, 0], [.65, -4, -11, -22, 0, 1], [1.0, -7, 2, 10, .1, 0]], name="team rover")],
+     frames=[sd("round steve", 2.2, -3, 0, 15, 6, 10)], sfx=[["whoosh", 0, .8], ["engine", .1, .7], ["ding", .35, .5]], shots=[shot(0, "prop:round steve", "wide", "ground", 0, world_az=True, amount=.1)])
 
 t = "By hour five, only one rover was still ahead of them. A gold one."
-beat(t, set="moon_surface", place={}, props=[rv("vex", drive(0, 4.4, -5, -46, 5, 4, 8, n=20), name="gold rover"), rv("team", drive(0, 4.4, 6, -96, -6, -24, -6, n=20), name="team rover")],
+beat(t, set="moon_surface", place={}, props=[rv("vex", drive(0, 4.4, -4, -32, 3, -3, 8, n=20), name="gold rover"), rv("team", drive(0, 4.4, 5, -62, -6, -19, -6, n=20), name="team rover")],
      signs=[{"text": "HOUR 5", "pos": [0, -12, 15], "color": CYAN, "show": .05, "hide": W(t, "only"), "size": 1.8}],
-     frames=[sd("chase", 0, -20, 0, 18, 8, 16), sd("gold lead", 1.6, -9, 0, 12, 6, 9)], sfx=[["engine", 0, .7], ["engine", 1.4, .7], ["rise", W(t, "gold"), .5]],
+     frames=[sd("chase", 0, -13, 0, 14, 8, 14), sd("gold lead", 1.6, -9, 0, 12, 6, 9)], sfx=[["engine", 0, .7], ["engine", 1.4, .7], ["rise", W(t, "gold"), .5]],
      shots=[shot(0, "prop:chase", "wide", "ground", 16, world_az=True, amount=.12), shot(W(t, "a", off=-.1), "prop:gold lead", "wide", "ground", -12, world_az=True, amount=.12)])
 
 cabin("You're a long way from the back, little dome.", "vex", "smug", lead=.35, size="medium", not_shown={"dome": "she means the Dome Twelve team"}, acts=[do("vex", "look", .3, turn=28), do("vex", "pose", 0, pose={"larm.swing": 52, "rarm.swing": 46, "rarm.raise": 26}, keep=True)])
 cabin("I got lost.", "jax_s", "smug", lead=.2, size="close", acts=[do("jax_s", "look", 0, turn=-26)])
 
 t = "WE'RE IN FIRST PLACE!"
-beat("", dur=.78, after=.06, set="moon_surface", place={}, props=[rv("vex", drive(0, 1.0, -5.0, -26, -5, -12, 0, n=6), name="gold rover"), rv("team", drive(0, 1.0, 4.2, -46, 4.2, 0, 0, n=8), name="team rover")],
-     frames=[sd("overtake", 0, -14, 0, 14, 6, 11)], sfx=[["whoosh", 0, .9], ["engine", 0, .8]], shots=[shot(0, "prop:overtake", "wide", "ground", 8, world_az=True, amount=.1)])
+beat("", dur=.78, after=.06, set="moon_surface", place={}, props=[rv("vex", drive(0, 1.0, -4.0, -17, -4, -8, 0, n=6), name="gold rover"), rv("team", drive(0, 1.0, 3.6, -26, 3.8, 0, 0, n=8), name="team rover")],
+     frames=[sd("overtake", 0, -8, 0, 13, 6, 11)], sfx=[["whoosh", 0, .9], ["engine", 0, .8]], shots=[shot(0, "prop:overtake", "wide", "ground", 8, world_az=True, amount=.1)])
 cabin(t, "jax_s", "joy", lead=.15, others="joy", acts=[do("jax_s", "pose", .05, pose="both_arms_up", face="joy", keep=True), do("mia_s", "pose", .1, pose="both_arms_up", face="joy", keep=True), do("zane_s", "pose", .15, pose="both_arms_up", face="joy", keep=True)],
       signs=[{"text": "1ST", "pos": [0, -5, 9.6], "color": GREEN, "show": .1, "size": 1.3}], sfx=[["cheer", .1, .5, 1.4], ["engine", 0, .4]],
       shots=[shot(0, ["jax_s", "mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.15)])
 
 beat("", dur=.62, after=.06, set="moon_surface", place={}, props=[rv("team", [[0, 3.4, -13, 0, 0, 0], [.32, 3.2, -8, 0, .1, 0], [.62, 6.0, -3, -34, .4, -5]], name="team rover"), rv("vex", [[0, -5, -25, 4, 0, 0], [.32, -1.8, -17.6, -24, 0, 0], [.62, -3.5, -12, 6, 0, 0]], name="gold rover")],
-     frames=[sd("nudge", 1, -9, 0, 13, 6, 9)], sfx=[["engine", 0, .7], ["metal_heavy", .32, 1.0], ["thud", .32, .9]], shots=[shot(0, "prop:nudge", "wide", "ground", -14, world_az=True, amount=.1, kick=.32)])
+     frames=[sd("nudge", .8, -8, 0, 11, 6, 9)], sfx=[["engine", 0, .7], ["metal_heavy", .32, 1.0], ["thud", .32, .9]], shots=[shot(0, "prop:nudge", "wide", "ground", -14, world_az=True, amount=.1, kick=.32)])
 t = "LOOK OUT! THERE'S A CRATER!"
 cabin(t, "mia_s", "shock", lead=.12, others="shock", alarm=True, not_shown={"crater": "they fall into it in the very next picture"}, acts=[do("mia_s", "point", W(t, "out"), xy=[1, 12]), do("zane_s", "pose", .1, pose="hands_on_head", face="scream", keep=True)], sfx=[["ui_error", 0, .5], ["engine", 0, .5]])
 beat("", dur=3.0, after=.05, set="moon_surface", look=NOD, place={},                                  # the tumble: two bounces, lands on its wheels
-     props=[rv("team", [[0, 3, -76, 0, 2, -8], [.35, 2.6, -66, 10, 7, 30], [.8, 2, -53, 30, 9.5, 120], [1.15, 1.2, -44, 50, 5, 215], [1.4, .8, -38, 60, 1.6, 270], [1.75, .4, -30, 80, 5.6, 330],
+     props=[rv("team", [[0, 3, -62, 0, 3, -8], [.35, 2.6, -57, 10, 7, 30], [.8, 2, -50, 30, 9.5, 120], [1.15, 1.2, -44, 50, 5, 215], [1.4, .8, -38, 60, 1.6, 270], [1.75, .4, -30, 80, 5.6, 330],
                         [2.05, 0, -22, 60, 2.6, 354], [2.2, 0, -18, 45, .2, 360], [2.35, 0, -16, 40, .9, 362], [2.5, 0, -14.6, 36, 0, 360], [3, 0, -14, 34, 0, 360]], name="tumbling rover"),
             {"prop": "rover_wheel", "name": "wheel", "pos": [1, -36, 2], "show": 1.42, "path": [[1.42, 1, -36, 20, 3, 0], [1.8, 5, -28, 30, 8, -200], [2.3, 8, -18, 40, 1.2, -400], [2.5, 8.6, -15.5, 44, 2.6, -470], [2.7, 9, -13, 50, 1.15, -560], [3, 9.4, -10, 60, 1.15, -650]]}],
      confetti=[{"at": 1.4, "area": [-8, -42, 10, -30], "z": 6, "n": 170, "dur": 1.8, "colors": ["#c9ccd4", "#a9abb3", "#8d9099"]}, {"at": 2.2, "area": [-10, -22, 10, -8], "z": 5, "n": 170, "dur": 1.6, "colors": ["#c9ccd4", "#a9abb3"]}],
-     frames=[sd("tumble", 1.5, -36, 0, 20, 8, 17), sd("landing", 3, -15, 0, 15, 8, 10)], sfx=[["whoosh", 0, .8], ["metal_heavy", 1.4, 1.0], ["thud", 1.4, 1.0], ["whoosh", 1.5, .5], ["metal_heavy", 2.2, .8], ["thud", 2.2, 1.0]],
+     frames=[sd("tumble", 1.5, -40, 0, 14, 8, 15), sd("landing", 3, -15, 0, 15, 8, 10)], sfx=[["whoosh", 0, .8], ["metal_heavy", 1.4, 1.0], ["thud", 1.4, 1.0], ["whoosh", 1.5, .5], ["metal_heavy", 2.2, .8], ["thud", 2.2, 1.0]],
      shots=[shot(0, "prop:tumble", "wide", "ground", 20, world_az=True, amount=.1, kick=1.4), shot(1.75, "prop:landing", "wide", "ground", 0, world_az=True, amount=.1, kick=2.2)])
 
 WRECK = [park("team", -5.5, -7, 24, name="broken rover"), {"prop": "rover_wheel", "name": "back wheel", "pos": [6.0, -1.5, .7], "yaw": 60}]
@@ -222,10 +222,10 @@ beat(t, set="moon_surface", look=NOD, lead=.25, place={"mia_s": [1.4, .6, 5], "j
 
 t = "One by one, eleven teams flew over their heads."
 eleven = ["vex", "red", "green", "purple", "white", "orange", "teal", "pink", "blue", "gold", "kai"]
-beat(t, set="moon_surface", look=NOD, lead=.45, not_shown={"flew": "the rovers fly over on their jumps"}, place={"mia_s": [2.2, 1.4, 0], "jax_s": [-2.0, 1.4, 0], "zane_s": [5.8, .6, 0]}, props=[park("team", -7.5, -6, 24, name="broken rover")]
+beat(t, set="moon_surface", look=NOD, lead=.45, not_shown={"flew": "the rovers fly over on their jumps"}, place={"mia_s": [0, -9, 0], "jax_s": [-4.0, -9, 0], "zane_s": [4.0, -9.6, 0]}, props=[park("team", -8.5, -17, 24, name="broken rover")]
      + [rv(n, [[0, (i % 5 - 2) * 7.5, -90, 0, -30, 0]] * (i > 0) + hop_path(.02 + .22 * i, 1.5 + .22 * i, (i % 5 - 2) * 7.5, -60, (i % 5 - 2) * 6.2, 34, 15 + (i * 5) % 7, 0, tilt=14, n=12), name="jumper") for i, n in enumerate(eleven[:10])],
      do=[do(w, "pose", .1 + .08 * i, pose={"head.nod": -30, "torso.pitch": -8}, face="shock", keep=True) for i, w in enumerate(("mia_s", "jax_s", "zane_s"))] + [do("jax_s", "look", W(t, "eleven"), turn=20, nod=-24)],
-     frames=[sd("flyover", 0, -4, 0, 15, 5, 22)], sfx=[["whoosh", .3 + .3 * i, .6] for i in range(8)],
+     frames=[sd("flyover", 0, -12, 0, 14, 5, 22)], sfx=[["whoosh", .3 + .3 * i, .6] for i in range(8)],
      shots=[shot(0, "prop:flyover", "wide", "ground", 0, world_az=True, amount=.12)])
 t = "First place to last place, in nine seconds."
 beat(t, set="moon_surface", look=NOD, place={"mia_s": [2.2, 1.4, 0], "jax_s": [-2.0, 1.4, 0], "zane_s": [6.0, .8, 0]}, props=[park("team", -7.5, -6, 24, name="broken rover")],
@@ -308,26 +308,26 @@ cabin("Twenty minutes of air.", "mia_s", "worried", lead=.4, out="tunnel", other
 
 t = "And then the floor stopped."
 beat(t, set="lava_tunnel", look={"crack": True}, lead=.45, place={}, props=[rv("kai", drive(0, 1.0, -7, -78, -6, -42, 0, n=8) + [[1.25, -6, -40.5, 0, 0, -4], [1.5, -6, -40.2, 0, 0, 0]], name="kai's rover"), rv("team", drive(0, 1.1, 7, -90, 6.5, -44, 0, n=8) + [[1.4, 6.5, -41.6, 0, 0, -4], [1.7, 6.5, -41.2, 0, 0, 0]], name="team rover")],
-     frames=[sd("the crack", 0, -30, -4, 22, 12, 21)], sfx=[["engine", 0, .6], ["whoosh", .9, .8], ["thud", 1.25, .5]], shots=[shot(0, "prop:the crack", "wide", "high", 10, world_az=True, el=20, amount=.2)])
+     frames=[sd("the crack", 0, -26, -3, 22, 10, 20)], sfx=[["engine", 0, .6], ["whoosh", .9, .8], ["thud", 1.25, .5]], shots=[shot(0, "prop:the crack", "wide", 17, 6, world_az=True, amount=.2)])
 EDGE = {"jax_s": [-2.2, -11.2, 0], "zane_s": [2.2, -11.2, 0]}
 t = "How deep is that?"
 beat(t, set="lava_tunnel", look={"crack": True}, lead=.3, place=EDGE, props=[park("team", 8.5, -42, 10, name="team rover")], do=talk("jax_s", t, "worried") + [do("jax_s", "look", .1, nod=24), do("zane_s", "hold", 0, item="sandwich"), do("zane_s", "face", 0, face="worried"), do("zane_s", "look", .2, nod=20)],
      shots=[shot(0, ["jax_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.15)])
 t = "I dropped my sandwich in. I'm still waiting for it to land."
 beat(t, set="lava_tunnel", look={"crack": True}, lead=.2, place=EDGE, props=[park("team", 8.5, -42, 10, name="team rover"), {"prop": "sandwich", "name": "sandwich", "pos": [4.6, -15.5, 3], "scale": 1.3, "path": [[0, 4.6, -15.4, 0, 3.4, 0], [.35, 4.7, -15.8, 40, 3.0, 40], [1.0, 4.9, -16.4, 100, .6, 120], [1.6, 5, -17, 160, -6, 240], [2.0, 5, -17, 200, -14, 300]]}],
-     do=talk("zane_s", t, "sad") + [do("zane_s", "point", W(t, "dropped"), xy=[5, -16]), do("zane_s", "look", W(t, "still"), nod=20), do("zane_s", "pose", W(t, "land"), pose="shrug", keep=True), do("jax_s", "face", 0, face="shock"), do("jax_s", "look", .2, turn=-30, nod=14)],
+     do=talk("zane_s", t, "sad") + [do("zane_s", "point", W(t, "dropped"), xy=[5, -16]), do("zane_s", "look", W(t, "still"), nod=7), do("zane_s", "pose", W(t, "land"), pose="shrug", keep=True), do("jax_s", "face", 0, face="shock"), do("jax_s", "look", .2, turn=-30, nod=14)],
      sfx=[["whoosh", .2, .4]], shots=[shot(0, ["zane_s", "prop:sandwich"], "medium", "chest", 10, world_az=True, amount=.1), shot(W(t, "i'm", off=-.05), "zane_s", "close", "chest", -6, amount=.15)])
 cabin("Hold on to something. Again.", "jax_s", "grin", lead=.35, out="tunnel", speed=22, others="scream", acts=[do("mia_s", "pose", W("Hold on to something. Again.", "something"), pose="hands_on_head", keep=True)], sfx=[["engine", .2, 1.0]],
       shots=[shot(0, "jax_s", "close", "chest", 8, amount=.2), shot(W("Hold on to something. Again.", "again", off=-.08), ["jax_s", "mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.12)])
 beat("", dur=2.15, after=.06, set="lava_tunnel", look={"crack": True}, place={},                       # the big jump over the crack
-     props=[rv("kai", clean(hop_path(-.15, 1.35, -6, -46, -6, -2, 7.5, 0, tilt=17)) + drive(1.4, 2.15, -6, 0, -5, 18, 0, n=4), name="kai's rover"), rv("team", [[0, 6.5, -62, 0, 0, 0]] + hop_path(.35, 1.95, 6.5, -48, 6, -3, 8.5, 0, tilt=17) + drive(2.0, 2.2, 6, -2, 6, 3, 0, n=2), name="team rover")],
-     frames=[sd("leap", 0, -22, -3, 22, 10, 21)], sfx=[["engine", 0, .9], ["rise", 0, .7], ["whoosh", .4, .8], ["thud", 1.35, .9], ["thud", 1.95, 1.0]], shots=[shot(0, "prop:leap", "wide", "ground", 8, world_az=True, amount=.12, kick=1.95)])
+     props=[rv("kai", clean(hop_path(-.15, 1.35, -6, -46, -6, -2, 7.5, 0, tilt=17)) + drive(1.4, 2.15, -6, -2, -6, 3, 0, n=4), name="kai's rover"), rv("team", [[0, 6.5, -62, 0, 0, 0]] + hop_path(.35, 1.95, 6.5, -48, 6, -3, 8.5, 0, tilt=17) + drive(2.0, 2.2, 6, -2, 6, 3, 0, n=2), name="team rover")],
+     frames=[sd("leap", 0, -22, -3, 22, 10, 21)], sfx=[["engine", 0, .9], ["rise", 0, .7], ["whoosh", .4, .8], ["thud", 1.35, .9], ["thud", 1.95, 1.0]], shots=[shot(0, "prop:leap", "wide", 13, 8, world_az=True, amount=.12, kick=1.95)])
 
 SYM = {"symbols": True, "big": True}
 BACKR = [park("team", -9.5, -9, 16, name="team rover"), park("kai", 10.5, -9, -16, name="kai's rover")]
 t = "Lava doesn't write."
-beat(t, set="lava_tunnel", look=SYM, lead=.4, not_shown={"lava": "the lava tunnel is all around them"}, place={"zane_s": [-1.6, 1, 0], "jax_s": [2.8, .2, 0]}, props=BACKR, do=talk("zane_s", t, "sus") + [do("zane_s", "look", 0, turn=20, nod=-16), do("zane_s", "point", .15, xy=[0, -30]), do("jax_s", "face", 0, face="shock"), do("jax_s", "look", .1, nod=-18)],
-     sfx=[["sparkle", 0, .5]], frames=[sd("writing", 0, -12, 0, 15, 5, 19)], shots=[shot(0, "prop:writing", "wide", "ground", 0, world_az=True, amount=.2)])
+beat(t, set="lava_tunnel", look=SYM, lead=.4, not_shown={"lava": "the lava tunnel is all around them"}, place={"zane_s": [-2.6, -9, 0], "jax_s": [3.0, -9.6, 0]}, props=[], do=talk("zane_s", t, "sus") + [do("zane_s", "look", 0, turn=20, nod=-16), do("zane_s", "pose", .15, pose={"larm.raise": 120}, keep=True), do("jax_s", "face", 0, face="shock"), do("jax_s", "look", .1, nod=-18)],
+     sfx=[["sparkle", 0, .5]], frames=[sd("writing", 0, -13, 0, 12, 5, 19)], shots=[shot(0, "prop:writing", "wide", "ground", 0, world_az=True, amount=.2)])
 t = "Kai. How did you know this was here?"
 beat(t, set="lava_tunnel", look=SYM, lead=.55, place={"jax_s": [-2.6, 1.6, -18], "kai_s": [3.0, 1.2, 28]}, props=BACKR, do=talk("jax_s", t, "sus") + [do("jax_s", "look", 0, turn=-14), do("kai_s", "face", 0, face="blank"), do("jax_s", "pose", W(t, "how"), pose={"larm.raise": 34, "larm.swing": 30}, keep=True)],
      shots=[shot(0, ["jax_s", "kai_s"], "medium", "chest", 0, world_az=True, amount=.2)])
@@ -358,7 +358,7 @@ TW = lambda n: {"prop": "alien_towers_%d" % n, "name": "tall towers", "pos": [0,
 ALLV = {"jax_s": [-5.4, 1, 0], "mia_s": [-1.8, 1.6, 0], "zane_s": [1.8, 1.6, 0], "kai_s": [5.4, 1, 0]}
 t = "Wait… this city isn't on the map."
 beat(t, set="alien_city", lead=3.75, place={"mia_s": [-1.6, 4, 0], "zane_s": [3.2, 2.6, 0]}, props=[TW(0), rv("kai", drive(0, 1.6, -14, 40, -9.5, -4, 184, n=8), name="kai's rover"), rv("team", drive(.1, 2.0, 15, 52, 10.5, -3, 178, n=8), name="team rover")],
-     do=talk("mia_s", t, "shock") + [do("mia_s", "face", 0, face="shock"), do("mia_s", "look", 2.6, turn=30, nod=-14), do("mia_s", "look", W(t, "isn't"), turn=0), do("zane_s", "face", 0, face="shock"), do("zane_s", "look", 2.7, turn=-24, nod=-16)],
+     do=[do("mia_s", "hide", 0), do("mia_s", "show", 3.4), do("zane_s", "hide", 0), do("zane_s", "show", 3.4)] + talk("mia_s", t, "shock") + [do("mia_s", "face", 0, face="shock"), do("mia_s", "look", 2.6, turn=30, nod=-14), do("mia_s", "look", W(t, "isn't"), turn=0), do("zane_s", "face", 0, face="shock"), do("zane_s", "look", 2.7, turn=-24, nod=-16)],
      not_shown={"map": "there is no map of it: that is the line"}, frames=[sd("dead city", 0, -60, 0, 120, 20, 108), sd("dead city near", 0, -50, 0, 74, 14, 74)], sfx=[["engine", 0, .5], ["rise", .3, .7], ["powerdown", 1.6, .4], ["thud", 1.7, .6]],
      shots=[shot(0, "prop:dead city", "wide", "ground", 0, world_az=True, move="push", amount=.2), shot(2.05, "prop:dead city near", "wide", "ground", 24, world_az=True, amount=.2), shot(W(t, "wait", off=-.2), "mia_s", "medium", "chest", -8, amount=.2)])
 t = "That's because this is where the first Moon Race took place."
@@ -373,7 +373,7 @@ beat(t, set="alien_city", lead=.35, place={"kai_s": [0, 4.4, 0]}, props=[TW(0)] 
 beat("", dur=1.0, after=.15, set="alien_city", place={k: ALLV[k] for k in ("jax_s", "mia_s", "zane_s")}, props=[TW(0)] + CITYR[1:], do=[do(w, "face", 0, face="shock") for w in ("jax_s", "mia_s", "zane_s")] + [do("jax_s", "look", .3, turn=-24), do("zane_s", "look", .4, turn=24)],
      sfx=[["thud", .1, .3]], shots=[shot(0, ["jax_s", "mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.15)])
 t = "The doors were three times too tall."
-beat(t, set="alien_city", look={"feature": "door"}, lead=.4, place={"jax_s": [-3.4, -8, 170], "mia_s": [2.6, -7.4, -10]}, props=[TW(0), {"prop": "steve", "name": "door", "pos": [0, 60, -20]}] if False else [TW(0)], do=[do("jax_s", "look", 0, nod=-24), do("mia_s", "face", 0, face="shock"), do("mia_s", "look", .1, nod=-20)],
+beat(t, set="alien_city", look={"feature": "door"}, lead=.4, place={"jax_s": [-3.4, -11.4, 20], "mia_s": [3.2, -11.2, -10]}, props=[TW(0), {"prop": "steve", "name": "door", "pos": [0, 60, -20]}] if False else [TW(0)], do=[do("jax_s", "look", 0, nod=-24), do("mia_s", "face", 0, face="shock"), do("mia_s", "look", .1, nod=-20)],
      frames=[sd("doors", 0, -13, 0, 19, 4, 27)], sfx=[["whoosh", 0, .3]], shots=[shot(0, "prop:doors", "wide", "ground", 0, world_az=True, amount=.15)])
 t = "The stairs were too big to climb."
 beat(t, set="alien_city", look={"feature": "stairs"}, place={"zane_s": [-1.6, -7.4, 0], "jax_s": [3.6, -7.0, 0]}, props=[TW(0)], do=[do("zane_s", "hop", .1), do("zane_s", "hop", .85), do("zane_s", "face", 0, face="angry"), do("zane_s", "pose", W(t, "climb"), pose="shrug", face="sad", keep=True), do("jax_s", "face", 0, face="shock"), do("jax_s", "look", .2, turn=30)],
@@ -386,11 +386,11 @@ beat(t, set="alien_city", lead=.45, place={"jax_s": [-2.2, 3, -10], "kai_s": [3.
 beat("Used to?", set="alien_city", lead=.35, place={"kai_s": [0, 4.4, 0]}, props=[TW(0)] + CITYR, do=talk("kai_s", "Used to?", "smug") + [do("kai_s", "pose", 0, pose={"head.tilt": 9}, keep=True)], shots=[shot(0, "kai_s", "xclose", "chest", 0, amount=.2)])
 t = "Two minutes of air."
 beat(t, set="alien_city", lead=.6, place={"mia_s": [0, 3, 0], "zane_s": [4, 2, 14]}, props=[TW(0)] + CITYR, do=talk("mia_s", t, "worried") + [do("mia_s", "pose", 0, pose={"larm.swing": 66, "larm.raise": -8, "head.nod": 12}, keep=True), do("zane_s", "pose", .3, pose="hands_on_head", face="scream", keep=True)],
-     signs=[{"text": "AIR 0:02", "over": "mia_s", "color": RED, "show": .1, "size": .95, "z": 7.7, "sfx": "ui_error"}], shots=[shot(0, ["mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.18)])
+     signs=[{"text": "AIR 0:02", "pos": [2, 2, 8.0], "color": RED, "show": .1, "size": .95, "sfx": "ui_error"}], shots=[shot(0, ["mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.18)])
 WALL = {"feature": "wall"}
 t = "It was too dark to see. So Jax switched on his brother's tiny yellow torch."
 beat(t, set="alien_city", not_shown={}, look=dict(WALL, exposure=-.3), lead=.4, place={"jax_s": [-1, -4.6, 10]}, props=[TW(0)], do=[do("jax_s", "face", 0, face="worried"), do("jax_s", "look", .2, turn=30), do("jax_s", "look", W(t, "dark"), turn=-30), do("jax_s", "look", W(t, "switched"), turn=0, nod=6), do("jax_s", "hold", W(t, "switched"), item="torch"), do("jax_s", "face", W(t, "torch"), face="happy")],
-     sfx=[["ui_toggle", W(t, "switched"), .8], ["sparkle", W(t, "torch"), .5]], shots=[shot(0, "jax_s", "wide", "chest", 0, amount=.2), shot(W(t, "switched", off=-.06), "jax_s", "medium", "chest", -12, amount=.2), shot(W(t, "tiny", off=-.05), "jax_s", "close", "chest", 8, amount=.15)])
+     sfx=[["ui_toggle", W(t, "switched"), .8], ["sparkle", W(t, "torch"), .5]], shots=[shot(0, "jax_s", "wide", "chest", 0, amount=.2), shot(W(t, "switched", off=-.06), "jax_s", "medium", "chest", -12, amount=.2), shot(W(t, "tiny", off=-.05), "jax_s", "medium", "chest", 10, amount=.3)])
 t = "Guys? That symbol just blinked at me."
 GL = lambda ts: [{"prop": "glyph_big", "name": "symbol", "pos": [0, -14.6, 8.6], "show": a, "hide": b} for a, b in ts]
 beat(t, set="alien_city", look=dict(WALL, exposure=-.15), lead=.7, place={"jax_s": [-2.6, -7.0, -14]}, props=[TW(0)] + GL([(.25, .5), (W(t, "symbol"), W(t, "just")), (W(t, "blinked"), W(t, "at", off=.1)), (W(t, "me"), 9)]),
@@ -405,7 +405,7 @@ ON = {"power": True}
 L3 = [TW(3)]
 t = "There's air. Somebody just turned on the air. For us."
 beat(t, set="alien_city", look=ON, lead=.7, place={"mia_s": [-1.4, 3.4, 0], "zane_s": [3.0, 2.4, 14]}, props=L3 + CITYR, do=talk("mia_s", t, "shock") + [do("mia_s", "pose", 0, pose={"larm.swing": 66, "larm.raise": -8, "head.nod": 12}, hold=1.6), do("mia_s", "look", W(t, "somebody"), turn=30, nod=-10), do("zane_s", "face", 0, face="shock"), do("zane_s", "look", .3, turn=-20, nod=-16)],
-     signs=[{"text": "AIR 0:01", "over": "mia_s", "color": RED, "show": 0.0, "hide": .45, "size": .95, "z": 7.7}, {"text": "AIR OK", "over": "mia_s", "color": GREEN, "show": .45, "size": .95, "z": 7.7, "sfx": "ding"}],
+     signs=[{"text": "AIR 0:01", "pos": [.8, 2, 8.0], "color": RED, "show": 0.0, "hide": .45, "size": .95}, {"text": "AIR OK", "pos": [.8, 2, 8.0], "color": GREEN, "show": .45, "hide": W(t, "for", off=-.05), "size": .95, "sfx": "ding"}],
      shots=[shot(0, ["mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.15), shot(W(t, "for", off=-.05), "mia_s", "close", "chest", -8, amount=.15)])
 t = "They took off their helmets, and breathed."
 OPEN = {"jax_s": False, "mia_s": False, "zane_s": False, "kai_s": False}
@@ -441,7 +441,7 @@ beat("", dur=2.55, after=.1, set="alien_city", look=ON, helmets=A_, place={"alie
      shots=[shot(0, "prop:reach", "wide", "ground", 14, world_az=True, amount=.15), shot(1.25, "prop:step out", "wide", "ground", 0, world_az=True, amount=.2)])
 t = "That is not a person."
 HIDE = {"jax_s": [0, 3.4, 0], "mia_s": [-2.5, 1.2, 0], "zane_s": [2.6, .4, 0]}
-beat(t, set="alien_city", look=ON, helmets=OPEN, lead=.12, place=HIDE, props=L3, do=talk("zane_s", t, "shock") + [do("zane_s", "pose", 0, pose={"torso.pitch": 14, "arms.swing": [60, 60]}, keep=True), do("mia_s", "face", 0, face="shock"), do("jax_s", "face", 0, face="shock")], shots=[shot(0, "zane_s", "medium", "chest", 6, amount=.2)])
+beat(t, set="alien_city", look=ON, helmets=OPEN, lead=.12, place=dict(HIDE, zane_s=[3.6, 2.2, 0], jax_s=[-1.6, 1.0, 0], mia_s=[-4.8, .6, 0]), props=L3, do=talk("zane_s", t, "shock") + [do("zane_s", "pose", 0, pose={"torso.pitch": 14, "arms.swing": [60, 60]}, keep=True), do("mia_s", "face", 0, face="shock"), do("jax_s", "face", 0, face="shock")], shots=[shot(0, "zane_s", "medium", "chest", 6, amount=.2)])
 t = "That's an alien."
 beat(t, set="alien_city", look=ON, helmets=OPEN, lead=.2, place=HIDE, props=L3, do=talk("jax_s", t, "shock") + [do("jax_s", "point", 0, xy=[0, 12]), do("mia_s", "face", 0, face="scream"), do("zane_s", "face", 0, face="scream")], shots=[shot(0, ["jax_s", "mia_s", "zane_s"], "medium", "chest", 0, world_az=True, amount=.15)])
 
@@ -469,7 +469,7 @@ t = "Every year, we gave you a race. And every year, you drove round in a circle
 al("Every year, we gave you a race.", .4, acts=[do("alien", "pose", "w3", pose={"arms.raise": [50, 50], "arms.swing": [24, 24]}, hold=1.0)], not_shown={"race": "the race round the map is the next picture"})
 t = "And every year, you drove round in a circle."
 ring = [[round(.0 + 3.4 * i / 24, 2), 8.2 * math.sin(math.radians(i * 22)), -11.9, 0, 12.5 + 8.2 * math.cos(math.radians(i * 22)), 0] for i in range(25)]
-beat(t, set="alien_city", look=ON, helmets=OPEN, not_shown={"circle": "the little rovers race round the map"}, place={}, props=L3 + [MAP(12)] + [dict(rv(n, [[k[0], ring[(j - 2 * q) % 25][1] if j >= 2 * q else ring[0][1], -11.9 + .3 * q, 0, ring[max(0, j - 2 * q)][4], 0] for j, k in enumerate(ring)], name="little rovers"), scale=.22) for q, n in enumerate(("gold", "red", "blue"))],
+beat(t, set="alien_city", look=ON, helmets=OPEN, not_shown={"circle": "the little rovers race round the map"}, place={}, props=L3 + [MAP(12)] + [dict(rv(n, [[k[0], ring[(j - 2 * q) % 25][1] if j >= 2 * q else ring[0][1], -10.9 + .3 * q, 0, ring[max(0, j - 2 * q)][4], 0] for j, k in enumerate(ring)], name="little rovers"), scale=.42) for q, n in enumerate(("gold", "red", "blue"))],
      frames=[sd("map ring", 0, -12, 2, 15, 3, 22)], sfx=[["whoosh", 0, .4], ["engine", .2, .3]], shots=[shot(0, "prop:map ring", "wide", "chest", 0, world_az=True, amount=.2)])
 t = "We were waiting for one team brave enough to leave the track."
 al(t, .08, acts=[do("alien", "point", W(t, "one"), xy=[1, 12])], shots=[shot(0, "alien", "medium", "chest", -8, amount=.15), shot(W(t, "brave", off=-.05), "alien", "close", "chest", 6, amount=.2)])
@@ -505,7 +505,7 @@ beat(t, set="dome_city", look=dict(OFF, exposure=.1), lead=.65, place={"boy": [-
 t = "It was the smallest light on the Moon. And now it was the only one they had."
 TC = {"power": True, "exposure": -.45}
 beat(t, set="alien_city", look=TC, helmets=OPEN, lead=.7, place={"jax_s": [0, 3, 0]}, props=[TW(0)], do=[do("jax_s", "hold", 0, item="torch"), do("jax_s", "face", 0, face="sad"), do("jax_s", "look", 0, nod=16, turn=14), do("jax_s", "face", W(t, "only"), face="neutral"), do("jax_s", "look", W(t, "only"), nod=-2, turn=0)],
-     sfx=[["sparkle", .2, .5]], shots=[shot(0, "jax_s", "medium", "chest", -12, amount=.3), shot(W(t, "and", off=-.05), "jax_s", "close", "chest", 8, amount=.2)])
+     sfx=[["sparkle", .2, .5]], shots=[shot(0, "jax_s", "medium", "chest", -12, amount=.3), shot(W(t, "and", off=-.05), "jax_s", "medium", "chest", 10, amount=.35)])
 t = "Leave it with me."
 beat(t, set="alien_city", look=ON, helmets=OPEN, lead=.35, place={"jax_s": [0, 3.4, 0]}, props=[TW(3), park("team", 7, -5, -18, name="team rover")], do=[do("jax_s", "hold", 0, item="torch")] + talk("jax_s", t, "smug"), shots=[shot(0, "jax_s", "close", "ground", 0, amount=.25)])
 LINE = [park("team", -5.4, -9, 6, name="rover team"), park("kai", 5.4, -9, -6, name="rover kai")]
@@ -535,6 +535,12 @@ beat("", dur=1.15, after=.12, set="alien_city", look=ON, place={}, props=L3 + [d
 beat("", dur=2.9, after=1.3, set="black_card", place={}, frames=[sd("title", 0, 0, 0, 13, 1, 12)], texts=[{"text": x, "pos": [0, 0, z], "size": s, "color": c, "emit": 3.0, "show": sh} for x, z, s, c, sh in (("THE REAL", 8.6, 1.7, WHITE, .25), ("MOON RACE", 5.6, 1.7, AMBER, .25), ("BEGINS.", 2.6, 1.7, WHITE, .75))],
      sfx=[["thud", .25, 1.0], ["thud", .75, 1.0], ["powerdown", .0, .4]], shots=[shot(0, "prop:title", "wide", "chest", 0, world_az=True, amount=.12)])
 
+# Words the checker cannot match to the new pictures by itself (the picture is there).
+for start, word, why in (("Things weigh", "jump", "the rovers do the jumping: two of them fly right over the camera"), ("Kai, that's a wall.", "wall", "the huge cliff straight ahead"),
+                         ("Every year, we gave", "gave", "he spreads his arms; the race map is the next picture"), ("This race also", "race", "the alien racers in their rows")):
+    b = next(b for b in beats[N1:] if b["text"].startswith(start))
+    b["not_shown"] = dict(b.get("not_shown") or {}, **{word: why})
+
 # A frame box says what the picture should hold: size each shot so that the box fills the tall screen.
 for b in beats[N1:]:
     fr = {f["name"]: f["size"] for f in b.get("frames", [])}
@@ -542,7 +548,7 @@ for b in beats[N1:]:
         n = q["on"][5:] if isinstance(q["on"], str) and q["on"].startswith("prop:") else None
         if n in fr and q["size"] == "wide":
             w, _, h = fr[n]
-            q["size"] = round(min(.8, h / max(h * 1.25, w * 1.12 / .5625)), 3)
+            q["size"] = round(min(.66, h / max(h * 1.25, w * 1.12 / .5625)), 3)
 
 # =================================================================== write it
 CAST = dict(old["cast"], vex="vex_suit", alien="alien", al2="alien", al3="alien", _no_vex="tess")
