@@ -499,7 +499,7 @@ beat("", dur=2.65, after=.1, set="alien_city", look=ON, helmets=A_, place={"alie
      do=[do("alien", "pose", .1, pose={"larm.swing": 120, "larm.raise": 20, "head.nod": -8}, keep=True)], frames=[sd("lights out", -1, -8, 0, 18, 5, 24)], sfx=[["ui_toggle", .6, 1.0], ["thud", .7, .7], ["thud", 1.05, .7], ["thud", 1.4, .8], ["powerdown", 1.85, 1.0]],
      shots=[shot(0, "prop:lights out", "wide", "ground", 0, world_az=True, amount=.18)])
 t = "Jax? The lights went out. All of them. The Mayor says we have air until tomorrow."
-beat(t, set="dome_city", look=dict(OFF, exposure=.1), lead=.65, place={"boy": [-1.6, 4, 0], "mayor": [5.4, .6, 14], "dad": [-6.2, 1.2, -14]}, signs=[{"text": "AIR: 1 DAY", "pos": [0, -4, 11.4], "color": RED, "show": W(t, "air"), "size": .9, "sfx": "ui_error"}],
+beat(t, set="dome_city", look=dict(OFF, exposure=.1), lead=.65, place={"boy": [-1.6, 4, 0], "mayor": [5.4, .6, 14], "dad": [-6.2, 1.2, -14]}, signs=[{"text": "AIR: 1 DAY", "pos": [-2.3, -4, 10.6], "color": RED, "show": W(t, "air"), "size": .7, "sfx": "ui_error"}],
      do=[do("boy", "hold", 0, item="phone")] + talk("boy", t, "sad") + [do("boy", "look", 0, nod=8), do("boy", "look", W(t, "all"), nod=-14, turn=16), do("mayor", "face", 0, face="sad"), do("dad", "face", 0, face="sad"), do("mayor", "pose", W(t, "mayor"), pose="shrug", face="worried", keep=True)],
      shots=[shot(0, "boy", "close", "chest", 6, amount=.2), shot(W(t, "all", off=-.05), ["boy", "mayor", "dad"], "medium", "chest", 0, world_az=True, amount=.18), shot(W(t, "mayor", off=-.05), "mayor", "medium", "chest", -8, amount=.12), shot(W(t, "until", off=-.05), "boy", "close", "chest", -8, amount=.15)])
 t = "It was the smallest light on the Moon. And now it was the only one they had."

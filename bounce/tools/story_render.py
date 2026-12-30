@@ -36,6 +36,7 @@ ap.add_argument("--ambience", action="store_true", help="add per-set ambience be
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
 ap.add_argument("--music-db", default="15", help="music bed level under the voice, dB")
+ap.add_argument("--keep-joined", action="store_true", help="carry on a joining step that was stopped before the captions")
 ap.add_argument("--mark", action="store_true", help="mark --segs as already drawn (after copying their frames in)")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
@@ -109,7 +110,8 @@ if not args.only_post:
 # ------------------------------------------------------------------ 2. join frames
 fdir = os.path.join(clip, "frames")
 os.makedirs(fdir, exist_ok=True)
-for f in glob.glob(os.path.join(fdir, "*.png")):
+old = sorted(glob.glob(os.path.join(fdir, "*.png")), key=os.path.getmtime)
+for f in old[-16:] if args.keep_joined else old:       # the newest ones may be half written
     os.remove(f)
 import foley  # noqa: E402
 sfx, pairs, amb = [], [], []
@@ -131,6 +133,8 @@ for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     for e in bake.get("effects", []):
         if e["kind"] == "sfx":
             sfx.append([round(base + e["t"], 3), e["name"], e.get("gain", 1.0), e.get("dur")])
+if args.keep_joined:
+    pairs = [(s, d) for s, d in pairs if not os.path.exists(d)]
 if args.grade != "none":
     import grade
     grade.grade_files(pairs, args.grade)

@@ -185,19 +185,26 @@ def captions(fdir, data):
     flashes = [e for e in (data.get("effects") or []) if e.get("kind") == "flash"]
     if not caps and not flashes:
         return
-    fps = data["fps"]
-    for f in sorted(glob.glob(os.path.join(fdir, "*.png"))):
-        t = (int(os.path.basename(f)[:-4]) - 1) / fps
-        live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
-        fa, fcol = _flash_alpha(flashes, t)
-        if not live and fa <= 0:
-            continue
-        img = Image.open(f).convert("RGBA")
-        if fa > 0:
-            img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
-        if live:
-            _draw_caps(img, live, t, fps)
-        img.convert("RGB").save(f)
+    from multiprocessing import Pool
+    files = sorted(glob.glob(os.path.join(fdir, "*.png")))
+    with Pool(max(1, os.cpu_count() or 1)) as pool:
+        pool.map(_caption_one, [(f, caps, flashes, data["fps"], STYLES) for f in files], chunksize=8)
+
+
+def _caption_one(job):
+    f, caps, flashes, fps, styles = job
+    STYLES.update(styles)                      # story_render changes the caption height at run time
+    t = (int(os.path.basename(f)[:-4]) - 1) / fps
+    live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
+    fa, fcol = _flash_alpha(flashes, t)
+    if not live and fa <= 0:
+        return
+    img = Image.open(f).convert("RGBA")
+    if fa > 0:
+        img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
+    if live:
+        _draw_caps(img, live, t, fps)
+    img.convert("RGB").save(f)
 
 
 def sheet(fdir, out, fps, per=None, cols=6, w=180):
