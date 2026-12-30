@@ -697,6 +697,9 @@ def point(loc, color, energy=300.0, radius=0.5):
     L.energy = energy
     L.color = hexcol(color)[:3]
     L.shadow_soft_size = radius
+    if os.environ.get("GLOW_SHADOWS") == "0":     # draws twice as fast: these lamps cast no shadows, with a softer shine
+        L.use_shadow = False
+        L.specular_factor = 0.45
     ob = _link(bpy.data.objects.new("glow", L))
     ob.location = loc
     return ob
